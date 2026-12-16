@@ -1,0 +1,566 @@
+/* Hilo design. Change the colours here and the whole app follows. */
+@font-face{font-family:"Caslon";src:url(fonts/LibreCaslonDisplay.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Caslon Italic";src:url(fonts/LibreCaslonText.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Franklin";src:url(fonts/LibreFranklin.woff2) format("woff2");font-weight:400 600;font-display:swap}
+:root{
+  --navy:#14203A;      /* the house colour: header, buttons, titles */
+  --navy-soft:#4A5468; /* quiet text */
+  --paper:#FAF9F6;     /* background */
+  --white:#FFFFFF;
+  --line:#DAD8D0;      /* thin lines */
+  --brass:#A98545;     /* fine details only, never text on paper */
+  --brass-light:#DCC594;
+  /* fibre kinds. These colours always mean the same thing. They are not good or bad. */
+  --plant:#1D335C; --animal:#B68A4A; --regenerated:#9DB0C6; --synthetic:#6E1F2E; --unknown:#C9C7C0;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{background:#ECEAE4}
+body{margin:0;color:var(--navy);font:400 1rem/1.55 Franklin,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.app{position:relative;max-width:430px;min-height:100vh;min-height:100dvh;margin:0 auto;background:var(--paper);padding-bottom:calc(var(--bar,60px) + 28px)}
+h1,h2,h3{font-weight:400;margin:0;text-wrap:balance}
+h1{font:400 min(2.6rem,13vw)/1.06 Caslon,Georgia,serif;letter-spacing:-.012em}
+h2{font:400 1.7rem/1.15 Caslon,Georgia,serif}
+h3{font:600 1rem/1.4 Franklin,sans-serif}
+p{margin:0}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit;text-underline-offset:3px;display:inline-block;padding:4px 0}
+:focus-visible{outline:2px solid var(--navy);outline-offset:3px}
+.dark :focus-visible{outline-color:var(--brass-light)}
+[tabindex="-1"]:focus{outline:none}
+
+/* header */
+.head{background:var(--navy);color:var(--white);display:grid;grid-template-columns:minmax(72px,auto) 1fr minmax(72px,auto);align-items:center;min-height:64px;border-bottom:1px solid var(--brass)}
+.wordmark{justify-self:center;background:none;border:0;padding:8px 0 8px .42em;font:400 min(1.65rem,8.2vw)/1 Caslon,Georgia,serif;letter-spacing:.42em;color:var(--white)}
+.head .side{background:none;border:0;color:var(--white);min-height:48px;font-size:min(.86rem,7vw)}
+.head .side:not(:last-child){justify-self:start;padding:0 0 0 20px}
+.head .side:last-child{justify-self:end;padding:0 20px 0 0}
+
+/* bottom navigation */
+.tabs{position:fixed;z-index:5;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:var(--paper);border-top:1px solid var(--line);display:flex;flex-wrap:wrap;padding:0 8px env(safe-area-inset-bottom)}
+.tabs button{flex:1 1 3.5rem;padding:0 2px;position:relative;background:none;border:0;min-height:60px;font-size:.88rem;color:var(--navy-soft)}
+.tabs button::before{content:"";position:absolute;top:-1px;left:50%;width:0;height:2px;background:var(--navy);transition:width .35s,left .35s}
+.tabs button[aria-current]{color:var(--navy);font-weight:600}
+.tabs button[aria-current]::before{left:20%;width:60%}
+
+main{display:block;outline:0;overflow-wrap:anywhere}
+html{scroll-padding:80px 0 calc(var(--bar,60px) + 20px)}
+.mix .p{flex:none}
+.pad{padding:0 24px}
+.lede{color:var(--navy-soft);margin-top:10px}
+.small{font-size:.88rem;color:var(--navy-soft)}
+.title{padding:36px 24px 22px}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;padding:12px 20px;border:1px solid var(--navy);background:var(--navy);color:var(--white);font-weight:600;text-align:center;border-radius:2px;cursor:pointer;transition:background .2s,color .2s}
+.btn:hover{background:#22335A}
+.btn.line{background:transparent;color:var(--navy)}
+.btn.line:hover{background:var(--navy);color:var(--white)}
+.btn+.btn{margin-top:10px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pair .btn{margin:0}
+.textlink{background:none;border:0;padding:12px 0;text-decoration:underline;text-underline-offset:4px;min-height:44px}
+
+/* the garment, cut from its own stripe */
+.stage{position:relative;perspective:900px;touch-action:pan-y}
+.garment{display:block;width:100%;transition:transform .5s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d;will-change:transform}
+.garment svg{display:block;width:100%;height:auto;overflow:visible}
+.cut{animation:cut 1s cubic-bezier(.2,.7,.2,1) both}
+@keyframes cut{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(-5% -5% -5% -5%)}}
+.spot{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border:0;background:none;padding:0}
+.spot::before{content:"";position:absolute;inset:13px;border-radius:50%;background:var(--white);border:1px solid var(--navy);box-shadow:0 0 0 4px rgba(255,255,255,.45)}
+.spot::after{content:"";position:absolute;inset:19px;border-radius:50%;background:var(--navy)}
+.spot[aria-pressed=true]::before{background:var(--navy)}
+.spot[aria-pressed=true]::after{background:var(--white)}
+
+/* home */
+.hero{padding:34px 24px 0;text-align:center}
+.hero em,.house em{font:400 1em/1 "Caslon Italic",Georgia,serif;font-style:normal;letter-spacing:-.02em}
+.hero h1{font-size:min(2.85rem,13vw)}
+.hero .stage{width:76%;margin:20px auto 0}
+.caption{margin:14px auto 22px;min-height:3.2em}
+.caption b{display:block;font-weight:600}
+.next{background:none;border:0;width:100%;padding:0;text-align:center}
+
+/* rows and lists */
+.rule{border-top:1px solid var(--line)}
+.section{margin-top:44px;padding:30px 24px 0;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:34px 1fr auto;gap:14px;align-items:center;width:100%;padding:15px 0;background:none;border:0;border-bottom:1px solid var(--line);text-align:left;min-height:60px}
+.row .qty{font-variant-numeric:tabular-nums;color:var(--navy-soft);font-size:.92rem}
+.chip{width:34px;height:34px;border-radius:1px;display:block}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;min-height:62px;padding:10px 0}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";width:9px;height:9px;border-right:1px solid var(--navy);border-bottom:1px solid var(--navy);transform:rotate(45deg) translate(-3px,-2px);transition:transform .25s;margin-right:4px}
+details[open] summary::after{transform:rotate(225deg) translate(-3px,-2px)}
+.plain summary{grid-template-columns:1fr auto}
+.body{padding:2px 0 22px}
+.body h3{margin-top:14px}
+.body h3:first-child{margin-top:0}
+.body p{color:var(--navy-soft)}
+
+/* woven label */
+.woven{position:relative;background:var(--white);border:1px solid var(--line);padding:22px 20px 18px;margin-top:-6px}
+.woven::before,.woven::after{content:"";position:absolute;top:8px;bottom:8px;width:0;border-left:1.5px dashed var(--brass)}
+.woven::before{left:8px}.woven::after{right:8px}
+.ribbon{display:flex;height:26px;overflow:hidden}
+.ribbon i{display:block;transform-origin:left;animation:grow .8s cubic-bezier(.2,.7,.2,1) both}
+@keyframes grow{from{transform:scaleX(0)}}
+.mix{list-style:none;margin:16px 0 0;padding:0}
+.mix li{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:5px 0}
+.mix .n{font:400 1.5rem/1.2 Caslon,Georgia,serif}
+.mix .p{font:400 1.5rem/1.2 Caslon,Georgia,serif;font-variant-numeric:lining-nums}
+.note{border-left:2px solid var(--brass);padding:4px 0 4px 14px;margin:18px 0;color:var(--navy)}
+.kinds{display:grid;grid-template-columns:auto 1fr auto;gap:8px 12px;align-items:center;margin-top:14px;padding-top:14px;border-top:1px solid var(--line);font-size:.94rem}
+.dot{width:12px;height:12px}
+
+/* shape picker and filters */
+.pick{display:flex;gap:22px;overflow-x:auto;scrollbar-width:none;padding:0 24px;border-bottom:1px solid var(--line)}
+.pick::-webkit-scrollbar{display:none}
+.pick button{flex:none;background:none;border:0;border-bottom:2px solid transparent;padding:0;min-height:46px;color:var(--navy-soft);font-size:.94rem}
+.pick button[aria-pressed=true]{color:var(--navy);font-weight:600;border-color:var(--navy)}
+.pick.center{justify-content:center;flex-wrap:wrap;column-gap:min(22px,1.4rem)}
+
+/* scanner */
+.house{background:var(--navy);color:var(--white)}
+.scan{padding:30px 24px 34px}
+.scan .small{color:#C6CCD8}
+.finder{position:relative;margin:24px 0;aspect-ratio:4/3;display:grid;place-items:center;overflow:hidden;background:#0D1629}
+.finder img{width:100%;height:100%;object-fit:contain}
+.finder b{position:absolute;width:26px;height:26px;border:solid var(--brass-light);border-width:0}
+.finder b:nth-of-type(1){top:14px;left:14px;border-width:1px 0 0 1px}
+.finder b:nth-of-type(2){top:14px;right:14px;border-width:1px 1px 0 0}
+.finder b:nth-of-type(3){bottom:14px;left:14px;border-width:0 0 1px 1px}
+.finder b:nth-of-type(4){bottom:14px;right:14px;border-width:0 1px 1px 0}
+.tag{width:52%;background:#F3EFE4;color:var(--navy);padding:16px 14px;font-size:.86rem;line-height:1.5;text-align:center;border-left:1.5px dashed var(--brass);border-right:1.5px dashed var(--brass)}
+.beam{position:absolute;left:8%;right:8%;height:1px;background:var(--brass-light);animation:beam 3.2s ease-in-out infinite alternate}
+@keyframes beam{from{top:18%}to{top:82%}}
+.house .btn{background:var(--white);color:var(--navy);border-color:var(--white)}
+.house .btn:hover{background:#E9E6DD}
+.house .btn.line{background:transparent;color:var(--white)}
+label.btn:focus-within{outline:2px solid var(--brass-light);outline-offset:3px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.field{width:100%;background:var(--white);border:1px solid #8A90A0;border-radius:2px;padding:13px 14px;font-size:1.05rem}
+textarea.field{min-height:96px;resize:vertical;display:block}
+#ca,#cb{min-height:124px}
+.lab{display:block;font-weight:600;margin:18px 0 7px}
+.try{display:flex;flex-wrap:wrap;gap:4px 18px;margin:6px 0 18px}
+
+.finder video{width:100%;height:100%;object-fit:cover}
+.bar{height:2px;background:#33405C;margin-bottom:24px}.bar i{display:block;height:2px;width:0;background:var(--brass-light);transition:width .3s}
+.proof{width:100%;max-height:260px;object-fit:contain;background:var(--navy);display:block}
+.wash{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.wash button{min-height:46px;padding:0 15px;background:transparent;border:1px solid #8A90A0;border-radius:2px}
+.wash button[aria-pressed=true]{background:var(--navy);color:var(--white);border-color:var(--navy)}
+/* compare */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.two .stage{padding:0 6px}
+.table{width:100%;border-collapse:collapse;margin-top:12px}
+.table th,.table td{padding:13px 0;border-bottom:1px solid var(--line);text-align:center;font-weight:400}
+.table th[scope=row]{color:var(--navy-soft);font-size:.92rem}
+.table td{width:27%;font:400 1.45rem/1.2 Caslon,Georgia,serif;font-variant-numeric:lining-nums}
+
+/* shops */
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{position:relative;display:grid;grid-template-rows:1fr auto auto;aspect-ratio:1;border:0;padding:0;text-align:left;color:var(--navy);background:var(--white);overflow:hidden}
+.tile::before{content:"";background:var(--cloth);background-position:0 0}
+.tile .t{padding:12px 14px 0}.tile .s{padding:0 14px 13px}
+.tile .t{font:400 1.35rem/1.1 Caslon,Georgia,serif}
+.tile .s{font-size:.82rem;color:var(--navy-soft);margin-top:4px}
+.goods{align-items:start;display:grid;grid-template-columns:1fr 1fr;gap:26px 16px}
+.good{background:none;border:0;padding:0;text-align:left}
+.good .g{display:block;background:var(--white);padding:16px 14px;margin-bottom:10px}
+.good b{display:block;font-weight:600}
+/* A garment with a line under it: both columns stay the same width. */
+.goods>div{min-width:0}.goods>div>.good{width:100%}
+.toast{position:fixed;z-index:9;left:50%;bottom:76px;transform:translateX(-50%);background:var(--navy);color:var(--white);padding:12px 18px;font-size:.92rem;border-radius:2px;width:max-content;max-width:calc(100vw - 48px)}
+.toast:empty{display:none}
+/* hilo-13: ideas from the design study, see content/design/design-ideas.md */
+/* 1. A small number above each section title, like a page in a lookbook. Screen readers skip it (the "" after the slash). */
+main{counter-reset:sec}
+.section{counter-increment:sec}
+.section>h2::before{content:counter(sec,decimal-leading-zero) / "";display:block;margin-bottom:12px;padding-right:44px;width:max-content;font:600 .72rem/1 Franklin,sans-serif;letter-spacing:.18em;color:var(--navy-soft);background:linear-gradient(var(--brass),var(--brass)) no-repeat right center/30px 1px}
+/* 2. How Hilo works: three steps on one thread, with a knot at each step. */
+.steps{list-style:none;margin:18px 0 0;padding:0}
+.steps li{position:relative;padding:0 0 22px 34px}
+.steps li:last-child{padding-bottom:0}
+.steps li::before{content:"";position:absolute;left:4px;top:.42em;width:12px;height:12px;border-radius:50%;background:var(--paper);border:1.5px solid var(--navy)}
+.steps li:last-child::before{background:var(--navy)}
+.steps li::after{content:"";position:absolute;left:10px;top:calc(.42em + 14px);bottom:2px;border-left:1.5px dashed var(--brass)}
+.steps li:last-child::after{display:none}
+/* 3. A dotted line from each fibre to its number, like a price list, so the eye finds the right number. */
+.mix .n{order:0;flex:0 1 auto}
+.mix li::after{content:"";order:1;flex:1 1 12px;min-width:12px;border-bottom:1px dotted #A9A79F;transform:translateY(-.3em)}
+.mix .p{order:2}
+/* 4. The promise closes the home screen in the house colour. */
+.section.band{background:var(--navy);color:var(--white);border-top:0;padding-bottom:38px}
+.band .lede{color:#C6CCD8}
+.band>h2::before{color:var(--brass-light);background-image:linear-gradient(var(--brass-light),var(--brass-light))}
+/* 5. A calm change between screens (hilo.js, swap). The old screen goes at once, the new one fades in and rises a little. */
+main{view-transition-name:page}
+::view-transition-old(root),::view-transition-new(root),::view-transition-group(page){animation:none}
+::view-transition-old(page){animation:none;opacity:0}
+::view-transition-new(page){animation:rise .32s cubic-bezier(.2,.7,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+@media(max-width:350px){h1,.hero h1{font-size:min(2.25rem,12vw)}.pad,.title,.section,.hero,.scan{padding-left:18px;padding-right:18px}.tabs button{font-size:.8rem}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* A separate rule: an older browser that does not know these names would skip the whole rule above. */
+@media(prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+/* hilo-13b: depth, motion and real photos. See motion.js. Every effect stops with "reduce motion" (the two rules at the very end). */
+/* 6. A thread is stitched under the home title, once. */
+.stitch{display:block;width:min(240px,64%);height:18px;margin:14px auto 0;overflow:visible}
+.stitch path{fill:none;stroke:var(--brass);stroke-width:1.5;stroke-dasharray:6 5}
+.stitch .pull{stroke:var(--paper);stroke-width:3;stroke-dasharray:300;stroke-dashoffset:0;animation:stitch 1.6s .3s cubic-bezier(.4,0,.2,1) both}
+@keyframes stitch{to{stroke-dashoffset:-300}}
+/* 7. The garment on home sways slowly, like a label on a hanger. Your finger still tilts it (hilo.js). */
+.hero .stage{animation:sway 7s ease-in-out infinite alternate}
+@keyframes sway{from{transform:perspective(1100px) rotateY(-6deg)}to{transform:perspective(1100px) rotateY(6deg)}}
+/* 8. A short press on buttons and cards, so a finger feels that the tap worked. */
+.btn,.tile,.good,.lift,.wash button{transition:transform .12s ease-out,background .2s,color .2s}
+.btn:active,.tile:active,.good:active,.wash button:active{transform:scale(.98)}
+/* 9. Glass: the bottom bar lets the page shine through, blurred. Solid where a browser cannot blur. */
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .tabs{background:rgba(250,249,246,.8);-webkit-backdrop-filter:blur(16px) saturate(1.6);backdrop-filter:blur(16px) saturate(1.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.7)}
+}
+/* 10. Photo cards that tilt in 3D toward your finger, with a soft light (motion.js). */
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px;perspective:900px}
+.lift{position:relative;display:flex;flex-direction:column;width:100%;padding:0;border:0;background:var(--white);box-shadow:0 0 0 1px var(--line);overflow:hidden;text-align:left;color:var(--navy);transform:rotateX(var(--rx,0)) rotateY(var(--ry,0));transition:transform .45s cubic-bezier(.2,.7,.2,1);will-change:transform}
+.lift.on{transition:transform .08s linear}
+.lift:active{transform:rotateX(var(--rx,0)) rotateY(var(--ry,0)) scale(.98)}
+/* The photo keeps its own box; the caption sits under it, so long words never get cut off on a small phone. */
+.lift .frame{position:relative;display:block;aspect-ratio:4/5;overflow:hidden;background:#E4E1D8}
+.lift img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.lift::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(circle at var(--lx,50%) var(--ly,30%),rgba(255,255,255,.32),rgba(255,255,255,0) 55%)}
+.lift.on::after{opacity:1}
+/* The name sits on frosted glass at the bottom, so it can always be read, whatever the photo. */
+.glass{position:relative;display:block;margin:-28px 6px 6px;z-index:1;padding:8px 10px;background:rgba(250,249,246,.86);border-radius:2px}
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.glass{background:rgba(250,249,246,.78);-webkit-backdrop-filter:blur(10px) saturate(1.4);backdrop-filter:blur(10px) saturate(1.4)}}
+.glass b{display:block;font:400 1.25rem/1.1 Caslon,Georgia,serif}
+.glass .small{display:block;font-size:.78rem;line-height:1.3;margin-top:2px;color:var(--navy)}
+/* 11. A photo with its credit. The frame cuts the photo; motion.js moves the photo a little inside it (depth). */
+.pic{margin:0 0 16px}
+.pic .frame{position:relative;overflow:hidden;aspect-ratio:3/2;background:#E4E1D8}
+.pic img{display:block;width:100%;height:100%;object-fit:cover;transform:scale(1.1)}
+.pic.wide .frame{aspect-ratio:16/9}
+.credit{font-size:.76rem;line-height:1.4;color:var(--navy-soft);margin-top:6px}
+.credit a{padding:0}
+/* hilo-32: the example photos in Compare are square and stay still. */
+.pic.expic{margin:0}
+.pic.expic .frame{aspect-ratio:1/1}
+.pic.expic img{transform:none}
+.pic.expic .credit{margin-top:8px}
+/* 12. Sections below the screen rise into place (motion.js adds .rise only to what you cannot see yet). */
+.rise{opacity:0;transform:translateY(18px)}
+.rise.in{opacity:1;transform:none;transition:opacity .6s ease-out,transform .6s cubic-bezier(.2,.7,.2,1)}
+/* 13. Answers open softly, where the browser can do it. Others open at once, as before. */
+@supports (interpolate-size:allow-keywords){
+  :root{interpolate-size:allow-keywords}
+  details::details-content{block-size:0;overflow:hidden;transition:block-size .3s ease,content-visibility .3s allow-discrete}
+  details[open]::details-content{block-size:auto}
+}
+/* Questions in Learn: a plus that turns into a minus. */
+.faq summary::after{content:"+";width:auto;height:auto;border:0;transform:none;font:400 1.5rem/1 Franklin,sans-serif;margin-right:2px;transition:transform .25s}
+.faq details[open] summary::after{content:"−";transform:rotate(180deg)}
+/* 14. What this means for you, on compare. */
+.meaning{margin-top:26px;background:var(--white);border:1px solid var(--line);padding:18px 18px 8px}
+.meaning dl{margin:10px 0 0;display:grid;grid-template-columns:auto 1fr;gap:8px 14px}
+.meaning dt{font-weight:600}.meaning dd{margin:0;color:var(--navy-soft)}
+.meaning p{margin:14px 0 10px;color:var(--navy-soft)}
+/* 15. Saved, before anything is saved. */
+.empty .pic{margin-top:6px}
+@media(prefers-reduced-motion:reduce){.hero .stage,.lift,.lift.on{animation:none!important;transform:none!important}.rise{opacity:1!important;transform:none!important}.pic img{transform:scale(1.1)!important}.stitch .pull{display:none}}
+@supports (interpolate-size:allow-keywords){@media(prefers-reduced-motion:reduce){details::details-content{transition:none!important}}}
+/* hilo-16: shops from their own website. A row per shop: its logo, then its best sellers in a strip you can swipe. */
+.stores{margin:8px 0 34px}
+.stores h2{font:400 1.6rem/1.15 Caslon,Georgia,serif;color:var(--navy);margin:0 0 6px}
+.store{background:var(--white);box-shadow:0 0 0 1px var(--line);margin-top:18px;padding:0 0 16px}
+.store .logo{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:72px;padding:14px 16px;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;color:var(--navy)}
+.mark{display:flex;align-items:center;min-width:0}
+.mark img{display:block;max-height:40px;max-width:150px;width:auto;object-fit:contain}
+.mark span{font:400 1.45rem/1.1 Caslon,Georgia,serif;letter-spacing:.02em}
+.mark.big img{max-height:64px;max-width:220px}
+.mark.big span{font-size:2.1rem}
+.store .go{flex:none;font-size:.85rem;font-weight:600;color:var(--brass)}
+.kicker{margin:14px 16px 8px;font-size:.75rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--navy-soft)}
+.strip{display:flex;gap:12px;overflow-x:auto;padding:0 16px 4px;scroll-snap-type:x mandatory;scroll-padding:0 16px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.pick{flex:0 0 132px;scroll-snap-align:start;display:flex;flex-direction:column;gap:4px;border:0;padding:0;background:none;text-align:left;color:var(--navy)}
+.pick b{font-weight:600;font-size:.88rem;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pr{font-size:.85rem;color:var(--navy-soft)}
+.ph{display:block;position:relative;aspect-ratio:4/5;overflow:hidden;background:#EEECE6}
+.ph img,.ph svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph svg{object-fit:contain;padding:12%}
+.pick.wait .ph{background:linear-gradient(100deg,#EEECE6 30%,#F6F5F1 50%,#EEECE6 70%);background-size:300% 100%;animation:wait 1.6s ease-in-out infinite}
+.pick.wait b{height:.8em;width:70%;background:#EEECE6}
+@keyframes wait{from{background-position:100% 0}to{background-position:0 0}}
+.storehead{display:flex;align-items:center;justify-content:center;min-height:132px;padding:20px;background:var(--white);border-bottom:1px solid var(--line)}
+.kinds{display:flex;gap:8px;overflow-x:auto;padding-top:4px;padding-bottom:6px;scrollbar-width:none}
+.kinds button{flex:none;border:1px solid var(--line);background:var(--white);color:var(--navy);padding:9px 14px;border-radius:999px;font-size:.88rem;min-height:40px}
+.kind{font:400 1.25rem/1.2 Caslon,Georgia,serif;color:var(--navy);margin:26px 0 12px;scroll-margin-top:16px}
+.wares .good .g{padding:0}
+.wares .ph svg{padding:14%}
+.block-b{border-top:3px double var(--line)}
+.block-b>h2{color:var(--navy-soft)}
+.credit{margin-top:30px}
+.pick,.store .logo,.kinds button{transition:transform .12s ease-out,background .2s}
+.pick:active,.store .logo:active,.kinds button:active{transform:scale(.98)}
+@media(prefers-reduced-motion:reduce){.pick.wait .ph{animation:none}.pick,.store .logo,.kinds button{transition:none}.pick:active,.store .logo:active,.kinds button:active{transform:none}}
+.exh{font:400 1.6rem/1.15 Caslon,Georgia,serif;color:var(--navy);margin:0 0 14px}
+.stores{margin-top:0}
+.kicker{font-family:inherit}
+.store .logo{flex-wrap:wrap}
+.mark span{font-size:1.3rem}
+.store .go{margin-left:auto}
+
+/* hilo-18: a careful guess, clearly apart from the answer: dashed line, no colour of a fibre. */
+.could{border:1px dashed var(--brass);border-radius:4px;padding:10px 14px;margin:12px 0;color:var(--navy);background:transparent}.could p{margin:0 0 6px}.could summary{cursor:pointer;font-size:.9rem;text-decoration:underline}
+/* hilo-19: Likes and History */
+.goods>div{position:relative}
+.heart{position:absolute;top:6px;right:6px;z-index:2;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);background:rgba(250,249,246,.94);color:var(--navy);padding:0}
+.heart svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;transition:transform .2s ease-out,fill .2s}
+.heart[aria-pressed=true] svg{fill:currentColor}
+.heart:active svg{transform:scale(.88)}
+.body>.heart{position:static;float:right;margin:0 0 8px 12px}
+.frow .heart{position:static;flex:none}
+.seg{display:flex;gap:10px}
+.seg button{flex:1;min-height:44px;border:1px solid var(--navy);background:none;border-radius:999px;font-size:.94rem}
+.seg button[aria-pressed=true]{background:var(--navy);color:var(--white)}
+.past{list-style:none;padding:0;margin:18px 0 8px}
+.past li{display:flex;gap:10px;align-items:flex-start;border-top:1px solid var(--line);padding:14px 0}
+.past .open{flex:1;min-width:0;background:none;border:0;padding:0;text-align:left;display:flex;flex-direction:column;gap:4px;color:var(--navy)}
+.past .what{font:400 1.15rem/1.3 Caslon,Georgia,serif;white-space:pre-line;overflow-wrap:anywhere}
+.past .del{flex:none;background:none;border:0;text-decoration:underline;text-underline-offset:3px;min-height:44px;min-width:44px;padding:0 4px;color:var(--navy-soft);font-size:.88rem}
+.frow{display:flex;align-items:center;gap:10px;border-top:1px solid var(--line)}
+.frow .fgo{flex:1;min-width:0;display:flex;gap:14px;align-items:center;background:none;border:0;padding:14px 0;text-align:left;color:var(--navy)}
+.liked .g{display:block;background:var(--white);padding:16px 14px;margin-bottom:10px}
+.liked b{display:block;font-weight:600}
+@media(prefers-reduced-motion:reduce){.heart svg{transition:none!important}.heart:active svg{transform:none}}
+/* hilo-20: the opening sheep (intro.js). Shown once; the Skip button is always there. With reduce motion it is one still frame. */
+#intro{position:fixed;inset:0;z-index:1000;background:transparent}
+#intro .intro-art{position:absolute;inset:0;background:#14203A}
+#intro .intro-skip{position:absolute;right:max(16px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom));min-width:88px;min-height:48px;padding:0 20px;border:1px solid rgba(250,249,246,.7);border-radius:24px;background:rgba(20,32,58,.6);color:#FAF9F6;font:inherit;font-size:1rem;letter-spacing:.04em;cursor:pointer}
+#intro .intro-skip:focus-visible{outline:3px solid #FAF9F6;outline-offset:3px}
+/* hilo-22: a short warning from Hilo under a shop product (for example "a fibre made from wood, not silk"). */
+.gnote{display:inline-block;margin-top:4px;font-style:italic;color:var(--navy-soft)}
+/* hilo-23: well-known brands, names as plain text only. */
+.blist{list-style:none;margin:14px 0 0;padding:0;background:var(--white);box-shadow:0 0 0 1px var(--line)}
+.blist li+li{border-top:1px solid var(--line)}
+.blist button{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:52px;padding:10px 16px;border:0;background:none;text-align:left;color:var(--navy);font:inherit}
+.blist .small{flex:none;color:var(--brass);font-weight:600}
+
+/* hilo-24: the garment shown like a fine product page. Warm paper, a soft light, a slow reveal and a slow turn.
+   Calm easing, nothing bouncy. Only transform and opacity move, and all of it stops with "reduce motion". */
+.vitrine{position:relative;margin:0 -8px;padding:30px 0 16px;border-radius:4px;background:radial-gradient(ellipse 70% 60% at 50% 38%,#FFFFFF 0,#F4EFE6 62%,#ECE5D8 100%);border:1px solid #E6DECF;text-align:center;overflow:hidden}
+.vitrine::before{content:"";position:absolute;left:22%;right:22%;bottom:92px;height:16px;border-radius:50%;background:radial-gradient(closest-side,rgba(20,32,58,.16),rgba(20,32,58,0));pointer-events:none}
+.vit-g{position:relative;width:78%;margin:0 auto;perspective:1100px}
+.vitrine .stage{animation:vrise 1.3s cubic-bezier(.2,.7,.2,1) both,vturn 12s ease-in-out 1.3s 2;transform-origin:50% 60%}
+@keyframes vrise{from{opacity:0;transform:translate3d(0,18px,0) scale(.96)}to{opacity:1;transform:none}}
+@keyframes vturn{0%,100%{transform:rotateY(0)}25%{transform:rotateY(-8deg)}75%{transform:rotateY(8deg)}}
+.vit-g::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;background:linear-gradient(105deg,rgba(255,255,255,0) 35%,rgba(255,255,255,.55) 50%,rgba(255,255,255,0) 65%);transform:translate3d(-100%,0,0);animation:vsweep 1.8s cubic-bezier(.4,0,.2,1) 1s 1 both}
+@keyframes vsweep{0%{opacity:0;transform:translate3d(-100%,0,0)}20%{opacity:1}80%{opacity:1}100%{opacity:0;transform:translate3d(100%,0,0)}}
+.vlabel{margin:18px 12px 0;font-size:.74rem;font-weight:400;letter-spacing:.2em;text-transform:uppercase;color:var(--navy-soft)}
+.vlabel i{font-style:normal;color:var(--brass);padding:0 .4em}
+.vzoom{display:block;margin:2px auto 0;font-size:.92rem}
+@media(prefers-reduced-motion:reduce){.vitrine .stage{animation:none!important;transform:none!important}.vit-g::after{display:none}}
+
+/* hilo-24: the fabric up close, a drawing in a quiet window. */
+.closeup{position:fixed;z-index:30;inset:0;display:grid;place-items:center;padding:20px;background:rgba(11,18,34,.72)}
+.cu-card{width:100%;max-width:380px;background:var(--paper);border-radius:4px;padding:18px 18px 8px;text-align:center;animation:cuin .6s cubic-bezier(.2,.7,.2,1) both}
+.cu-art{overflow:hidden;border-radius:2px;aspect-ratio:1}
+.cu-art svg{display:block;width:100%;height:100%;animation:cuzoom 2.4s cubic-bezier(.2,.7,.2,1) both}
+.cu-card h2{font-size:1.35rem;margin:16px 0 6px}
+.cu-card .btn{margin-top:14px}
+@keyframes cuin{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
+@keyframes cuzoom{from{transform:scale(1)}to{transform:scale(1.35)}}
+@media(prefers-reduced-motion:reduce){.cu-card,.cu-art svg{animation:none!important;transform:none!important}}
+
+/* hilo-24: the sheep guide (guide.js). hilo-34 (Manager): no big bubble in the middle.
+   A small sheep walks in along the bottom to her corner above the tab bar, with a small bubble next to her.
+   Not a pop-up: the app stays usable, and the page gets room at the bottom so nothing hides behind her. */
+#guide-sheep{position:fixed;z-index:20;left:50%;bottom:calc(var(--bar,60px) + 8px);width:100%;max-width:430px;transform:translateX(-50%);pointer-events:none;transition:opacity .6s}
+#guide-sheep.bye{opacity:0}
+.guiding .app{padding-bottom:calc(var(--bar,60px) + 150px)}
+#guide-sheep .gb{position:relative;margin:0 12px;height:52px}
+#guide-sheep .glane{position:absolute;left:0;right:0;bottom:0;height:52px}
+#guide-sheep .gs{position:absolute;left:0;bottom:0;width:52px;height:48px;transition-property:transform;transition-timing-function:linear}
+#guide-sheep .gsf{width:100%;height:100%}
+#guide-sheep .gbub{pointer-events:auto;position:absolute;right:60px;bottom:14px;width:max-content;max-width:min(250px,calc(100vw - 96px));padding:9px 13px 0;background:var(--white);border:1px solid var(--line);border-radius:14px 14px 3px 14px;box-shadow:0 8px 22px rgba(20,32,58,.14);animation:gpop .35s ease-out both}
+#guide-sheep .gbub::after{content:"";position:absolute;right:-6px;bottom:8px;width:10px;height:10px;background:var(--white);border:solid var(--line);border-width:1px 1px 0 0;transform:rotate(45deg)}
+@keyframes gpop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+#guide-sheep .gt{margin:0;font-size:.92rem;line-height:1.4}
+#guide-sheep .gbtn{display:flex;gap:18px;justify-content:space-between;align-items:center}
+#guide-sheep .gbtn button{min-height:44px;background:none;border:0;padding:0;font:inherit;font-size:.86rem;color:var(--navy)}
+#guide-sheep .gnext{font-weight:600}
+#guide-sheep .ghide{text-decoration:underline;text-underline-offset:4px;color:var(--navy-soft)}
+.gfocus{outline:2px solid var(--brass-light);outline-offset:6px;border-radius:6px;transition:outline-color .4s}
+@media(prefers-reduced-motion:reduce){#guide-sheep,#guide-sheep .gs,.gfocus{transition:none!important}#guide-sheep .gbub{animation:none}}
+
+/* hilo-25: on a short screen the sheep is a little smaller. */
+@media (max-height:780px){#guide-sheep .glane{height:48px}#guide-sheep .gs{width:48px;height:44px}}
+/* hilo-26: on a very short screen (such as 360×640) smaller still. */
+@media (max-height:680px){#guide-sheep .glane{height:42px}#guide-sheep .gs{width:42px;height:38px}#guide-sheep .gbub{right:52px;bottom:8px}}
+
+/* hilo-34: the helper sheep (helper.js). She sits in the bottom right corner above the tab bar, on every screen.
+   The page gets room at the bottom (.helping), so she never covers a button. Still: she only moves when tapped. */
+#sheep-help{position:fixed;z-index:19;right:calc(max(0px,(100vw - 430px) / 2) + 10px);bottom:calc(var(--bar,60px) + 8px);width:56px;height:56px;padding:6px 4px 4px;border:0;border-radius:50%;background:var(--white);box-shadow:0 0 0 1px var(--line),0 6px 18px rgba(20,32,58,.14);cursor:pointer;transition:transform .2s ease-out,box-shadow .2s}
+#sheep-help[hidden]{display:none}
+#sheep-help .shf{display:block;width:100%;height:100%}
+#sheep-help:hover{transform:translateY(-2px);box-shadow:0 0 0 1px var(--brass-light),0 10px 24px rgba(20,32,58,.18)}
+#sheep-help:active{transform:scale(.97)}
+#sheep-help[aria-expanded="true"]{box-shadow:0 0 0 1.5px var(--brass),0 10px 24px rgba(20,32,58,.18)}
+.helping .app{padding-bottom:calc(var(--bar,60px) + 92px)}
+#sheep-ask{position:fixed;z-index:19;right:calc(max(0px,(100vw - 430px) / 2) + 10px);bottom:calc(var(--bar,60px) + 74px);width:min(340px,calc(100vw - 20px));max-height:calc(100dvh - var(--bar,60px) - 100px);overflow:auto;padding:14px 16px 6px;background:var(--white);border:1px solid var(--line);border-radius:16px 16px 4px 16px;box-shadow:0 14px 40px rgba(20,32,58,.2);animation:gpop .3s ease-out both}
+#sheep-ask[hidden]{display:none}
+#sheep-ask .sah{display:flex;justify-content:space-between;align-items:center;gap:10px}
+#sheep-ask h2{font-size:1.2rem;margin:0}
+#sheep-ask .sax{min-height:44px;background:none;border:0;padding:0 2px;text-decoration:underline;text-underline-offset:4px;color:var(--navy-soft);font:inherit;font-size:.88rem}
+#sheep-ask .saf{display:flex;gap:8px;margin:8px 0 10px}
+#sheep-ask input{flex:1;min-width:0;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:22px;background:var(--paper);font:inherit;font-size:16px;color:var(--navy)}
+#sheep-ask .saf .btn{min-height:44px;padding:0 16px;width:auto}
+#sheep-ask .sac{display:flex;flex-wrap:wrap;gap:6px}
+#sheep-ask .sac button{min-height:36px;padding:6px 12px;border:1px solid var(--line);border-radius:18px;background:var(--paper);font:inherit;font-size:.84rem;line-height:1.25;text-align:left;color:var(--navy);cursor:pointer;transition:border-color .2s,transform .12s}
+#sheep-ask .sac button:hover{border-color:var(--brass-light)}
+#sheep-ask .sac button:active{transform:scale(.97)}
+#sheep-ask .saa:not(:empty){margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+#sheep-ask .saa p{margin:0 0 8px;font-size:.95rem;line-height:1.45}
+#sheep-ask .saq{font-weight:600}
+#sheep-ask .saq:empty{display:none}
+#sheep-ask .san{margin:8px 0 4px;color:var(--navy-soft)}
+@media(prefers-reduced-motion:reduce){#sheep-help,#sheep-ask,#sheep-ask .sac button{transition:none!important;animation:none!important}#sheep-help:hover,#sheep-help:active{transform:none}}
+
+/* hilo-31: the picture on Home. A framed photo with a sewn-in label tag. A short, soft fade when it changes; none with reduce motion. */
+.hshot{position:relative;display:block;width:min(78%,360px);margin:22px auto 0}
+.hframe{display:block;aspect-ratio:1/1;overflow:hidden;background:#EDEAE2;box-shadow:0 0 0 1px var(--line),0 18px 40px -22px rgba(20,32,58,.45)}
+.hframe img{display:block;width:100%;height:100%;object-fit:cover;animation:hfade .45s ease-out both}
+@keyframes hfade{from{opacity:.25}to{opacity:1}}
+.sewn{position:absolute;right:-8px;bottom:18px;max-width:70%;padding:6px 10px;background:var(--paper);color:var(--navy);font:600 .68rem/1.25 Franklin,system-ui,sans-serif;letter-spacing:.12em;text-align:left;box-shadow:0 0 0 1px var(--brass-light),0 4px 10px -6px rgba(20,32,58,.5);border-left:2px dashed var(--brass)}
+.hero .caption{display:block;max-width:34em}
+.hero .caption .small{display:block;margin-top:4px}
+.hlink{margin:-12px 0 20px}
+/* Home cards with the photo credit under each one. */
+.ocard{margin:0}
+.ocard .credit{margin-top:6px;font-size:.7rem}
+/* "Know more: where it comes from" */
+details.origin{margin:16px 0 4px;border-top:1px solid var(--line);padding-top:10px}
+details.origin summary{cursor:pointer;font-weight:600;color:var(--navy);padding:6px 0}
+details.origin h4{font:600 .9rem/1.3 Franklin,system-ui,sans-serif;margin:14px 0 4px;color:var(--navy)}
+.opic{margin:10px 0 6px}
+.opic img{transform:none}
+.onote{font-style:italic}
+/* The natural fibre share: one plain bar in one neutral colour. No traffic-light colours, ticks or medals. */
+.share{margin:22px 0 6px;padding:18px 18px 14px;background:var(--white);box-shadow:0 0 0 1px var(--line)}
+.share h2{font-size:1.25rem}
+.shn{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:10px 0 8px}
+.shn b{font:400 2.4rem/1 Caslon,Georgia,serif;color:var(--navy)}
+.shn span{color:var(--navy-soft)}
+.shbar{height:8px;background:#E7E4DC;border-radius:4px;overflow:hidden}
+.shbar i{display:block;height:100%;background:#8C877C;border-radius:4px}
+.shmain{margin:12px 0 6px}
+.shwhy{list-style:none;padding:0;margin:8px 0 10px}
+.shwhy button{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;padding:10px 0;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;color:var(--navy);font:inherit;cursor:pointer}
+.shwhy button .small{display:block;font-weight:400}
+.shnote{margin-top:6px}
+.shl{display:inline-block;margin-top:4px;color:var(--navy-soft)}
+/* Free scans and Hilo Pro */
+.count{margin:14px 0 6px;font-weight:600}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:6px 0 18px}
+.plan{padding:16px 14px;background:var(--white);box-shadow:0 0 0 1px var(--line);text-align:center}
+.plan b{display:block;font:400 1.7rem/1.1 Caslon,Georgia,serif;color:var(--navy)}
+.plan span{display:block;font-size:.82rem;color:var(--navy-soft);margin-top:4px}
+.btn[disabled]{opacity:.55;cursor:not-allowed}
+@media(prefers-reduced-motion:reduce){.hframe img{animation:none!important}}
+/* hilo-34 (founder): real photos instead of flat colour squares.
+   Round photo, thin ring in the fibre's stripe colour, so the colour key still reads. */
+.chip.ph{position:relative;border-radius:50%;overflow:hidden;background:var(--white);box-shadow:0 0 0 2px var(--white),0 0 0 3.5px var(--ring)}
+.chip.ph img{display:block;width:100%;height:100%;object-fit:cover;transform:none}
+
+.chip.sm{width:26px;height:26px;flex:none}
+.kinds{grid-template-columns:26px 1fr auto;gap:10px 12px}
+.kinds .chip:not(.ph){border-radius:50%}
+.shwhy .shw{flex:1;min-width:0}
+summary .chip,.frow .chip,.row .chip{flex:none}
+
+/* hilo-34 (Manager): more feeling on press and hover, calm like a fine watch shop, never flashy.
+   Only transform, opacity and shadow move, so it stays smooth on an older phone. All of it stops with "reduce motion".
+   Hover is only for a mouse (a phone has no hover, so nothing gets stuck). */
+.btn,.tile,.good,.wash button,.fgo,.shwhy button,summary,.tabs button,.pick button,#sheep-help{-webkit-tap-highlight-color:transparent}
+.tile,.good .g,.btn,.lift{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,background .2s,color .2s}
+.good .g{position:relative;overflow:hidden}
+.good .g img,.good .g svg,.tile .tp img{transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.fgo,.shwhy button,summary,.pick button,.tabs button{transition:transform .14s ease-out}
+/* Press: a small quick give (0.97), and a soft gold glow where the finger is. */
+.btn:active,.tile:active,.good:active,.wash button:active,.pick button:active{transform:scale(.97)}
+.fgo:active,.shwhy button:active,summary:active,.tabs button:active{transform:scale(.985)}
+.btn:active,.tile:active,.good:active .g,.pick button:active{box-shadow:0 0 0 4px rgba(220,197,148,.45)}
+.chip.ph img{transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.fgo:active .chip.ph img,.shwhy button:active .chip.ph img,summary:active .chip.ph img{transform:scale(1.1)}
+/* A thin gold line under a name, and a slow light across a photo card. */
+.fgo b,.shwhy b,summary b,.tile .t{background:linear-gradient(var(--brass),var(--brass)) 0 100%/0 1px no-repeat;transition:background-size .45s cubic-bezier(.2,.7,.2,1)}
+.tile::after,.good .g::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 38%,rgba(255,255,255,.38) 50%,transparent 62%);transform:translateX(-130%)}
+@media (hover:hover) and (pointer:fine){
+  .tile:hover,.good:hover .g{transform:translateY(-3px);box-shadow:0 12px 28px rgba(20,32,58,.13)}
+  .good:hover .g img,.good:hover .g svg,.tile:hover .tp img{transform:scale(1.045)}
+  .tile:hover::after,.good:hover .g::after{transform:translateX(130%);transition:transform 1.1s cubic-bezier(.3,.6,.2,1)}
+  .btn:hover{transform:translateY(-1px);box-shadow:0 8px 18px rgba(20,32,58,.16)}
+  .fgo:hover b,.shwhy button:hover b,summary:hover b,.tile:hover .t{background-size:100% 1px}
+  .fgo:hover .chip.ph img,.shwhy button:hover .chip.ph img,summary:hover .chip.ph img{transform:scale(1.1)}
+  .tabs button:not([aria-current]):hover::before{left:38%;width:24%;background:var(--brass)}
+  .tabs button:hover{color:var(--navy)}
+}
+/* Between screens: the old screen fades out quickly, the new one rises a little (see swap() in hilo.js). */
+::view-transition-old(page){animation:vfade .16s ease-in both;opacity:1}
+::view-transition-new(page){animation:rise .38s cubic-bezier(.2,.7,.2,1) .06s both}
+@keyframes vfade{to{opacity:0}}
+@media(prefers-reduced-motion:reduce){
+  .tile,.good .g,.btn,.lift,.fgo,.shwhy button,summary,.pick button,.tabs button,.chip.ph img,.good .g img,.good .g svg,.tile .tp img,.fgo b,.shwhy b,summary b,.tile .t{transition:none!important}
+  .tile:hover,.good:hover .g,.btn:hover,.btn:active,.tile:active,.good:active,.wash button:active,.pick button:active,.fgo:active,.shwhy button:active,summary:active,.tabs button:active,.good:hover .g img,.good:hover .g svg,.tile:hover .tp img,.chip.ph img{transform:none!important}
+  .tile::after,.good .g::after{display:none}
+}
+/* hilo-34: shop tiles show a real photo of where the main fibre comes from. */
+.tile.ptile::before{content:none}
+.tile .tp{display:block;position:relative;overflow:hidden;min-height:0;background:#E4E1D8}
+.tile .tp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+/* hilo-34: a real photo in the close-up, and a real care label when History is empty. */
+.cu-art .cu-photo{display:block;width:100%;height:100%;object-fit:cover}
+.hpic{margin:18px 0 0;max-width:260px}
+
+/* hilo-34: the corner sheep steps aside to the edge while the page scrolls, or when a button is under her. She stays tappable. */
+#sheep-help.tuck{transform:translateX(62%);opacity:.72}
+#sheep-help.tuck:hover,#sheep-help.tuck:focus-visible{transform:none;opacity:1}
+#sheep-help{transition:transform .25s ease-out,opacity .25s,box-shadow .2s}
+@media(prefers-reduced-motion:reduce){#sheep-help,#sheep-help.tuck{transition:none!important}}
+/* hilo-34: the gold line under a shop name is only as wide as the name. */
+.tile .t{width:fit-content;max-width:100%;background-origin:content-box}
+
+/* hilo-34: Compare shows the same small real photo next to each kind. */
+.ckind{display:inline-flex;align-items:center;gap:8px}
+
+/* hilo-35: bigger round photos (48px on Home, 40px in lists), cropped tight on the subject. No transform, so the crop stays with reduce motion. */
+.chip.ph{width:48px;height:48px}
+.row{grid-template-columns:48px 1fr auto}
+.chip.ph.sm,.frow .chip.ph,summary .chip.ph,.shwhy .chip.ph{width:40px;height:40px}
+.chip.ph .pc{position:absolute;top:0;right:0;bottom:0;left:0;overflow:hidden;font-style:normal}
+.chip.ph.two .pc{right:50%}
+.chip.ph.two .pc+.pc{left:50%;right:0}
+.chip.ph .pc img{position:absolute;max-width:none;width:calc(var(--z,1) * 100%);height:calc(var(--z,1) * 100%);left:calc(50% - var(--fx,.5) * var(--z,1) * 100%);top:calc(50% - var(--fy,.5) * var(--z,1) * 100%);object-fit:cover;object-position:var(--op,50% 50%);transform-origin:calc(var(--fx,.5) * 100%) calc(var(--fy,.5) * 100%)}
+.chip.ph.two .pc img{width:calc(var(--z,1) * 200%);left:calc(50% - var(--fx,.5) * var(--z,1) * 200%)}
+/* hilo-35: the corner sheep is sheep D from the opening: cream fleece on the navy night. */
+#sheep-help{background:#14203A;box-shadow:0 0 0 2px var(--white),0 0 0 3px var(--line),0 6px 18px rgba(20,32,58,.2)}
+#sheep-help:hover{box-shadow:0 0 0 2px var(--white),0 0 0 3px var(--brass-light),0 10px 24px rgba(20,32,58,.22)}
+#sheep-help[aria-expanded="true"]{box-shadow:0 0 0 2px var(--white),0 0 0 3.5px var(--brass),0 10px 24px rgba(20,32,58,.22)}
+/* hilo-35: the panel note and "Hide the sheep" always stay in view at the bottom; the questions and answers scroll above them. */
+#sheep-ask{padding-bottom:0}
+#sheep-ask .san{position:sticky;bottom:0;margin:8px -16px 0;padding:8px 16px 8px;background:var(--white);border-top:1px solid var(--line);line-height:1.4}
+#sheep-ask .san{padding-bottom:2px}#sheep-ask .san .textlink{display:block;min-height:40px;padding:8px 0}
+/* hilo-35: the guide is a calm band above the tab bar, with its own background. The bubble never floats over words:
+   the page scrolls above the band (the page has room at the bottom), like it does above the tab bar. */
+#guide-sheep{bottom:var(--bar,60px);background:var(--paper);border-top:1px solid var(--line);padding:8px 0 6px;box-shadow:0 -8px 16px rgba(250,249,246,.9)}
+#guide-sheep .gb{height:auto;min-height:52px}
+#guide-sheep .gbub{position:relative;right:auto;bottom:auto;margin:0 60px 4px auto;max-width:calc(100% - 60px)}
+/* Sheep D from the opening: cream fleece, with a thin navy edge so she stays clear on the light page. */
+#guide-sheep .gsf svg{filter:drop-shadow(0 0 1px #14203A) drop-shadow(0 0 .6px #14203A) drop-shadow(0 1px 1px rgba(20,32,58,.3))}
+@media (max-height:680px){#guide-sheep .gbub{right:auto;bottom:auto;margin-right:52px;max-width:calc(100% - 52px)}}
+/* hilo-35: result and wardrobe fibre kinds: one row each, room for the 40px photo (the shop filter chips are nav.kinds, they stay a sliding row) */
+div.kinds{display:grid;grid-template-columns:40px 1fr auto;gap:10px 12px;overflow:visible}
+/* hilo-36: when she comes back after the guide she takes her place at once, without a slide */
+#sheep-help.now{transition:none!important}
+/* hilo-37: while the guide shows, room at the bottom as tall as its band (set by guide.js), so no button stays hidden behind it */
+body.guiding .app{padding-bottom:calc(var(--bar,60px) + var(--gband,150px) + 16px)}

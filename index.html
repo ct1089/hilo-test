@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#14203A">
+<meta name="description" content="Understand what your clothes are made of."><title>Hilo: what are you really wearing?</title>
+<link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icon-180.png"><link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="hilo.css">
+</head>
+<body>
+<div class="app">
+  <header class="head dark">
+    <button class="side" id="back" type="button" data-t="Back" hidden>Back</button><button class="side" id="lang" type="button" lang="es">Español</button>
+    <button class="wordmark" type="button" data-go="home" aria-label="Hilo, home">HILO</button>
+    <button class="side" type="button" data-go="saved" data-t="Liked">Liked</button>
+  </header>
+  <main id="main" tabindex="-1"></main>
+  <nav class="tabs" aria-label="Main">
+    <button type="button" data-go="home" data-t="Scan">Scan</button>
+    <button type="button" data-go="fabrics" data-t="Fabrics">Fabrics</button>
+    <button type="button" data-go="compare" data-t="Compare">Compare</button>
+    <button type="button" data-go="shops" data-t="Shops">Shops</button>
+    <button type="button" data-go="learn" data-t="Learn">Learn</button>
+  </nav>
+  <p class="toast" id="toast" role="status"></p>
+</div>
+<script src="content.js"></script>
+<script src="new-fibres.js"></script>
+<script src="eu-fibres.js"></script>
+<script src="es.js"></script>
+<script src="label.js"></script>
+<script src="lines.js"></script>
+<script src="photo.js"></script>
+<script src="shops.js"></script>
+<script src="photos.js"></script><script src="score.js"></script><script src="origins.js"></script><script src="hilo.js"></script><script src="motion.js"></script><script src="hilo-sheep.js"></script><script src="intro.js"></script><script src="guide.js"></script><script src="sheep-faq.js"></script><script src="helper.js"></script>
+</body>
+</html>
