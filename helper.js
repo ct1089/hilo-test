@@ -16,9 +16,9 @@
   var CHIPS = ["use-scan", "use-privacy", "label-percent", "fibre-types", "fibre-polyester-plastic"];
   var SCREEN = { home: "Home", scan: "Scan a label", type: "Type it in", compare: "Compare", fabrics: "Fabrics", shops: "Shops", learn: "Learn", pro: "Hilo Pro", saved: "Liked", history: "History", howshare: "How we work this out" };
 
-  function es() { return document.documentElement.lang === "es"; }
-  function T(s) { var u = es() && window.HILO_ES && window.HILO_ES.ui || {}; return u[s] || s; }
-  function L(o) { return o[es() ? "es" : "en"] || o.en; }
+  function es() { return document.documentElement.lang; }
+  function T(s) { var u = { es: window.HILO_ES, fr: window.HILO_FR }[es()]; return u && u.ui[s] || s; }
+  function L(o) { return o[es()] || o.en; }
   function calm() { return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches); }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   /* No capitals or accents: "¿Qué?" matches "que". */
@@ -37,32 +37,32 @@
     FAQ.forEach(function (e) {
       if (e === FALL) return;
       var n = 0;
-      e.k.en.concat(e.k.es).forEach(function (k) { var w = plain(k); if (w.trim() && p.indexOf(w) > -1) n += 3 + w.length / 4; });
-      plain(e.q.en + " " + e.q.es).split(" ").forEach(function (w) { if (w.length > 2 && SMALL.indexOf(" " + w + " ") < 0 && p.indexOf(" " + w + " ") > -1) n += w.length > 4 ? 2 : 1; });
+      e.k.en.concat(e.k.es, e.k.fr || []).forEach(function (k) { var w = plain(k); if (w.trim() && p.indexOf(w) > -1) n += 3 + w.length / 4; });
+      plain(e.q.en + " " + e.q.es + " " + (e.q.fr || "")).split(" ").forEach(function (w) { if (w.length > 2 && SMALL.indexOf(" " + w + " ") < 0 && p.indexOf(" " + w + " ") > -1) n += w.length > 4 ? 2 : 1; });
       (e.matchOnly || []).forEach(function (k) { if (p.indexOf(plain(k).replace("y ", "")) > -1) n += 99; });
       if (n > top) { top = n; best = e; }
     });
     /* hilo-36: "what is <fibre>", unless a fixed answer fits better; hilo-37: match-only wins */
     var f = fibreIn(p);
-    if (f && top < 99 && ((/^ (what (is|are|s)|whats|que (es|son)) /.test(p) || p === f[1]) && !(best && best.link === "fibre:" + f[0].id && /^What is/.test(best.q.en)) || top < 2)) return fibreAnswer(f[0]);
+    if (f && top < 99 && ((/^ (what (is|are|s)|whats|que (es|son)|qu est ce que|c est quoi) /.test(p) || p === f[1]) && !(best && best.link === "fibre:" + f[0].id && /^What is/.test(best.q.en)) || top < 2)) return fibreAnswer(f[0]);
     return top >= 2 ? best : FALL;
   }
   /* All fibre names, longest first */
   var NAMES;
   function fibreIn(p) {
-    var C = window.VEZELWIJS_CONTENT, X = window.HILO_ES && window.HILO_ES.facts || {};
+    var C = window.VEZELWIJS_CONTENT, X = window.HILO_ES && window.HILO_ES.facts || {}, Y = window.HILO_FR && window.HILO_FR.facts || {};
     if (!C) return null;
     if (!NAMES) {
       NAMES = [];
-      C.fabrics.forEach(function (b) { [b.names.en, b.names.es, (X[b.id] || {}).name].concat(b.labelNames).forEach(function (n) { n = n && plain(n.replace(/ \(.*/, "")); if (n && n.length > 4 && SMALL.indexOf(n) < 0) NAMES.push([b, n]); }); });
+      C.fabrics.forEach(function (b) { [b.names.en, b.names.es, (X[b.id] || {}).name, (Y[b.id] || {}).name].concat(b.labelNames).forEach(function (n) { n = n && plain(n.replace(/ \(.*/, "")); if (n && n.length > 4 && SMALL.indexOf(n) < 0) NAMES.push([b, n]); }); });
       NAMES.sort(function (a, b) { return b[1].length - a[1].length; });
     }
     for (var i = 0; i < NAMES.length; i++) if (p.indexOf(NAMES[i][1]) > -1) return NAMES[i];
     return null;
   }
   function fibreAnswer(b) {
-    var x = window.HILO_ES.facts[b.id] || {};
-    return { id: "fibre-what-" + b.id, q: { en: b.names.en, es: x.name || b.names.es }, a: { en: b.what.en, es: x.what || b.what.es }, link: "fibre:" + b.id, pose: "point" };
+    var x = window.HILO_ES.facts[b.id] || {}, y = (window.HILO_FR || { facts: {} }).facts[b.id] || {};
+    return { id: "fibre-what-" + b.id, q: { en: b.names.en, es: x.name || b.names.es, fr: y.name }, a: { en: b.what.en, es: x.what || b.what.es, fr: y.what }, link: "fibre:" + b.id, pose: "point" };
   }
 
   var btn, sheep, panel, open = false, last = null, timer = 0;
