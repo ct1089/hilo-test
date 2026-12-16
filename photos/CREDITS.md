@@ -12,10 +12,16 @@ Our own pictures, made with AI for Hilo. No brand, no logo, no real product. The
 | ai-wool-sweater.webp | A cream knitted wool sweater |
 | ai-cotton-tee.webp | A plain white cotton T-shirt |
 
-## Real photo of cloth
+## Real photos of cloth
+
+Wikimedia Commons. hilo-38: each file page was opened on 16 Dec 2026 to check the licence and the author. Shown unchanged, only cropped to 4:3 and made smaller (640x480). No faces, no brands or logos.
 
 | File | Title | Author | Licence | Source |
 |---|---|---|---|---|
+| cotton-cloth.webp | Undyed denim cotton broken twill | Olgierd Rudak | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | https://commons.wikimedia.org/wiki/File:Undyed_denim_cotton_broken_twill.jpg |
+| linen-cloth.webp | Linen, Texture (2242358989) | Gordana Adamovic-Mladenovic | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | https://commons.wikimedia.org/wiki/File:Linen,_Texture_(2242358989).jpg |
+| wool-cloth.webp | Blue wool texture | M0tty | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | https://commons.wikimedia.org/wiki/File:Blue_wool_texture.jpg |
+| viscose-cloth.webp | Rayon sample | Arkirkland | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | https://commons.wikimedia.org/wiki/File:Rayon_sample.jpg |
 | silk-cloth.webp | Indian-dupioni-silk-fabrics | Smriti tripathi | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) | https://commons.wikimedia.org/wiki/File:Indian-dupioni-silk-fabrics.JPG |
 
 ## Where fibres come from (origins/)
