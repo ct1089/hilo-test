@@ -39,7 +39,7 @@
       var n = 0;
       e.k.en.concat(e.k.es).forEach(function (k) { var w = plain(k); if (w.trim() && p.indexOf(w) > -1) n += 3 + w.length / 4; });
       plain(e.q.en + " " + e.q.es).split(" ").forEach(function (w) { if (w.length > 2 && SMALL.indexOf(" " + w + " ") < 0 && p.indexOf(" " + w + " ") > -1) n += w.length > 4 ? 2 : 1; });
-      var o = e.matchOnly; if (o) o.en.concat(o.es).forEach(function (k) { if (p.indexOf((" " + k + " ").replace("y ", "")) > -1) n += 99; });
+      (e.matchOnly || []).forEach(function (k) { if (p.indexOf(plain(k).replace("y ", "")) > -1) n += 99; });
       if (n > top) { top = n; best = e; }
     });
     /* hilo-36: "what is <fibre>", unless a fixed answer fits better; hilo-37: match-only wins */
