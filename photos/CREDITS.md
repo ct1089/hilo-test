@@ -61,6 +61,21 @@ Wikimedia Commons. Each file page was opened on 16 Dec 2026 to check the licence
 | origins/wool-yarn.webp | Worsted wool yarn | Pschemp | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | https://commons.wikimedia.org/wiki/File:Worsted_wool_yarn.JPG |
 | origins/yak.webp | Domestic yak (87748) | Gannu03 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | https://commons.wikimedia.org/wiki/File:Domestic_yak_(87748).jpg |
 
+## More photos so fibres do not share one photo (hilo-39)
+
+From Wikimedia Commons, cropped to 4:3 and made smaller (640 x 480). Nothing else changed.
+
+| File | Title | Author | Licence | Source |
+|---|---|---|---|---|
+| origins/cotton-flower.webp | Cotton Plant flower in Bhopal 01 | Suyash.dwivedi | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | https://commons.wikimedia.org/wiki/File:Cotton_Plant_flower_in_Bhopal_01.jpg |
+| origins/cotton-seeds.webp | Cotton seeds - 01 | USDA | [Public domain](https://commons.wikimedia.org/wiki/File:Cotton_seeds_-_01.jpg) | https://commons.wikimedia.org/wiki/File:Cotton_seeds_-_01.jpg |
+| origins/recycled-wool.webp | Recycled wool pile | Alesjif | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | https://commons.wikimedia.org/wiki/File:Recycled_wool_pile.jpg |
+| origins/eucalyptus-leaves.webp | Eucalyptus gundal leaves adult | Thouny | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) | https://commons.wikimedia.org/wiki/File:Eucalyptus_gundal_leaves_adult.jpg |
+| origins/pe-pellets.webp | Polyethylene balls5 | Lluis tgn | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | https://commons.wikimedia.org/wiki/File:Polyethylene_balls5.jpg |
+| origins/acrylic-yarn.webp | Crochetgreen | Stickpen | [Public domain](https://commons.wikimedia.org/wiki/File:Crochetgreen.jpg) | https://commons.wikimedia.org/wiki/File:Crochetgreen.jpg |
+| origins/pu-foam.webp | Molded polyurethane foam | Silverchemist at English Wikipedia | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | https://commons.wikimedia.org/wiki/File:Molded_polyurethane_foam.JPG |
+| origins/rubber-sheet.webp | Natural rubber drying 1 | Slashme | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | https://commons.wikimedia.org/wiki/File:Natural_rubber_drying_1.jpg |
+
 ## Example garment photos for Compare (hilo-32)
 
 Stand-ins under the [Unsplash License](https://unsplash.com/license). No brand, no logo, no face. Cropped square and made smaller. In ex-white.webp the small brand tag in the neck was painted out. The app calls them "Example picture" and never says what they are made of.
