@@ -13,22 +13,26 @@ var SHAPES=[["sweater","Sweater"],["polo","Polo shirt"],["tee","T-shirt"],["trou
 var state={item:{id:"",text:"",shape:"sweater",name:"",wash:""},group:"",fq:"",reading:false,check:null,shape:"sweater",result:null,saved:[],cmp:["100% linen","60% cotton, 40% polyester"],q:"",depth:0,shop:0,store:0,brand:0,at:-1,photo:null,draft:"",home:0};
 
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
-function num(n){var t=HILO_LABEL.num(n);return LANG==="es"?t.replace(".",","):t}
+function num(n){var t=HILO_LABEL.num(n);return LANG==="en"?t:t.replace(".",",")}
 /* Language. The code, the saved garments and the label reader always keep English words.
-   Only what is shown is translated, with the texts in es.js. A text without a translation stays English. */
-var LANG="en",ES=window.HILO_ES;
-function T(s){var t=LANG==="es"&&ES.ui[s]||s,a=arguments;return t.replace(/\{(\d)\}/g,function(m,i){return a[+i+1]})}
+   Only what is shown is translated, with the texts in es.js and fr.js. A text without a translation stays English. */
+var LANG="en",ES=window.HILO_ES,FR=window.HILO_FR||{ui:{},facts:{}},FRL=window.HILO_FR_LOCAL||{notes:{}};
+function D(){return LANG==="fr"?FR:ES}
+function T(s){var t=LANG!=="en"&&D().ui[s]||s,a=arguments;return t.replace(/\{(\d)\}/g,function(m,i){return a[+i+1]})}
 /* Fact texts of a fabric or symbol in the chosen language. */
-function fact(o,k){var e=LANG==="es"&&ES.facts[o.id],v=k==="name"&&o.names?o.names:o[k];return e&&e[k]||LANG==="es"&&v.es||v.en}
+function fact(o,k){var e=LANG!=="en"&&D().facts[o.id],v=k==="name"&&o.names?o.names:o[k];return e&&e[k]||LANG!=="en"&&v[LANG]||v.en}
 /* "algodón egipcio": the extra words of the label stay visible after the fibre name, as written. */
 function fibre(x){var e=x.extra?" ("+x.extra+")":"";
-  if(LANG!=="es"||!x.f)return x.name+e;
+  if(LANG==="en"||!x.f)return x.name+e;
+  if(LANG==="fr"){var m=fact(x.f,"name").replace(/ \(.*/,"");return(m===(x.f.names||x.f.name).en.replace(/ \(.*/,"")?x.name:/^Recycled /.test(x.name)&&!/^recycled-/.test(x.f.id)?m+(/^(laine|soie|viscose|ramie|fibre)/i.test(m)?" recyclée":" recyclé"):m)+e}
   var n=fact(x.f,"name").replace(/ \(.*/,"");return(/^Recycled /.test(x.name)&&!/^recycled-/.test(x.f.id)?n+(/a$/.test(n)?" reciclada":" reciclado"):n)+e;
 }
 /* The words of a label, as shown. The label reader understands these words in both languages. */
 /* "Lining (Sleeves)": the lining of the sleeves. Both words are translated. */
 function part(n){var m=/^(.+) \((.+)\)$/.exec(n);if(m)return part(m[1])+" ("+part(m[2]).toLowerCase()+")";return n==="Back"&&LANG==="es"?T("Back part"):T(n)}
 function list(p){return p.list.map(function(x){return num(x.p)+"% "+fibre(x).toLowerCase()}).join(", ")}
+/* hilo-40: French puts a space before the colon ("Votre étiquette : …"). Only for shown text, not for what is parsed. */
+function CL(){return LANG==="fr"?" : ":": "}
 function head(r){return(r.part?part(r.part)+": ":"")+list(r)}
 function full(r){return[head(r)].concat(r.others.map(function(o){return part(o.part)+": "+list(o)}),silent(r)).join("\n")}
 /* Parts that the shop says nothing about, such as "Waistband: not stated by the shop". */
@@ -36,14 +40,15 @@ function silent(r){return(r.missing||[]).map(function(n){return part(n)+": "+T("
 function local(t){var r=HILO_LABEL.read(t);return r.ok?full(r):t}
 /* A photo proposal can have a "?" in it, so only the known names are changed there. */
 function proposal(t){
-  if(LANG!=="es")return t;
+  if(LANG==="en")return t;
   return t.split("\n").map(function(l){var m=/^([^:%]+): /.exec(l);return(m?part(m[1])+": ":"")+l.slice(m?m[0].length:0).split(", ").map(function(w){var r=HILO_LABEL.read("100% "+w.replace(/^(\?|[\d.]+)% /,""));return r.ok&&r.list[0].f?w.match(/^(\?|[\d.]+)/)[0].replace(".",",")+"% "+fibre(r.list[0]).toLowerCase():w}).join(", ")}).join("\n");
 }
 function setLang(l){
-  LANG=l==="es"&&ES?"es":"en";document.documentElement.lang=LANG;document.title=T("Hilo: what are you really wearing?");
+  LANG=l==="es"&&ES?"es":l==="fr"?"fr":"en";document.documentElement.lang=LANG;document.title=T("Hilo: what are you really wearing?");
   document.querySelectorAll("[data-t]").forEach(function(b){b.textContent=T(b.dataset.t)});
   $(".wordmark").setAttribute("aria-label",T("Hilo, home"));$(".tabs").setAttribute("aria-label",T("Main"));
-  var b=$("#lang");b.textContent=LANG==="es"?"English":"Español";b.lang=LANG==="es"?"en":"es";
+  /* hilo-40 (founder): three short codes, EN · ES · FR. The chosen one is pressed. */
+  var b=$("#lang");b.setAttribute("aria-label",T("Language"));b.querySelectorAll("[data-lang]").forEach(function(x){x.setAttribute("aria-pressed",String(x.dataset.lang===LANG))});topHeart();
 }
 /* For searching: small letters and no accents, so "algodon" finds "algodón". */
 function norm(s){return s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/\s+/g," ").trim()}
@@ -72,13 +77,15 @@ function pastKeep(){try{localStorage.setItem("hilo-history",JSON.stringify(PAST)
 try{LIKES=JSON.parse(localStorage.getItem("hilo-likes")||"[]").filter(goodLike)}catch(e){LIKES=[]}
 try{PAST=JSON.parse(localStorage.getItem("hilo-history")||"[]").filter(okPast).slice(0,MAXH)}catch(e){PAST=[]}
 function liked(k){return LIKES.some(function(x){return likeKey(x)===k})}
-/* The heart. aria-pressed tells a screen reader whether it is on. */
-var HEARTSVG='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20.5s-7.5-4.6-7.5-10.1A4.2 4.2 0 0 1 12 7.6a4.2 4.2 0 0 1 7.5 2.8c0 5.5-7.5 10.1-7.5 10.1z"/></svg>';
+/* The heart. aria-pressed tells a screen reader whether it is on. hilo-40 (founder): a plain heart, outline, filled when liked. */
+var HEARTSVG='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20.2l-1.3-1.2C6 14.8 3 12.1 3 8.7 3 6 5.1 3.9 7.8 3.9c1.6 0 3.1.8 4.2 2 1.1-1.2 2.6-2 4.2-2C18.9 3.9 21 6 21 8.7c0 3.4-3 6.1-7.7 10.3z"/></svg>';
+/* The heart in the header is filled when anything is liked. */
+function topHeart(){var t=document.querySelector&&document.querySelector(".liketop");if(t&&t.classList)t.classList.toggle("on",LIKES.length>0)}
 function heart(x,label){var k=likeKey(x);HEART[k]=x;return'<button type="button" class="heart" data-like="'+esc(k)+'" aria-pressed="'+liked(k)+'" aria-label="'+esc(T("Like: {0}",label))+'">'+HEARTSVG+'</button>'}
 function like(k){
   var i=LIKES.findIndex(function(x){return likeKey(x)===k}),x=HEART[k],ok;
   if(i>-1)LIKES.splice(i,1);else if(x&&goodLike(x))LIKES.unshift(x);else return;
-  ok=likesKeep();document.querySelectorAll("[data-like]").forEach(function(b){if(b.dataset.like===k)b.setAttribute("aria-pressed",i<0)});
+  ok=likesKeep();topHeart();document.querySelectorAll("[data-like]").forEach(function(b){if(b.dataset.like===k)b.setAttribute("aria-pressed",i<0)});
   /* On the Liked screen an item that is no longer liked goes away at once. Focus moves to the next heart, or to the title. */
   if(i>-1&&now==="saved")document.querySelectorAll("[data-like]").forEach(function(b){if(b.dataset.like!==k)return;var row=b.closest(".frow,.liked > div");if(!row)return;
     var all=[].slice.call(document.querySelectorAll("main [data-like]")),n=all[all.indexOf(b)+1]||all[all.indexOf(b)-1],sec=row.parentNode.closest("section");row.remove();
@@ -248,19 +255,23 @@ var AI=window.HILO_AI_PICS||[];
 function slides(){var l=AI.map(function(p){return{p:p}});LOCAL.forEach(function(s){wares(s).filter(function(g){return pure(g)&&own(g.photo)}).slice(0,2).forEach(function(g){l.push({s:s,g:g})})});return l}
 function hero(){
   var l=slides();if(!l.length)return"";var x=l[state.home%l.length],img,tag,txt;
-  if(x.p){var p=x.p,lab=local(p.label);img='<img src="'+esc(p.file)+'" width="'+p.w+'" height="'+p.h+'" alt="'+esc(words2(p.alt))+'" decoding="async">';tag=lab;txt='<b>'+esc(cap(lab))+'</b><span class="small">'+T('Example: a picture made with AI for Hilo, not a real product.')+' '+T('Tap the picture for another.')+'</span>'}
+  if(x.p){var p=x.p,lab=local(p.label);img='<img src="'+esc(p.file)+'" width="'+p.w+'" height="'+p.h+'" alt="'+esc(words2(p.alt))+'" decoding="async">';tag=lab;txt='<span class="small">'+T('Tap the picture for another.')+'</span><span class="vh">'+T('Example: a picture made with AI for Hilo, not a real product.')+'</span>'}
   else{var g=x.g,r=read(String(g.composition));img='<img src="'+esc(g.photo)+'" alt="'+esc(g.name)+'" decoding="async">';tag=head(r);txt='<b>'+esc(g.name)+'</b><span class="small">'+T('At {0}',esc(x.s.name))+(filled(g.price)?', '+esc(g.price):'')+'<br>'+T('According to the shop: {0}',esc(g.composition))+'<br>'+T('Hilo is not linked to this shop.')+' '+T('Tap the picture for another.')+'</span>'}
   var u=x.g?plainLink(x.g.link):"";
   /* hilo-32 (Manager): a shop garment is not an example. Screen readers hear the garment, the shop and "according to the shop". */
   var say=x.g?T('{0} at {1}, according to the shop: {2}. Show the next picture.',x.g.name,x.s.name,String(x.g.composition)):T('Show another example garment');
-  return'<button class="next" type="button" data-act="next" aria-label="'+esc(say)+'"><span class="hshot"><span class="hframe">'+img+'</span><span class="sewn" aria-hidden="true">'+esc(tag.toUpperCase())+'</span></span></button><p class="caption">'+txt+'</p>'+(u?'<p class="small hlink">'+away(u,T('See it at the shop'))+'</p>':'');
+  return'<button class="next" type="button" data-act="next" aria-label="'+esc(say)+'"><span class="hshot"><span class="hframe">'+img+'</span><span class="sewn" aria-hidden="true">'+esc(cap(tag))+'</span>'+'</span></button><p class="caption">'+txt+'</p>'+(u?'<p class="small hlink">'+away(u,T('See it at the shop'))+'</p>':'');
 }
 /* hilo-13b: real photos with a free licence, saved in the app (photos.js). Each one shows who made it and its licence.
    A photo is shown as a fibre only when the museum or the photographer says what it is made of. */
 var PICS=window.HILO_PHOTOS||[];
 function pics(use){return PICS.filter(function(p){return p.use.indexOf(use)>-1})}
 function fabricById(id){return C.fabrics.filter(function(f){return f.id===id})[0]}
-function words2(o){return LANG==="es"?o.es:o.en}
+function words2(o){return o[LANG]||o.en}
+/* hilo-39: the brand photo credit is written in English in brands-local.js. In Spanish it is rebuilt from the same parts.
+   A credit in any other form is shown as written. */
+function bcredit(s){var m=/^Product (photos?): (.+), from (\S+), read on (\d{1,2}) (January|February|March|April|May|June|July|August|September|October|November|December) (\d{4})\. Hilo cropped (?:it|them) so that no faces? shows?\.$/.exec(s);
+  if(!m)return esc(s);return esc(T(m[1]==="photos"?"Product photos: {0}, from {1}, read on {2}. Hilo cropped them so that no faces show.":"Product photo: {0}, from {1}, read on {2}. Hilo cropped it so that no face shows.",m[2],m[3],T("{0} "+m[5]+" {1}",LANG==="fr"&&m[4]==="1"?"1er":m[4],m[6])))}
 function credit(p){return T("Photo: {0}",esc(p.author||T("author not known")))+', '+away(p.licenceUrl||p.page,p.licence==="Public domain"?T('Public domain'):esc(p.site?T(p.licence):p.licence))+', '+away(p.page,p.site||"Wikimedia Commons")+(p.cropped?". "+T("Cropped and made smaller."):"")}
 /* hilo-32 (Manager): Compare shows a real-looking garment photo for each label, picked by its main fibre
    (the fibre with half of the label or more). Linen, cotton and wool get our AI pictures; other labels get a plain stand-in photo.
@@ -272,8 +283,9 @@ function exFor(r){
   if(!t||t.p<50)id="ex-white";else if(EXMAP[t.f.id])id=EXMAP[t.f.id];else id=t.type==="synthetic"?"ex-top":"ex-floral";
   return AI.concat(EXP).filter(function(p){return p.id===id})[0];
 }
-function exPic(r,k){var p=exFor(r);if(!p)return stage(r,"tee");
-  return'<figure class="pic expic"><div class="frame"><img src="'+esc(p.file)+'" width="'+p.w+'" height="'+p.h+'" alt="'+esc(words2(p.alt))+'" decoding="async"></div><figcaption class="credit"><b>'+k+': '+T('Example picture')+'</b><br>'+(p.site?credit(p):T('Picture made with AI for Hilo. Not a real product.'))+'</figcaption></figure>'}
+// hilo-39: when B would show the same example picture as A, B shows the drawing instead.
+function exPic(r,k,not){var p=exFor(r);if(!p||p===not)return stage(r,"tee");
+  return'<figure class="pic expic"><div class="frame"><img src="'+esc(p.file)+'" width="'+p.w+'" height="'+p.h+'" alt="'+esc(words2(p.alt))+'" decoding="async"></div><figcaption class="credit"><b>'+k+CL()+T('Example picture')+'</b><br>'+(p.site?credit(p):T('Picture made with AI for Hilo. Not a real product.'))+'</figcaption></figure>'}
 /* hilo-31: a picture made with AI for Hilo. Never a real product, and it says so. */
 function aiPic(p){return'<figure class="pic"><div class="frame ai"><img src="'+esc(p.file)+'" width="'+p.w+'" height="'+p.h+'" alt="'+esc(words2(p.alt))+'" loading="lazy" decoding="async"></div><figcaption class="credit">'+T('Picture made with AI for Hilo. Not a real product.')+'</figcaption></figure>'}
 function pic(p,cls){return'<figure class="pic'+(cls?" "+cls:"")+'"><div class="frame" data-depth><img src="'+esc(p.file)+'" width="'+p.w+'" height="'+p.h+'" alt="'+esc(words2(p.alt))+'" loading="lazy" decoding="async"></div><figcaption class="credit">'+(p.general?T("General picture.")+" ":"")+credit(p)+'</figcaption></figure>'}
@@ -284,10 +296,13 @@ function cards(){var l=[["cotton","cotton-boll"],["linen","flax-field"],["wool",
 /* hilo-31: where a fibre comes from, behind "Know more" (origins.js: the texts of content/fibre-origins.md, word for word,
    and real photos with a free licence). A photo that is not of the fibre itself says so. A fibre without a fitting photo shows no photo. */
 var OR=window.HILO_ORIGINS||{texts:{},photos:{},use:{}};
-function knowMore(f,open){var t=OR.texts[f.id];if(!t)return"";var w=LANG==="es"&&t.es||t.en;
-  var ph=(OR.use[f.id]||[]).filter(function(u){return OR.photos[u[0]]}).map(function(u){var p=OR.photos[u[0]];return'<figure class="pic opic"><div class="frame"><img src="'+esc(p.file)+'" width="'+p.w+'" height="'+p.h+'" alt="'+esc(words2(p.alt))+'" loading="lazy" decoding="async"></div><figcaption class="credit">'+(u[1]?'<span class="onote">'+esc(words2(u[1]))+'</span><br>':'')+credit(p)+'</figcaption></figure>'}).join("");
+/* hilo-39 (founder): a "Know more" photo shows only under the first fibre in the list that uses it, so no fibre repeats another's photo. */
+var USEDBY=null;
+function oneOwner(k,id){if(!USEDBY){USEDBY={};C.fabrics.forEach(function(g){(OR.use[g.id]||[]).forEach(function(u){if(!USEDBY[u[0]])USEDBY[u[0]]=g.id})})}return!USEDBY[k]||USEDBY[k]===id}
+function knowMore(f,open){var t=OR.texts[f.id];if(!t)return"";var w=t[LANG]||t.en;
+  var ph=(OR.use[f.id]||[]).filter(function(u){return OR.photos[u[0]]&&oneOwner(u[0],f.id)}).map(function(u){var p=OR.photos[u[0]];return'<figure class="pic opic"><div class="frame"><img src="'+esc(p.file)+'" width="'+p.w+'" height="'+p.h+'" alt="'+esc(words2(p.alt))+'" loading="lazy" decoding="async"></div><figcaption class="credit">'+(u[1]?'<span class="onote">'+esc(words2(u[1]))+'</span><br>':'')+credit(p)+'</figcaption></figure>'}).join("");
   var body=w.text?'<p>'+esc(w.text)+'</p>':[["where","Where it comes from"],["how","How it becomes yarn"],["good","Good to know"]].filter(function(k){return w[k[0]]}).map(function(k){return'<h4>'+T(k[1])+'</h4><p>'+esc(w[k[0]])+'</p>'}).join("");
-  return'<details class="origin"'+(open?" open":"")+'><summary>'+T('Know more: where it comes from')+'</summary><div class="obody">'+ph+body+((t.src||[]).length?'<p class="small" style="margin-top:10px">'+T('Sources')+': '+t.src.map(function(s){return away(s[1],esc(s[0]))}).join(" · ")+'</p>':'')+'</div></details>'}
+  return'<details class="origin"'+(open?" open":"")+'><summary>'+T('Know more: where it comes from')+'</summary><div class="obody">'+ph+body+((t.src||[]).length?'<p class="small" style="margin-top:10px">'+T('Sources')+CL()+t.src.map(function(s){return away(s[1],esc(s[0]))}).join(" · ")+'</p>':'')+'</div></details>'}
 function short(s){return s.replace(/ \(.*/,"").toLowerCase()}
 function cap(s){return s.charAt(0).toUpperCase()+s.slice(1)}
 /* hilo-34 (founder): "I want it real". A small real photo instead of a flat colour square.
@@ -296,17 +311,24 @@ function cap(s){return s.charAt(0).toUpperCase()+s.slice(1)}
 // hilo-35: tight crops so the small round photo shows the subject (focus x, focus y, zoom, which side of the photo).
 var CROP={"cotton-boll":[.45,.5,1.08,""],"wool-sheep":[.61,.55,1.7,"100% 50%"],"merino":[.55,.52,3.6,""],"pulp-bales":[.5,.55,1.15,"100% 50%"],"plastic-pellets":[.5,.5,2.2,""]};
 function cropStyle(k){var c=CROP[k];return c?' style="--fx:'+c[0]+';--fy:'+c[1]+';--z:'+c[2]+(c[3]?';--op:'+c[3]:"")+'"':""}
-var TYPEPIC={plant:"cotton-boll",animal:"merino",regenerated:"pulp-bales",synthetic:"plastic-pellets"};
-// hilo-35: for the small round photo, wool uses the light Merino sheep photo: the wool-sheep photo is too dark at 40px.
-var THUMBPIC={"wool":"merino","recycled-wool":"merino"};
-function picKey(id,type){if(THUMBPIC[id]&&OR.photos[THUMBPIC[id]])return THUMBPIC[id];var u=OR.use[id]||OR.use[String(id).replace(/^recycled-/,"")],k=u&&u[0]&&u[0][0];return k&&OR.photos[k]?k:(OR.photos[TYPEPIC[type]]?TYPEPIC[type]:"")}
+// The four kinds on Home ("How to read the stripe"). hilo-39: plant shows hemp, because the cotton photo is already in the cards above.
+var TYPEPIC={plant:"hemp-field",animal:"merino",regenerated:"pulp-bales",synthetic:"plastic-pellets"};
+// hilo-35: the wool-sheep photo is too dark at 40px. hilo-39: wool uses its own yarn photo, merino keeps the Merino sheep.
+var THUMBPIC={"wool":"wool-yarn"};
+/* hilo-39 (founder): "most fabrics should not repeat a photo". A photo is the small round photo of ONE fibre only:
+   the first fibre in the list that uses it. Every other fibre gets the plain colour dot, never a copy of another fibre's photo. */
+var OWNER=null;
+function ownKey(id){var u=OR.use[id],k=THUMBPIC[id]||(u&&u[0]&&u[0][0]);return k&&OR.photos[k]?k:""}
+function picKey(id){if(!OWNER){OWNER={};C.fabrics.forEach(function(f){var k=ownKey(f.id);if(k&&!OWNER[k])OWNER[k]=f.id})}
+  var k=ownKey(id);return k&&OWNER[k]===id?k:""}
 function thumb(keys,c,cls){keys=[].concat(keys).filter(function(k){return k&&OR.photos[k]});cls=cls?" "+cls:"";
   if(!keys.length)return'<span class="chip'+cls+'" style="background:'+c+'"></span>';
   return'<span class="chip ph'+(keys.length>1?" two":"")+cls+'" style="--ring:'+c+'">'+keys.map(function(k){return'<i class="pc"><img src="'+esc(OR.photos[k].file)+'" alt="" loading="lazy" decoding="async"'+cropStyle(k)+'></i>'}).join("")+'</span>'}
 function fthumb(id,type,c,cls){return thumb(picKey(id,type),c,cls)}
 /* The three kinds on a result. Natural is plant and animal, so it shows both. "Not known" has no photo. */
 var KINDPIC={Natural:["cotton-boll","merino"],Regenerated:["pulp-bales"],Synthetic:["plastic-pellets"]};
-function kindRow(x){return thumb(KINDPIC[x[0]]||[],x[2],"sm")+'<span>'+T(x[0])+'</span>'}
+// hilo-39: a kind row leaves out a photo that a fibre on the same screen already shows.
+function kindRow(x,used){return thumb((KINDPIC[x[0]]||[]).filter(function(k){return(used||[]).indexOf(k)<0}),x[2],"sm")+'<span>'+T(x[0])+'</span>'}
 function legend(){return'<div style="margin-top:16px">'+[["plant","Plant fibre","Cotton, linen, hemp"],["animal","Animal fibre","Wool, cashmere, silk"],["regenerated","Regenerated fibre","Viscose, modal, lyocell"],["synthetic","Synthetic fibre","Polyester, nylon, elastane"]].map(function(x){return'<div class="row">'+thumb(TYPEPIC[x[0]],COL[x[0]][0])+'<span><b style="font-weight:600">'+T(x[1])+'</b><br><span class="small">'+T(x[2])+'</span></span><span></span></div>'}).join("")+'<p class="small" style="margin-top:12px">'+T('Who took the small round photos?')+' <button class="textlink" type="button" data-go="learn">'+T('See Photo credits in Learn')+'</button></p></div>'}
 
 /* hilo-31: free scans. 5 label scans a month are free. Hilo Pro (unlimited scans) is not for sale yet: "Coming soon".
@@ -408,8 +430,8 @@ V.result=function(){
   var rows=[["Natural",k.natural,COL.plant[0]],["Regenerated",k.regenerated,COL.regenerated[0]],["Synthetic",k.synthetic,COL.synthetic[0]],["Not known",k.unknown,COL.unknown[0]]].filter(function(x){return x[1]||x[0]==="Natural"||x[0]==="Synthetic"});
   return'<div class="pick center" role="group" aria-label="'+T('Kind of garment')+'">'+SHAPES.map(function(s){return'<button type="button" data-shape="'+s[0]+'" aria-pressed="'+(s[0]===state.shape)+'">'+T(s[1])+'</button>'}).join("")+'</div>'+
   '<div class="pad" style="padding-top:26px"><div class="vitrine"><div class="vit-g">'+stage(r,state.shape)+spots()+'</div><p class="vlabel" aria-hidden="true">'+r.list.map(function(x){return'<span>'+num(x.p)+'% '+esc(fibre(x))+'</span>'}).join('<i> · </i>')+'</p><button class="textlink vzoom" type="button" data-act="closeup">'+T('See the fabric up close')+'</button></div><p id="spot" class="small" role="status" style="text-align:center;min-height:3.1em;margin:8px 0 22px">'+T('Tap a point on the garment.')+'</p>'+
-  '<h1 class="vh" tabindex="-1">'+T('Your label')+': '+esc(full(r))+'</h1><div class="woven">'+(r.part?'<p class="small" style="margin-bottom:10px">'+part(r.part)+'</p>':"")+ribbon(r)+mix(r)+'<div class="kinds">'+rows.map(function(x){return kindRow(x)+'<span>'+num(x[1])+'%</span>'}).join("")+'</div></div>'+r.others.map(function(o){return'<div class="woven" style="margin-top:12px"><p class="small" style="margin-bottom:10px">'+part(o.part)+'</p>'+ribbon(o)+mix(o)+'</div>'}).join("")+silent(r).map(function(t){return'<div class="woven" style="margin-top:12px"><p class="small">'+esc(t)+'</p></div>'}).join("")+shareBlock(r)+
-  '<p style="font:400 1.45rem/1.25 Caslon,Georgia,serif;margin:24px 0 18px;text-align:center">'+(r.part?part(r.part)+": ":"")+line(r)+'</p>'+elsewhere(r)+couldBe(r)+
+  '<h1 class="vh" tabindex="-1">'+T('Your label')+CL()+esc(full(r))+'</h1><div class="woven">'+(r.part?'<p class="small" style="margin-bottom:10px">'+part(r.part)+'</p>':"")+ribbon(r)+mix(r)+'<div class="kinds">'+rows.map(function(x){return kindRow(x,allFibres(r).map(function(y){return y.f&&picKey(y.f.id)}))+'<span>'+num(x[1])+'%</span>'}).join("")+'</div></div>'+r.others.map(function(o){return'<div class="woven" style="margin-top:12px"><p class="small" style="margin-bottom:10px">'+part(o.part)+'</p>'+ribbon(o)+mix(o)+'</div>'}).join("")+silent(r).map(function(t){return'<div class="woven" style="margin-top:12px"><p class="small">'+esc(t)+'</p></div>'}).join("")+shareBlock(r)+
+  '<p style="font:400 1.45rem/1.25 Caslon,Georgia,serif;margin:24px 0 18px;text-align:center">'+(r.part?part(r.part)+CL():"")+line(r)+'</p>'+elsewhere(r)+couldBe(r)+
   rounding(r,"This label")+r.warn.map(function(w){return'<p class="note">'+esc(T(w))+'</p>'}).join("")+
   '<div class="pair"><button class="btn" type="button" data-act="save">'+T(isSaved?"Saved":"Save")+'</button><button class="btn line" type="button" data-act="tocompare">'+T('Compare')+'</button></div><button class="textlink" type="button" data-act="picture" style="display:block;margin:6px auto 0">'+T('Make a picture to share')+'</button></div>'+
   '<section class="section"><h2>'+T('Washing')+'</h2><p class="lede">'+T('Which symbol is in your garment?')+'</p><div class="wash" role="group" aria-label="'+T('Washing symbol')+'">'+WASH.map(function(w){return'<button type="button" data-wash="'+w[0]+'" aria-pressed="'+(it.wash===w[0])+'">'+T(w[1])+'</button>'}).join("")+'</div><p class="small" id="washsay" role="status" style="margin-top:12px">'+washSay(r,it.wash)+'</p></section>'+
@@ -466,7 +488,7 @@ V.compare=function(){
   var a=read(state.cmp[0]),b=read(state.cmp[1]),ok=a.ok&&b.ok,ka=kinds(a),kb=kinds(b),say="";
   if(ok){var d=ka.natural-kb.natural;say=ka.unknown||kb.unknown?T("One label has a name we do not know."):d===0?T("Both list the same share of natural fibre."):T(Math.abs(d)===1?"{0} lists {1} point more natural fibre.":"{0} lists {1} points more natural fibre.",d>0?"A":"B",num(Math.abs(d)))}
   return'<div class="title"><h1 tabindex="-1">'+T('Compare')+'</h1><p class="lede">'+T('Two labels, side by side.')+'</p></div><div class="pad"><form id="cmp"><div class="two"><div><label class="lab" for="ca" style="margin-top:0">A</label><textarea class="field" id="ca" style="font-size:1rem">'+esc(state.cmp[0])+'</textarea></div><div><label class="lab" for="cb" style="margin-top:0">B</label><textarea class="field" id="cb" style="font-size:1rem">'+esc(state.cmp[1])+'</textarea></div></div><button class="btn line" type="submit" style="margin:12px 0 26px">'+T('Compare')+'</button></form>'+
-  (ok?'<div class="two">'+exPic(a,"A")+exPic(b,"B")+'</div><p style="font:400 1.55rem/1.2 Caslon,Georgia,serif;text-align:center;margin:20px 0 4px" role="status">'+say+'</p><table class="table"><thead><tr><th scope="col">A</th><th scope="col"><span class="vh">'+T('Kind')+'</span></th><th scope="col">B</th></tr></thead><tbody>'+[["Natural","natural"],["Regenerated","regenerated"],["Synthetic","synthetic"],["Not known","unknown"]].filter(function(x){return x[1]!=="unknown"||ka.unknown||kb.unknown}).map(function(x){return'<tr><td>'+num(ka[x[1]])+'%</td><th scope="row"><span class="ckind">'+(KINDPIC[x[0]]?thumb(KINDPIC[x[0]],"var(--line)","sm"):"")+'<span>'+T(x[0])+'</span></span></th><td>'+num(kb[x[1]])+'%</td></tr>'}).join("")+'</tbody></table>'+meaning(a,b,ka,kb)+'<p class="small" style="margin-top:16px">'+T('This compares the labels only. It does not tell you which garment was made better.')+'</p>'+[[a,"A"],[b,"B"]].map(function(x){return(x[0].part?'<p class="note">'+x[1]+': '+T("only the {0} is compared.",part(x[0].part).toLowerCase())+(rest(x[0])?' '+T("Also on the label: {0}.",esc(rest(x[0]))):'')+'</p>':'')+rounding(x[0],x[1])}).join(""):'<p class="note" role="alert">'+(a.ok?"B":"A")+': '+esc(problem(a.ok?b:a))+'</p>')+'</div>';
+  (ok?'<div class="two">'+exPic(a,"A")+exPic(b,"B",exFor(a))+'</div><p style="font:400 1.55rem/1.2 Caslon,Georgia,serif;text-align:center;margin:20px 0 4px" role="status">'+say+'</p><table class="table"><thead><tr><th scope="col">A</th><th scope="col"><span class="vh">'+T('Kind')+'</span></th><th scope="col">B</th></tr></thead><tbody>'+[["Natural","natural"],["Regenerated","regenerated"],["Synthetic","synthetic"],["Not known","unknown"]].filter(function(x){return x[1]!=="unknown"||ka.unknown||kb.unknown}).map(function(x){return'<tr><td>'+num(ka[x[1]])+'%</td><th scope="row"><span class="ckind">'+(KINDPIC[x[0]]?thumb(KINDPIC[x[0]],"var(--line)","sm"):"")+'<span>'+T(x[0])+'</span></span></th><td>'+num(kb[x[1]])+'%</td></tr>'}).join("")+'</tbody></table>'+meaning(a,b,ka,kb)+'<p class="small" style="margin-top:16px">'+T('This compares the labels only. It does not tell you which garment was made better.')+'</p>'+[[a,"A"],[b,"B"]].map(function(x){return(x[0].part?'<p class="note">'+x[1]+CL()+T("only the {0} is compared.",part(x[0].part).toLowerCase())+(rest(x[0])?' '+T("Also on the label: {0}.",esc(rest(x[0]))):'')+'</p>':'')+rounding(x[0],x[1])}).join(""):'<p class="note" role="alert">'+(a.ok?"B":"A")+CL()+esc(problem(a.ok?b:a))+'</p>')+'</div>';
 };
 /* What the kinds in the table mean, in plain words, and what Hilo knows about the biggest fibre of each label. */
 var MEAN={natural:"Grown by a plant or an animal.",regenerated:"Made in a factory from plant cellulose, often from wood.",synthetic:"Made in a factory, usually from oil or natural gas.",unknown:"The name on the label does not tell which fibre it is."};
@@ -527,7 +549,7 @@ function noted(g){return!!g.note&&filled(g.note.en)&&filled(g.note.es)}
 var INNER=/\b(voering|lining|forro|bolsillo|pocket|zak|futter|doublure|fodera)\b/i,OUTER=/\b(exterior|outer|outside|buitenstof|buitenkant|shell|main|principal|cuerpo|body|tejido)\b/i;
 function onlyInner(c){c=String(c||"");return INNER.test(c)&&!OUTER.test(c)}
 function noPlastic(g){if(onlyInner(g.composition))return false;var r=read(String(g.composition||"")),apart=/^separate$/i.test(String(g.section||"").trim())&&noted(g);return r.ok&&[r].concat(r.others).every(function(p){return!p.leaves&&p.list.every(function(x){return!!x.f&&(x.type==="plant"||x.type==="animal"||x.type==="regenerated")||apart&&x.type==="unknown"&&PLANTISH.test(String(x.name||""))})})}
-function note(g){return(noted(g)?'<br><span class="gnote">'+esc(LANG==="es"?g.note.es:g.note.en)+'</span>':"")+(g.elastic===true?'<br><span class="gnote">'+T('Waistband elastic: material not stated by the shop')+'</span>':"")}
+function note(g){return(noted(g)?'<br><span class="gnote">'+esc(LANG==="fr"&&FRL.notes[g.note.en]||g.note[LANG]||g.note.en)+'</span>':"")+(g.elastic===true?'<br><span class="gnote">'+T('Waistband elastic: material not stated by the shop')+'</span>':"")}
 function wares(s){return(s.garments||[]).filter(function(g){return filled(g.name)&&filled(g.composition)&&!/removed/i.test(String(g.section||""))&&noPlastic(g)})}
 /* The row on the Shops screen: plant and animal fibres only (never mixed ones, founder's rule). "Best sellers" only when the
    shop data marks some; otherwise the row is just "From this shop". */
@@ -556,12 +578,15 @@ V.store=function(){
       return'<h3 class="kind" id="k-'+esc(k.replace(/\W+/g,"-"))+'-'+x[3]+'">'+kindName(k)+'</h3><div class="goods wares">'+m.map(function(g){var i=l.indexOf(g),u=plainLink(g.link);
         return'<div id="w'+i+'">'+heart({k:"p",name:g.name,shop:s.name,comp:g.composition,link:u||"",shape:kind(g)[2]},g.name)+'<button class="good" type="button" data-good="'+esc(g.composition)+'" data-gshape="'+esc(kind(g)[2])+'"><span class="g ph">'+face(g)+'</span><b>'+esc(g.name)+'</b></button><p class="small">'+(filled(g.price)?'<span class="pr">'+esc(g.price)+'</span><br>':'')+T('According to the shop: {0}',esc(g.composition))+shareLine(g.composition)+note(g)+(u?'<br>'+away(u,T('Buy at the shop')):'')+'</p></div>'}).join("")+'</div>';
     }).join("")+'</section>'}).join("")
-   +(filled(s.credit)?'<p class="small pad credit">'+esc(s.credit)+'</p>':'');
+   +(filled(s.credit)?'<p class="small pad credit">'+esc(LANG==="fr"&&FRL.frCredit&&FRL.frCredit(s.credit)||s.credit)+'</p>':'');
 };
 /* hilo-23: well-known brands, from their own public websites. The data is in brands-local/brands-local.js, on this computer only.
    A small selection per brand (never the whole range), the brand name as plain text (no logo), the composition exactly as
-   the brand wrote it ("according to the brand"), a link to the brand's own page, and Hilo's own drawing (never the brand's photo).
+   the brand wrote it ("according to the brand"), a link to the brand's own page, and Hilo's own drawing.
+   hilo-39 (founder): a garment may show the brand's own main product photo, saved in brands-local/photos (cropped, no face,
+   no logo). Only a photo from that folder is shown (bpic); with no photo the garment keeps Hilo's drawing.
    The same plastic rule as the shops: noPlastic(). Kept apart from the shops above. */
+function bpic(p){return typeof p==="string"&&/^brands-local\/photos\/[\w-]+\.webp$/.test(p)&&p.indexOf("..")<0}
 var BRANDS=[];
 function brandsIn(){BRANDS=(window.HILO_LOCAL_BRANDS||[]).filter(function(b){return!!b&&filled(b.name)&&(b.garments||[]).some(fine)})}
 function fine(g){return filled(g.name)&&filled(g.composition)&&web(g.link)&&noPlastic(g)}
@@ -577,11 +602,12 @@ V.brand=function(){
   var l=b.garments.filter(fine),groups=[[T('Plant and animal fibres'),T('According to the brand, and Hilo reads only fibres from plants or animals in them.'),l.filter(function(g){return natural(read(String(g.composition)))}),"a"],[T('Mixed with other fibres'),T('Kept apart: according to the brand these also have fibres such as lyocell, viscose or modal.'),l.filter(function(g){return!natural(read(String(g.composition)))}),"b"]];
   return'<div class="title"><h1 tabindex="-1">'+esc(b.name)+'</h1><p class="small" style="margin-top:12px">'+T('A few garments from this brand, not the whole range. Compositions according to the public website of the brand (2026-12-15). Hilo did not check them, and earns nothing when you buy.')+' '+T('Hilo is not linked to this brand.')+'</p></div>'
    +groups.filter(function(x){return x[2].length}).map(function(x){return'<section class="section block-'+x[3]+'"><h2>'+x[0]+'</h2><p class="small">'+x[1]+'</p>'+shareNote()+'<div class="goods wares">'+x[2].map(function(g){var u=plainLink(g.link),sh=kind(g)[2];
-      return'<div><button class="good" type="button" data-good="'+esc(g.composition)+'" data-gshape="'+esc(sh)+'"><span class="g">'+garment(read(String(g.composition)),sh,true)+'</span><b>'+esc(g.name)+'</b></button><p class="small">'+T('According to the brand: {0}',esc(g.composition))+shareLine(g.composition)+(u?'<br>'+away(u,T('See it on the brand website')):'')+'</p></div>'}).join("")+'</div></section>'}).join("")
-   +'<p class="small pad credit">'+T('Drawings by Hilo, not photos of the real garments.')+'</p>';
+      return'<div><button class="good" type="button" data-good="'+esc(g.composition)+'" data-gshape="'+esc(sh)+'"><span class="g ph">'+(bpic(g.photo)?'<img src="'+esc(g.photo)+'" alt="" loading="lazy" decoding="async">':garment(read(String(g.composition)),sh,true))+'</span><b>'+esc(g.name)+'</b></button><p class="small">'+T('According to the brand: {0}',esc(g.composition))+shareLine(g.composition)+(u?'<br>'+away(u,T('See it on the brand website')):'')+'</p></div>'}).join("")+'</div></section>'}).join("")
+   +(l.some(function(g){return bpic(g.photo)})&&filled(b.credit)?'<p class="small pad credit">'+bcredit(b.credit)+'</p>':'')
+   +(l.some(function(g){return!bpic(g.photo)})?'<p class="small pad credit">'+T(l.some(function(g){return bpic(g.photo)})?'Garments without a photo: drawings by Hilo, not photos of the real garments.':'Drawings by Hilo, not photos of the real garments.')+'</p>':'');
 };
 V.learn=function(){
-  return'<div class="title"><h1 tabindex="-1">'+T('Learn')+'</h1><p class="lede">'+T('What the words and logos on a label really promise.')+'</p></div><section class="pad plain"><h2>'+T('Certificates')+'</h2><div style="margin-top:8px">'+CERTS.map(function(c){return'<details><summary><span><b style="font-weight:600">'+c[0]+'</b><br><span class="small">'+T(c[1])+'</span></span></summary><div class="body"><h3>'+T('It covers')+'</h3><p>'+T(c[2])+'</p><h3>'+T('It does not promise')+'</h3><p>'+T(c[3])+'</p><p style="margin-top:12px"><a href="'+c[4]+'" target="_blank" rel="noopener">'+T('Read it at the source')+'</a></p></div></details>'}).join("")+'</div></section><section class="section plain faq"><h2>'+T('Often said, not quite true')+'</h2><div style="margin-top:8px">'+MYTHS.map(function(m){return'<details><summary><span>'+T(m[0])+'</span></summary><div class="body"><p>'+T(m[1])+'</p></div></details>'}).join("")+'</div></section><section class="section plain"><h2>'+T('Washing symbols')+'</h2><div style="margin-top:8px">'+C.symbols.map(function(s){return'<details><summary><span>'+esc(fact(s,"name"))+'</span></summary><div class="body"><p>'+esc(fact(s,"meaning"))+'</p></div></details>'}).join("")+'</div></section>'+guideBox()+('<section class="section plain" id="privacy"><h2>'+T('Privacy')+'</h2>'+['What Hilo keeps on this device: your language, the garments you save, your likes and your history, how many free scans you used this month, and which screens the sheep guide has shown. It stays in this browser and you can delete it at any time.','Hilo sends nothing. A label photo is read on this device and is never kept or uploaded.','Every file of Hilo, also the label reader, comes from the same website. Like every website, its host may keep the IP addresses of visitors in its logs.'].map(function(t){return'<p class="small" style="margin-top:10px">'+T(t)+'</p>'}).join("")+'</section><section class="section plain"><h2>'+T('Photo credits')+'</h2><p class="lede">'+T('All photos are saved in the app, so they work without internet. Each has a free licence.')+'</p><ul style="padding-left:18px;margin:14px 0 0">'+PICS.concat(Object.keys(OR.photos).map(function(k){return OR.photos[k]})).map(function(p){return'<li class="small" style="margin-bottom:10px">'+esc(words2(p.alt)).replace(/\.?$/,". ")+credit(p)+'</li>'}).join("")+'</ul><p class="small" style="margin-top:12px">'+T('The garment pictures on Home were made with AI for Hilo. They are examples, not real products.')+'</p></section>');
+  return'<div class="title"><h1 tabindex="-1">'+T('Learn')+'</h1><p class="lede">'+T('What the words and logos on a label really promise.')+'</p></div><section class="pad plain"><h2>'+T('Certificates')+'</h2><div style="margin-top:8px">'+CERTS.map(function(c){return'<details><summary><span><b style="font-weight:600">'+c[0]+'</b><br><span class="small">'+T(c[1])+'</span></span></summary><div class="body"><h3>'+T('It covers')+'</h3><p>'+T(c[2])+'</p><h3>'+T('It does not promise')+'</h3><p>'+T(c[3])+'</p><p style="margin-top:12px"><a href="'+c[4]+'" target="_blank" rel="noopener">'+T('Read it at the source')+'</a></p></div></details>'}).join("")+'</div></section><section class="section plain faq"><h2>'+T('Often said, not quite true')+'</h2><div style="margin-top:8px">'+MYTHS.map(function(m){return'<details><summary><span>'+T(m[0])+'</span></summary><div class="body"><p>'+T(m[1])+'</p></div></details>'}).join("")+'</div></section><section class="section plain"><h2>'+T('Washing symbols')+'</h2><div style="margin-top:8px">'+C.symbols.map(function(s){return'<details><summary><span>'+esc(fact(s,"name"))+'</span></summary><div class="body"><p>'+esc(fact(s,"meaning"))+'</p></div></details>'}).join("")+'</div></section>'+guideBox()+('<section class="section plain" id="privacy"><h2>'+T('Privacy')+'</h2>'+['What Hilo keeps on this device: your language, the garments you save, your likes and your history, how many free scans you used this month, and which screens the sheep guide has shown. It stays in this browser and you can delete it at any time.','Hilo sends nothing. A label photo is read on this device and is never kept or uploaded.','Every file of Hilo, also the label reader, comes from the same website. Like every website, its host may keep the IP addresses of visitors in its logs.'].map(function(t){return'<p class="small" style="margin-top:10px">'+T(t)+'</p>'}).join("")+'</section><section class="section plain"><h2>'+T('Photo credits')+'</h2><p class="lede">'+T('All photos are saved in the app, so they work without internet. Each has a free licence.')+'</p><ul style="padding-left:18px;margin:14px 0 0">'+PICS.concat(Object.keys(OR.photos).map(function(k){return OR.photos[k]})).map(function(p){return'<li class="small" style="margin-bottom:10px">'+esc(words2(p.alt)).replace(/\.?$/,". ")+credit(p)+'</li>'}).join("")+'</ul><p class="small" style="margin-top:12px">'+T('The garment pictures on Home were made with AI for Hilo. They are examples, not real products.')+'</p><p class="small" style="margin-top:12px">'+T('Fonts: Libre Caslon Display and Hanken Grotesk, under the SIL Open Font License 1.1. The licence texts are in the app, in the fonts folder.')+'</p></section>');
 };
 /* hilo-19: "Liked" (was "Saved"). Products and fabrics with a heart, then the garments saved from a label.
    Hilo sells nothing: a liked product only links to the shop's own page. */
@@ -604,7 +630,7 @@ V.history=function(){
   '<div class="pad"><p class="small" style="margin-top:18px">'+T('Kept only on this device and never sent. Hilo keeps the words, never the photo, and only the last {0}.',String(MAXH))+'</p>'+
   (PAST.length?'<ol class="past">'+PAST.map(pastRow).join("")+'</ol><button class="textlink" type="button" data-act="clearpast">'+T('Clear all')+'</button>':pics("history").slice(0,1).map(function(p){return pic(p,"hpic")}).join("")+'<p class="lede" style="margin:18px 0 22px">'+T('Nothing here yet. Scan a label or search, and it shows up here.')+'</p><button class="btn" type="button" data-go="scan">'+T('Scan a label')+'</button>')+'</div>';
 };
-function when(t){var d=new Date(t);try{return d.toLocaleString(LANG==="es"?"es-ES":"en-GB",{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"})}catch(e){return d.toISOString().slice(0,16).replace("T"," ")}}
+function when(t){var d=new Date(t);try{var s=d.toLocaleString(({es:"es-ES",fr:"fr-FR"})[LANG]||"en-GB",{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"});return LANG==="fr"&&d.getDate()===1?s.replace(/^1(?!\d)/,"1er"):s}catch(e){return d.toISOString().slice(0,16).replace("T"," ")}}
 function pastRow(h,i){
   var w=h.q?"“"+h.q+"”":cap(shown(h)),k=h.k==="scan"?T('Scanned label'):h.k==="typed"?T('Typed label'):h.k==="fabrics"?T('Search in Fabrics'):T('Search in Shops');
   return'<li><button type="button" class="open" data-past="'+esc(h.id)+'"><span class="small"><b>'+k+'</b> · <time datetime="'+new Date(h.t).toISOString()+'">'+esc(when(h.t))+'</time></span><span class="what">'+esc(w)+'</span>'+
@@ -699,7 +725,7 @@ function go(v,root){stopCamera();if($("#closeup"))closeup(true);if(v!=="scan"&&s
    Only where the browser can do this, and never when the person asked for less motion. */
 /* True when the phone or computer asks for less motion ("reduce motion"). Asked fresh each time, so a change counts at once. */
 function calm(){return!!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)}
-function swap(f){var still=calm();if(document.startViewTransition&&!still)document.startViewTransition(f);else f()}
+function swap(f){var still=calm();if(document.startViewTransition&&!still){var v=document.startViewTransition(f);if(v)[v.ready,v.finished,v.updateCallbackDone].forEach(function(p){if(p&&p.catch)p.catch(function(){})})}else f()}
 /* Each screen is one step in the browser, so its own Back button and a reload work too. */
 function shot(){return{hilo:1,v:now,depth:state.depth,item:state.item,shape:state.shape,shop:state.shop,store:state.store,brand:state.brand,cmp:state.cmp,draft:state.draft,y:window.scrollY}}
 function remember(){try{history.replaceState(shot(),"")}catch(e){}}
@@ -723,7 +749,7 @@ var tt;function toast(s){$("#toast").textContent=s;clearTimeout(tt);tt=setTimeou
 document.addEventListener("click",function(e){
   var b=e.target.closest("button");if(!b)return;var d=b.dataset;
   if(b.id==="back")return history.back();
-  if(b.id==="lang"){setLang(LANG==="es"?"en":"es");try{localStorage.setItem("hilo-lang",LANG)}catch(x){}state.cmp=state.cmp.map(local);state.draft=state.draft&&local(state.draft);draw();return fit()}
+  if(d.lang){setLang(d.lang);try{localStorage.setItem("hilo-lang",LANG)}catch(x){}state.cmp=state.cmp.map(local);state.draft=state.draft&&local(state.draft);draw();return fit()}
   if(d.act==="fresh"||d.go==="scan"||(d.go==="type"&&now!=="scan")){state.photo=null;state.draft="";state.check=null}
   if(d.act==="again"){state.photo=null;state.draft="";state.check=null;return go("scan")}
   if(d.act==="stop"){job++;state.reading=false;state.check=null;return go("type")}
@@ -795,7 +821,7 @@ var fresh=nav==="reload"||nav==="back_forward",old=fresh?null:history.state;
 if(fresh)start="";
 try{history.replaceState(null,"",location.pathname+location.search+(start?"#"+start:""))}catch(e){}
 var kept="en";try{kept=localStorage.getItem("hilo-lang")||"en"}catch(e){}
-if(/[?&]lang=es\b/.test(location.search))kept="es";
+var ql=/[?&]lang=(es|fr)\b/.exec(location.search);if(ql)kept=ql[1];
 setLang(kept);state.cmp=state.cmp.map(local);
 if(restore(old)){}
 else if(has(start)){now=start;state.item={id:"",text:"55% cotton, 30% wool, 15% polyamide",shape:"sweater",name:"",wash:""};state.result=read(state.item.text);state.shop=1;if(start==="saved"&&!state.saved.length)state.saved=DEMO.slice(0,4).map(function(d,i){return{id:"demo"+i,text:d[1],shape:d[0],name:"",wash:["30","40","30","hand"][i]}})}

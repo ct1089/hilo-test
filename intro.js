@@ -18,7 +18,7 @@
 
   var lang = "en";
   try { lang = localStorage.getItem("hilo-lang") || "en"; } catch (e) {}
-  var es = lang === "es" && window.HILO_ES && window.HILO_ES.ui || {};
+  var es = ({ es: window.HILO_ES, fr: window.HILO_FR }[lang] || {}).ui || {};
   function T(s) { return es[s] || s; }
 
   var app = document.querySelector(".app");

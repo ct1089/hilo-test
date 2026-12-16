@@ -18,7 +18,7 @@
   if (framed && !ask) return;
   var S = window.HILO_GUIDE_STORE;
 
-  function T(s) { var es = document.documentElement.lang === "es" && window.HILO_ES && window.HILO_ES.ui || {}; return es[s] || s; }
+  function T(s) { var d = { es: window.HILO_ES, fr: window.HILO_FR }[document.documentElement.lang]; return d && d.ui && d.ui[s] || s; }
   function calm() { return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches); }
 
   /* Each step: where the sheep goes, what it says, and the pose the app picks. */

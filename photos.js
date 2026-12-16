@@ -6,7 +6,9 @@
    hilo-31: the six museum photos (shirts and trousers from about 1810 to 1940) are gone (founder: "change the real photos of clothes").
    The photos of where each fibre comes from are in origins.js.
    hilo-38 (Manager, founder: real photos everywhere possible): CC BY-SA is allowed too, for photos shown unchanged
-   (only cropped to 4:3 and made smaller). Still: no faces, no brands or logos, credit in Learn. */
+   (only cropped to 4:3 and made smaller). Still: no faces, no brands or logos, credit in Learn.
+   hilo-39 (Manager): "Public domain" is allowed too (as free as CC0). Its licence link is then the Commons file page,
+   and the author and source are still credited in Learn. */
 window.HILO_PHOTOS=[
 {id:"silk-cloth",file:"photos/silk-cloth.webp",w:760,h:568,fibre:"silk",use:["fabric","closeup"],general:false,
  alt:{en:"Folded dupioni silk cloth in many colours.",es:"Tela de seda dupión doblada, en muchos colores."},

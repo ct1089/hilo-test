@@ -341,12 +341,12 @@ texts:{
     "en": {
       "where": "Plastic. Elastane is a polyurethane-based fibre that stretches a lot and springs back.",
       "how": "It is made from chemicals into a polymer and spun through a spinneret. There are several ways to spin it. It is almost always mixed with other fibres, often just a few percent, to give fabric stretch.",
-      "good": "It can stretch to about five times its length. It was invented in 1958 by Joseph Shivers at DuPont. \"Spandex\" (US) and \"Lycra\" (a brand) are other names; the EU label name is \"elastane\"."
+      "good": "It can stretch to about five times its length. It was invented in 1958 by Joseph Shivers at DuPont. \"Spandex\" (US) is another name, and Lycra is a brand of elastane; the EU label name is \"elastane\"."
     },
     "es": {
       "where": "Del plástico. El elastano es una fibra a base de poliuretano que se estira mucho y vuelve a su forma.",
       "how": "Se fabrica un polímero a partir de sustancias químicas y se hila por una hilera. Hay varias formas de hilarlo. Casi siempre se mezcla con otras fibras, a menudo solo un pequeño porcentaje, para que la tela se estire.",
-      "good": "Puede estirarse hasta unas cinco veces su longitud. Lo inventó Joseph Shivers en DuPont en 1958. \"Spandex\" (EE. UU.) y \"Lycra\" (una marca) son otros nombres; en la etiqueta de la UE se llama \"elastano\"."
+      "good": "Puede estirarse hasta unas cinco veces su longitud. Lo inventó Joseph Shivers en DuPont en 1958. \"Spandex\" (EE. UU.) es otro nombre, y Lycra es una marca de elastano; en la etiqueta de la UE se llama \"elastano\"."
     },
     "src": [
       [
@@ -791,6 +791,118 @@ texts:{
   }
 },
 photos:{
+  "cotton-flower": {
+    "file": "photos/origins/cotton-flower.webp",
+    "w": 640,
+    "h": 480,
+    "alt": {
+      "en": "A pale yellow cotton flower on the plant.",
+      "es": "Una flor de algodón amarilla pálida en la planta."
+    },
+    "author": "Suyash.dwivedi",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Cotton_Plant_flower_in_Bhopal_01.jpg",
+    "title": "Cotton Plant flower in Bhopal 01"
+  },
+  "cotton-seeds": {
+    "file": "photos/origins/cotton-seeds.webp",
+    "w": 640,
+    "h": 480,
+    "alt": {
+      "en": "Cotton seeds on a dark background, some still covered in short white fuzz.",
+      "es": "Semillas de algodón sobre fondo oscuro, algunas todavía cubiertas de pelusa blanca y corta."
+    },
+    "author": "USDA",
+    "licence": "Public domain",
+    "licenceUrl": "https://commons.wikimedia.org/wiki/File:Cotton_seeds_-_01.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Cotton_seeds_-_01.jpg",
+    "title": "Cotton seeds - 01"
+  },
+  "recycled-wool": {
+    "file": "photos/origins/recycled-wool.webp",
+    "w": 640,
+    "h": 480,
+    "alt": {
+      "en": "A loose pile of grey recycled wool fibre with small bits of colour.",
+      "es": "Un montón suelto de fibra de lana reciclada gris con trocitos de color."
+    },
+    "author": "Alesjif",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Recycled_wool_pile.jpg",
+    "title": "Recycled wool pile"
+  },
+  "eucalyptus-leaves": {
+    "file": "photos/origins/eucalyptus-leaves.webp",
+    "w": 640,
+    "h": 480,
+    "alt": {
+      "en": "Long eucalyptus leaves on a tree.",
+      "es": "Hojas largas de eucalipto en un árbol."
+    },
+    "author": "Thouny",
+    "licence": "CC BY 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/3.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Eucalyptus_gundal_leaves_adult.jpg",
+    "title": "Eucalyptus gundal leaves adult"
+  },
+  "pe-pellets": {
+    "file": "photos/origins/pe-pellets.webp",
+    "w": 640,
+    "h": 480,
+    "alt": {
+      "en": "Clear round polyethylene pellets.",
+      "es": "Bolitas redondas y transparentes de polietileno."
+    },
+    "author": "Lluis tgn",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Polyethylene_balls5.jpg",
+    "title": "Polyethylene balls5"
+  },
+  "acrylic-yarn": {
+    "file": "photos/origins/acrylic-yarn.webp",
+    "w": 640,
+    "h": 480,
+    "alt": {
+      "en": "Acrylic yarn, crocheted, with a crochet hook.",
+      "es": "Hilo acrílico tejido a ganchillo, con una aguja de ganchillo."
+    },
+    "author": "Stickpen",
+    "licence": "Public domain",
+    "licenceUrl": "https://commons.wikimedia.org/wiki/File:Crochetgreen.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Crochetgreen.jpg",
+    "title": "Crochetgreen"
+  },
+  "pu-foam": {
+    "file": "photos/origins/pu-foam.webp",
+    "w": 640,
+    "h": 480,
+    "alt": {
+      "en": "White polyurethane foam in the mould it was shaped in.",
+      "es": "Espuma de poliuretano blanca en el molde donde tomó su forma."
+    },
+    "author": "Silverchemist at English Wikipedia",
+    "licence": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Molded_polyurethane_foam.JPG",
+    "title": "Molded polyurethane foam"
+  },
+  "rubber-sheet": {
+    "file": "photos/origins/rubber-sheet.webp",
+    "w": 640,
+    "h": 480,
+    "alt": {
+      "en": "A yellow sheet of natural rubber latex drying in the sun.",
+      "es": "Una lámina amarilla de látex de caucho natural secándose al sol."
+    },
+    "author": "Slashme",
+    "licence": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Natural_rubber_drying_1.jpg",
+    "title": "Natural rubber drying 1"
+  },
   "cotton-boll": {
     "file": "photos/origins/cotton-boll.webp",
     "w": 720,
@@ -899,7 +1011,7 @@ photos:{
     },
     "author": "Aleks",
     "licence": "CC BY-SA 3.0",
-    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0//",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
     "page": "https://commons.wikimedia.org/wiki/File:Industrialhemp.jpg",
     "title": "Industrialhemp"
   },
@@ -990,8 +1102,8 @@ photos:{
   },
   "wool-yarn": {
     "file": "photos/origins/wool-yarn.webp",
-    "w": 720,
-    "h": 599,
+    "w": 640,
+    "h": 480,
     "alt": {
       "en": "A ball of red wool yarn.",
       "es": "Un ovillo de hilo de lana roja."
@@ -1082,7 +1194,7 @@ photos:{
     },
     "author": "Ryj",
     "licence": "CC BY-SA 3.0",
-    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0//",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
     "page": "https://commons.wikimedia.org/wiki/File:Metallfaden_1.jpg",
     "title": "Metallfaden 1"
   },
@@ -1214,7 +1326,7 @@ photos:{
   }
 },
 use:{"cotton":[["cotton-boll"],["cotton-field"]],
-"organic-cotton":[["cotton-boll",{"en":"The same plant as all cotton. A photo cannot show how it was grown.","es":"La misma planta que todo el algodón. Una foto no puede mostrar cómo se cultivó."}]],
+"organic-cotton":[["cotton-flower",{"en":"The same plant as all cotton. A photo cannot show how it was grown.","es":"La misma planta que todo el algodón. Una foto no puede mostrar cómo se cultivó."}]],
 "linen":[["flax-field"],["flax-fibre"]],
 "hemp":[["hemp-field"],["hemp-fibre"]],
 "wool":[["wool-sheep"],["wool-yarn"]],
@@ -1233,23 +1345,18 @@ use:{"cotton":[["cotton-boll"],["cotton-field"]],
 "kapok":[["kapok-pod"]],
 "banana":[["banana-abaca",{"en":"Abacá is a close relative of the banana plant.","es":"El abacá es un pariente cercano del plátano."}]],
 "viscose":[["pulp-bales",{"en":"Similar wood pulp is used for this fibre. A general picture, not of this fibre itself.","es":"Para esta fibra se usa una pasta de madera parecida. Es una foto general, no de esta fibra."}]],
-"lyocell":[["eucalyptus-plantation"],["pulp-bales",{"en":"Similar wood pulp is used for this fibre. A general picture, not of this fibre itself.","es":"Para esta fibra se usa una pasta de madera parecida. Es una foto general, no de esta fibra."}]],
+"lyocell":[["eucalyptus-plantation"]],
 "modal":[["beech-forest"]],
-"eucalyptus":[["eucalyptus-plantation"]],
-"cupro":[["cotton-boll",{"en":"Cupro is made from the very short fuzz left on cotton seeds, inside bolls like this one.","es":"El cupro se hace con la pelusa muy corta que queda en las semillas de algodón, dentro de cápsulas como esta."}]],
-"acetate":[["pulp-bales",{"en":"Similar wood pulp is used for this fibre. A general picture, not of this fibre itself.","es":"Para esta fibra se usa una pasta de madera parecida. Es una foto general, no de esta fibra."}]],
-"triacetate":[["pulp-bales",{"en":"Similar wood pulp is used for this fibre. A general picture, not of this fibre itself.","es":"Para esta fibra se usa una pasta de madera parecida. Es una foto general, no de esta fibra."}]],
+"eucalyptus":[["eucalyptus-leaves",{"en":"Leaves of a eucalyptus tree. The fibre is made from the wood pulp, not from the leaves.","es":"Hojas de un eucalipto. La fibra se hace con la pasta de madera, no con las hojas."}]],
+"cupro":[["cotton-seeds",{"en":"Cupro is made from the very short fuzz left on cotton seeds, like the fuzz on these seeds.","es":"El cupro se hace con la pelusa muy corta que queda en las semillas de algodón, como la de estas semillas."}]],
 "polyester":[["plastic-pellets",{"en":"A general picture of plastic raw material, not of this fibre itself.","es":"Es una foto general de materia prima de plástico, no de esta fibra."}]],
 "polyamide":[["polyamide-pellets"]],
 "elastane":[["elastane-fibre"]],
 "polypropylene":[["plastic-pellets",{"en":"A general picture of plastic raw material, not of this fibre itself.","es":"Es una foto general de materia prima de plástico, no de esta fibra."}]],
-"acrylic":[["plastic-pellets",{"en":"A general picture of plastic raw material, not of this fibre itself.","es":"Es una foto general de materia prima de plástico, no de esta fibra."}]],
-"polyethylene":[["plastic-pellets",{"en":"A general picture of plastic raw material, not of this fibre itself.","es":"Es una foto general de materia prima de plástico, no de esta fibra."}]],
-"polyurethane":[["plastic-pellets",{"en":"A general picture of plastic raw material, not of this fibre itself.","es":"Es una foto general de materia prima de plástico, no de esta fibra."}]],
-"elastomultiester":[["plastic-pellets",{"en":"A general picture of plastic raw material, not of this fibre itself.","es":"Es una foto general de materia prima de plástico, no de esta fibra."}]],
-"elastolefin":[["plastic-pellets",{"en":"A general picture of plastic raw material, not of this fibre itself.","es":"Es una foto general de materia prima de plástico, no de esta fibra."}]],
-"modacrylic":[["plastic-pellets",{"en":"A general picture of plastic raw material, not of this fibre itself.","es":"Es una foto general de materia prima de plástico, no de esta fibra."}]],
+"acrylic":[["acrylic-yarn"]],
+"polyethylene":[["pe-pellets"]],
+"polyurethane":[["pu-foam",{"en":"Polyurethane foam. A general picture of the material, not of this fibre itself.","es":"Espuma de poliuretano. Es una foto general del material, no de esta fibra."}]],
 "metal":[["metal-yarn"]],
-"natural-rubber":[["rubber-tree"]],
+"natural-rubber":[["rubber-sheet"]],"recycled-wool":[["recycled-wool"]],
 "rubber":[["rubber-tree",{"en":"Natural rubber comes from this tree. Rubber thread can also be synthetic.","es":"El caucho natural viene de este árbol. El hilo de caucho también puede ser sintético."}]]}
 };
