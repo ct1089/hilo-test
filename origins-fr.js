@@ -2,7 +2,7 @@
    Written 16 December 2026 by Fabric and content. Source: Coder's hilo-39 app/origins.js and app/photos.js (EN text).
    texts: same ids and fields as HILO_ORIGINS.texts[id].en (where/how/good, or text). The src lists stay as they are
    (they are names of sources and links). photos: alt text by photo id, for HILO_ORIGINS.photos.
-   pics: alt text by photo id, for HILO_PHOTOS, HILO_EX_PICS and HILO_AI_PICS in photos.js.
+   pics: alt text by photo id, for HILO_PHOTOS and HILO_EX_PICS in photos.js.
    "(source industrielle)" = "(industry source)": a fact that only the maker states. */
 window.HILO_FR_ORIGINS={
 texts:{
@@ -172,9 +172,6 @@ pics:{
 "ex-top":"Un haut foncé et uni sans manches, sur un cintre.",
 "ex-floral":"Une chemise à manches courtes à imprimé fleuri, sur un portant.",
 "ex-white":"Une chemise blanche et unie à manches courtes, sur une armoire en bois.",
-"ai-linen-shirt":"Une chemise en lin bleu clair à manches courtes, avec un petit mouton sur la poche.",
-"ai-wool-sweater":"Un gros pull en laine tricoté, couleur crème.",
-"ai-cotton-tee":"Un T-shirt en coton blanc et uni, à col rond."
 },
 /* useNotes: the short notes under some origin photos (HILO_ORIGINS.use[id][n][1].en), keyed by the English text. */
 useNotes:{
@@ -195,7 +192,7 @@ useNotes:{
 Object.keys(F.texts||{}).forEach(function(k){if(O.texts[k])O.texts[k].fr=F.texts[k]});
 Object.keys(F.photos||{}).forEach(function(k){var p=O.photos[k];if(p&&p.alt)p.alt.fr=F.photos[k]});
 L.forEach(function(l){(l||[]).forEach(function(p){if(p&&p.alt&&F.pics&&F.pics[p.id])p.alt.fr=F.pics[p.id]})});
-})(window.HILO_FR_ORIGINS,window.HILO_ORIGINS,[window.HILO_PHOTOS,window.HILO_EX_PICS,window.HILO_AI_PICS]);
+})(window.HILO_FR_ORIGINS,window.HILO_ORIGINS,[window.HILO_PHOTOS,window.HILO_EX_PICS]);
 
 /* hilo-40 (Coder): the short notes under origin photos, from useNotes (keyed by the English note). */
 (function(F,O){if(!F||!F.useNotes||!O||!O.use)return;for(var k in O.use)(O.use[k]||[]).forEach(function(u){var n=u[1];if(n&&n.en&&F.useNotes[n.en])n.fr=F.useNotes[n.en]})})(window.HILO_FR_ORIGINS,window.HILO_ORIGINS);

@@ -261,6 +261,9 @@ main{view-transition-name:page}
 .pic.expic .frame{aspect-ratio:1/1}
 .pic.expic img{transform:none}
 .pic.expic .credit{margin-top:8px}
+/* hilo-43: a garment from a shop or brand keeps its own photo. On the result screen: photo left, its words right. */
+.pad>.srcpic{display:grid;grid-template-columns:42% 1fr;gap:14px;align-items:center;margin:0 0 22px}
+.pad>.srcpic .credit{margin-top:0}
 /* 12. Sections below the screen rise into place (motion.js adds .rise only to what you cannot see yet). */
 .rise{opacity:0;transform:translateY(18px)}
 .rise.in{opacity:1;transform:none;transition:opacity .6s ease-out,transform .6s cubic-bezier(.2,.7,.2,1)}
