@@ -2,15 +2,9 @@
 
 All files here are saved in the app and never loaded from the internet. They were made smaller and saved as WebP.
 
-## Pictures made with AI for Hilo (hilo-31)
+## Pictures made with AI (removed in hilo-43)
 
-Our own pictures, made with AI for Hilo. No brand, no logo, no real product. The app always says so under them.
-
-| File | Shows |
-|---|---|
-| ai-linen-shirt.webp | A light-blue linen shirt with a small sheep (from content/design/generated/home-shirt-linen-sheep.png) |
-| ai-wool-sweater.webp | A cream knitted wool sweater |
-| ai-cotton-tee.webp | A plain white cotton T-shirt |
+The three garment pictures made with AI (ai-linen-shirt, ai-wool-sweater, ai-cotton-tee) are no longer shown or cached by the app (founder, 17 Dec 2026: real clothes everywhere). The files may still be on disk; they are not used.
 
 ## Real photos of cloth
 
@@ -43,12 +37,12 @@ Wikimedia Commons. Each file page was opened on 16 Dec 2026 to check the licence
 | origins/flax-fibre.webp | Flax fibers | Aamiri77 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | https://commons.wikimedia.org/wiki/File:Flax_fibers.JPG |
 | origins/flax-field.webp | Flax field Fecamp 01 | Rilegator | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | https://commons.wikimedia.org/wiki/File:Flax_field_Fecamp_01.JPG |
 | origins/hemp-fibre.webp | Hemp fiber | SpessiG | [CC0](https://creativecommons.org/publicdomain/zero/1.0/deed.en/) | https://commons.wikimedia.org/wiki/File:Hemp_fiber.jpg |
-| origins/hemp-field.webp | Industrialhemp | Aleks | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0//) | https://commons.wikimedia.org/wiki/File:Industrialhemp.jpg |
+| origins/hemp-field.webp | Industrialhemp | Aleks | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | https://commons.wikimedia.org/wiki/File:Industrialhemp.jpg |
 | origins/jute-field.webp | Jute Field Bangladesh (7749587518) | Malcolm Manners from Lakeland FL, USA | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | https://commons.wikimedia.org/wiki/File:Jute_Field_Bangladesh_(7749587518).jpg |
 | origins/kapok-pod.webp | Kapok tree-pod | Velela | [Public domain](https://commons.wikimedia.org/wiki/File:Kapok_tree-pod.jpg) | https://commons.wikimedia.org/wiki/File:Kapok_tree-pod.jpg |
 | origins/llama.webp | Lama glama Laguna Colorada 2 | kallerna | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | https://commons.wikimedia.org/wiki/File:Lama_glama_Laguna_Colorada_2.jpg |
 | origins/merino.webp | Merino ewes & lambs | Cgoodwin | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | https://commons.wikimedia.org/wiki/File:Merino_ewes_%26_lambs.JPG |
-| origins/metal-yarn.webp | Metallfaden 1 | Ryj | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0//) | https://commons.wikimedia.org/wiki/File:Metallfaden_1.jpg |
+| origins/metal-yarn.webp | Metallfaden 1 | Ryj | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | https://commons.wikimedia.org/wiki/File:Metallfaden_1.jpg |
 | origins/mohair-goat.webp | Angora goat arp | Adrian Pingstone | [Public domain](https://commons.wikimedia.org/wiki/File:Angora_goat_arp.jpg) | https://commons.wikimedia.org/wiki/File:Angora_goat_arp.jpg |
 | origins/plastic-pellets-blue.webp | Pellet azul | ISIPLAST S.A de C.V | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | https://commons.wikimedia.org/wiki/File:Pellet_azul.jpg |
 | origins/polyamide-pellets.webp | Polyamid-Granulat 4.10 | Gmhofmann | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | https://commons.wikimedia.org/wiki/File:Polyamid-Granulat_4.10.jpg |
