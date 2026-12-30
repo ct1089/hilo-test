@@ -161,7 +161,9 @@ photos:{
 "angora":"Un lapin angora blanc.",
 "jute-field":"Un champ de grands plants de jute.",
 "ramie":"Des feuilles de la ramie.",
-"banana-abaca":"De la fibre d'abaca qui sèche dans une ferme au Costa Rica."
+"banana-abaca":"De la fibre d'abaca qui sèche dans une ferme au Costa Rica.",
+"cotton-waste":"Des déchets de coton venus des ateliers de tissage, dans un panier au musée textile de Helmshore Mills.",
+"pla-filament":"Deux bobines de fil de plastique PLA pour imprimantes 3D."
 },
 pics:{
 "silk-cloth":"Du tissu de soie doupion plié, en beaucoup de couleurs.",
@@ -179,6 +181,8 @@ useNotes:{
 "Cupro is made from the very short fuzz left on cotton seeds, like the fuzz on these seeds.":"Le cupro est fait à partir du duvet très court qui reste sur les graines de coton, comme le duvet sur ces graines.",
 "A general picture of plastic raw material, not of this fibre itself.":"C'est une photo générale de matière première plastique, pas de cette fibre elle-même.",
 "Polyurethane foam. A general picture of the material, not of this fibre itself.":"De la mousse de polyuréthane. C'est une photo générale de la matière, pas de cette fibre elle-même.",
+"Cotton waste from a mill. Recycled cotton is made from old cotton cloth or cotton waste. A general picture, not of this fibre itself.":"Des déchets de coton d'une usine textile. Le coton recyclé est fait de vieux tissus en coton ou de déchets de coton. C'est une photo générale, pas de cette fibre elle-même.",
+"PLA (polylactide) plastic made into thread for 3D printers. A general picture of the material, not of this fibre itself.":"Du plastique PLA (polylactide) transformé en fil pour imprimantes 3D. C'est une photo générale de la matière, pas de cette fibre elle-même.",
 "Natural rubber comes from this tree. Rubber thread can also be synthetic.":"Le caoutchouc naturel vient de cet arbre. Le fil de caoutchouc peut aussi être synthétique."
 }
 };

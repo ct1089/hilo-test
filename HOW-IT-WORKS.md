@@ -1,8 +1,10 @@
 # Hilo: how it works
 
-**Open it:** double-click `Start Hilo.command`. Hilo opens in your browser. Close the black window to stop. Opening `index.html` directly also works, but then photos cannot be read and you type the label.
+**Helper files:** `Start Hilo.command`, `Start Hilo for phone.command` and `all-screens.html` are in the `tools` folder next to `app`, not in `app`, so they never go online with the app.
 
-**On your phone:** double-click `Start Hilo for phone.command`. A page opens with a square code. Use the same Wi-Fi and point the phone camera at it. This way you take a photo with the phone's own camera. The camera inside Hilo and opening without internet need a secure web address, so they do not work this way.
+**Open it:** double-click `tools/Start Hilo.command`. Hilo opens in your browser. Close the black window to stop. Opening `index.html` directly also works, but then photos cannot be read and you type the label.
+
+**On your phone:** double-click `tools/Start Hilo for phone.command`. A page opens with a square code. Use the same Wi-Fi and point the phone camera at it. This way you take a photo with the phone's own camera. The camera inside Hilo and opening without internet need a secure web address, so they do not work this way.
 
 **Languages:** English first. `Español` at the top left switches, and Hilo remembers it on that device.
 
@@ -21,7 +23,7 @@
 | `photo.js` | Cleans up the photo and reads the letters |
 | `reader/` | The letter reader, Tesseract (free, Apache 2.0 licence) |
 | `sw.js` | Lets Hilo open without internet. Raise the number in `NAME` after every change |
-| `all-screens.html` | All screens side by side, to check the design |
+| `../tools/all-screens.html` | All screens side by side, to check the design (in the tools folder, not in app) |
 
 **Rules built in**
 - The app never shows a result from a photo before the person has checked the words.

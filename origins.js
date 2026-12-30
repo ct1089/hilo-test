@@ -875,6 +875,34 @@ photos:{
     "page": "https://commons.wikimedia.org/wiki/File:Crochetgreen.jpg",
     "title": "Crochetgreen"
   },
+  "cotton-waste": {
+    "file": "photos/origins/cotton-waste.webp",
+    "w": 640,
+    "h": 480,
+    "alt": {
+      "en": "Cotton waste from the weaving sheds, in a basket at the Helmshore Mills Textile Museum.",
+      "es": "Desperdicio de algodón de los talleres de tejido, en una cesta del museo textil Helmshore Mills."
+    },
+    "author": "Clem Rutter",
+    "licence": "CC BY 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/3.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Hard_Waste_Helmshore_6095.JPG",
+    "title": "Hard Waste Helmshore 6095"
+  },
+  "pla-filament": {
+    "file": "photos/origins/pla-filament.webp",
+    "w": 600,
+    "h": 608,
+    "alt": {
+      "en": "Two spools of PLA plastic thread for 3D printers.",
+      "es": "Dos bobinas de hilo de plástico PLA para impresoras 3D."
+    },
+    "author": "Richardspa",
+    "licence": "CC0",
+    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "page": "https://commons.wikimedia.org/wiki/File:Filaments_PLA.jpg",
+    "title": "Filaments PLA"
+  },
   "pu-foam": {
     "file": "photos/origins/pu-foam.webp",
     "w": 640,
@@ -1358,5 +1386,7 @@ use:{"cotton":[["cotton-boll"],["cotton-field"]],
 "polyurethane":[["pu-foam",{"en":"Polyurethane foam. A general picture of the material, not of this fibre itself.","es":"Espuma de poliuretano. Es una foto general del material, no de esta fibra."}]],
 "metal":[["metal-yarn"]],
 "natural-rubber":[["rubber-sheet"]],"recycled-wool":[["recycled-wool"]],
+"recycled-cotton":[["cotton-waste",{"en":"Cotton waste from a mill. Recycled cotton is made from old cotton cloth or cotton waste. A general picture, not of this fibre itself.","es":"Desperdicio de algodón de una fábrica. El algodón reciclado se hace con tela de algodón usada o con desperdicios de algodón. Es una foto general, no de esta fibra."}]],
+"polylactide":[["pla-filament",{"en":"PLA (polylactide) plastic made into thread for 3D printers. A general picture of the material, not of this fibre itself.","es":"Plástico PLA (polilactida) convertido en hilo para impresoras 3D. Es una foto general del material, no de esta fibra."}]],
 "rubber":[["rubber-tree",{"en":"Natural rubber comes from this tree. Rubber thread can also be synthetic.","es":"El caucho natural viene de este árbol. El hilo de caucho también puede ser sintético."}]]}
 };
