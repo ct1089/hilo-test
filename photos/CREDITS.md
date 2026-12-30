@@ -2,10 +2,6 @@
 
 All files here are saved in the app and never loaded from the internet. They were made smaller and saved as WebP.
 
-## Pictures made with AI (removed in hilo-43)
-
-The three garment pictures made with AI (ai-linen-shirt, ai-wool-sweater, ai-cotton-tee) are no longer shown or cached by the app (founder, 17 Dec 2026: real clothes everywhere). The files may still be on disk; they are not used.
-
 ## Real photos of cloth
 
 Wikimedia Commons. hilo-38: each file page was opened on 16 Dec 2026 to check the licence and the author. Shown unchanged, only cropped to 4:3 and made smaller (640x480). No faces, no brands or logos.
@@ -70,13 +66,42 @@ From Wikimedia Commons, cropped to 4:3 and made smaller (640 x 480). Nothing els
 | origins/pu-foam.webp | Molded polyurethane foam | Silverchemist at English Wikipedia | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | https://commons.wikimedia.org/wiki/File:Molded_polyurethane_foam.JPG |
 | origins/rubber-sheet.webp | Natural rubber drying 1 | Slashme | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | https://commons.wikimedia.org/wiki/File:Natural_rubber_drying_1.jpg |
 
-## Example garment photos for Compare (hilo-32)
+## Real garment photos (hilo-46)
 
-Stand-ins under the [Unsplash License](https://unsplash.com/license). No brand, no logo, no face. Cropped square and made smaller. In ex-white.webp the small brand tag in the neck was painted out. The app calls them "Example picture" and never says what they are made of.
+From Wikimedia Commons, under a free licence. Only made smaller; g-hemp-shirt.webp was also cropped to the shirts in front. No face, no logo, no price, no brand text. The app calls each one "Example picture" and never shows it as the person’s own garment. The fibre is shown only when the museum or photographer names it (garments.js, fibre).
 
 | File | Title | Author | Licence | Source |
 |---|---|---|---|---|
-| ex-top.webp | Black sleeveless top hanging on wardrobe | H&CO | [Unsplash License](https://unsplash.com/license) | https://unsplash.com/photos/black-sleeveless-top-hanging-on-wardrobe-cp-VMJ-mdKs |
-| ex-floral.webp | A dress on a swinger | Ema Lalita | [Unsplash License](https://unsplash.com/license) | https://unsplash.com/photos/a-dress-on-a-swinger-5d0cgAl5BTk |
-| ex-white.webp | White polo shirt hanged on brown wooden cabinet | Lisanto 李奕良 | [Unsplash License](https://unsplash.com/license) | https://unsplash.com/photos/white-polo-shirt-hanged-on-brown-wooden-cabinet-ve2dwNxZ5Rg |
+| garments/g-wool-sweater.webp | Swiss Army Wool Sweater (15695462777) | Andrew Toskin | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | https://commons.wikimedia.org/wiki/File:Swiss_Army_Wool_Sweater_(15695462777).jpg |
+| garments/g-wool-trousers.webp | Swiss Army gray wool blend trousers (15367958348) | Andrew Toskin | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | https://commons.wikimedia.org/wiki/File:Swiss_Army_gray_wool_blend_trousers_(15367958348).jpg |
+| garments/g-wool-socks.webp | Villased sokid, STM 1998 | Toomas Tuul, Seto Talumuuseum | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | https://commons.wikimedia.org/wiki/File:Villased_sokid,_STM_1998.jpg |
+| garments/g-cotton-shirt.webp | Handloom Cotton Tea Dyed Shirt | Gautam Daniel | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | https://commons.wikimedia.org/wiki/File:Handloom_Cotton_Tea_Dyed_Shirt.jpg |
+| garments/g-cotton-polo.webp | Shirt, short-sleeved (AM 1999.183.1-1) | Auckland Museum Tāmaki Paenga Hira, 1999.183.1 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | https://commons.wikimedia.org/wiki/File:Shirt,_short-sleeved_(AM_1999.183.1-1).jpg |
+| garments/g-linen-shirt.webp | White linen shirt - DPLA - 98a0086f55b5e7cbbdc779ee97df5beb (page 2) | Conner Prairie, via Indiana Memory and DPLA | Public domain (see the source page) | https://commons.wikimedia.org/wiki/File:White_linen_shirt_-_DPLA_-_98a0086f55b5e7cbbdc779ee97df5beb_(page_2).jpg |
+| garments/g-hemp-shirt.webp | Hemp and nettle shirts - Khants, late 19 - early 20 c - Nettle workshop, Tobolsk | Лапоть | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | https://commons.wikimedia.org/wiki/File:Hemp_and_nettle_shirts_-_Khants,_late_19_-_early_20_c_-_Nettle_workshop,_Tobolsk.jpg |
+| garments/g-silk-shirt.webp | 1925 tunic, French, silk brocade jacquard woven & engineered to shape 01 | Staff photographer, Rhode Island School of Design Museum of Art | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | https://commons.wikimedia.org/wiki/File:1925_tunic,_French,_silk_brocade_jacquard_woven_%26_engineered_to_shape_01.jpg |
+| garments/g-viscose-blouse.webp | Damesblouse, satijn glans, 100% viscose - Vrijheidsmuseum Groesbeek 3.3.175 | Chris Booms, Vrijheidsmuseum Groesbeek | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | https://commons.wikimedia.org/wiki/File:Damesblouse,_satijn_glans,_100%25_viscose_-_Vrijheidsmuseum_Groesbeek_3.3.175.jpg |
+| garments/g-viscose-dress.webp | Mini-jurk van viscose met Aziatische print in oranje, rode en roze tinten met zwart, objectnr 25696 | Museum Rotterdam | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | https://commons.wikimedia.org/wiki/File:Mini-jurk_van_viscose_met_Aziatische_print_in_oranje,_rode_en_roze_tinten_met_zwart,_objectnr_25696.JPG |
+| garments/g-nylon-jacket.webp | MA-1 Jacket in petrol | Spuggie, English Wikipedia | [CC BY 2.5](https://creativecommons.org/licenses/by/2.5/) | https://commons.wikimedia.org/wiki/File:MA-1_Jacket_in_petrol.jpg |
+| garments/g-poly-shirt.webp | Polyester Shirt, close-up | Damieng, English Wikipedia | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | https://commons.wikimedia.org/wiki/File:Polyester_Shirt,_close-up.jpg |
+| garments/g-tee.webp | Ringflash Tshirt Blank Template (3214240974) | THOR | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | https://commons.wikimedia.org/wiki/File:Ringflash_Tshirt_Blank_Template_(3214240974).jpg |
+| garments/g-sweater.webp | AWASQA MAKI 60 | AWASQA MAKI | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | https://commons.wikimedia.org/wiki/File:AWASQA_MAKI_60.jpg |
 
+## More real close-ups of fibres (hilo-46)
+Downloaded from Wikimedia Commons, only cropped to 4:3 and made smaller (WebP). Licence and author checked on the file page.
+
+| File | Title | Author | Licence | Source |
+|---|---|---|---|---|
+| hemp-cloth.webp | Hemp fabric | Gaurav Dhwaj Khadka | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | https://commons.wikimedia.org/wiki/File:Hemp_fabric.jpg |
+| merino-cloth.webp | CSIRO ScienceImage 11508 Quickdry merino wollen fabric | David McClenaghan, CSIRO | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) | https://commons.wikimedia.org/wiki/File:CSIRO_ScienceImage_11508_Quickdry_merino_wollen_fabric.jpg |
+| acetate-cloth.webp | Close up of acetate fabric - Strapless dress by Laura Ashley | Daderot | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | https://commons.wikimedia.org/wiki/File:Close_up_of_acetate_fabric_-_Strapless_dress_by_Laura_Ashley.jpg |
+| pp-cloth.webp | Pp raffia fabric | Wovenplacemat | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | https://commons.wikimedia.org/wiki/File:Pp_raffia_fabric.jpg |
+| lyocell-cloth.webp | Lyocell Vital fabric (cropped so the printed name does not show) | Dobrozhinetsky | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | https://commons.wikimedia.org/wiki/File:Lyocell_Vital_fabric.jpg |
+| acrylic-stash.webp | Acrylic stash -1 | distelfliege | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | https://commons.wikimedia.org/wiki/File:Acrylic_stash_-1_(12115250915).jpg |
+| elastane-yarn.webp | A coarse spandex yarn | RAJIVVASUDEV | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | https://commons.wikimedia.org/wiki/File:A_coarse_spandex_yarn.jpg |
+
+The polyester close-up on the Fabrics page is garments/g-poly-shirt.webp (credited above).
+
+hilo-46: 13 origin photos (banana-abaca, beech-forest, camel, cashmere-goats, cotton-field, flax-field, jute-field, merino, mohair-goat, pulp-bales, ramie, rubber-tree, yak) were exported again from the same Commons files, with the same crop, at about 1080 px (pulp-bales stays about 490 px, because a wider crop would show a person). Authors and licences are unchanged.
+
+hilo-47: 12 origin photos (banana-abaca, beech-forest, camel, cashmere-goats, cotton-field, flax-field, jute-field, merino, mohair-goat, ramie, rubber-tree, yak) were made smaller again (at most 780 px wide), so that all origin photos fit in the offline copy. The silk garment photo was replaced by a studio photo of a silk tunic (RISD Museum, CC0). Authors and licences of the other photos are unchanged.
