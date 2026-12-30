@@ -52,11 +52,55 @@
   /* 3. Sections below the screen rise softly into place when you scroll to them.
      Only what you cannot see yet; what is on the screen is never hidden. */
   var seen = window.IntersectionObserver ? new IntersectionObserver(function (l) {
-    l.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); seen.unobserve(e.target); } });
+    l.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); seen.unobserve(e.target); count(); } });
   }, { rootMargin: "0px 0px -8% 0px" }) : null;
 
   /* After each new screen: find the photos with depth and the sections to rise. */
+  /* hilo-46 4. Photos that are still loading: an ecru shimmer, then the photo fades in. With "reduce motion" the photo just appears. */
+  function shimmer() {
+    main.querySelectorAll("img").forEach(function (i) {
+      if (i.complete && i.naturalWidth) return;
+      var p = i.parentNode; if (!p || !p.classList || p.classList.contains("shim")) return;
+      if (p.classList.contains("pc")) p = p.parentNode;
+      p.classList.add("shim"); i.classList.add("wait");
+      function done() { p.classList.remove("shim"); i.classList.remove("wait"); if (!calm()) i.classList.add("shown"); }
+      i.addEventListener("load", done, { once: true }); i.addEventListener("error", done, { once: true });
+    });
+  }
+
+  /* hilo-46 5. The result: each percentage counts up from 0 in about 0.35 s. Screen readers get the real number at once. */
+  function count() {
+    if (calm()) return;
+    main.querySelectorAll(".woven .mix .p, .woven .kinds > span:not(.chip):nth-child(3n)").forEach(function (el) {
+      var m = /^(\d{1,3})%$/.exec(el.textContent.trim()); if (!m || el.dataset.counted || el.closest(".rise:not(.in)")) return;
+      var end = +m[1], t0 = 0; el.dataset.counted = "1"; if (!end) return;
+      el.setAttribute("aria-label", end + "%");
+      function step(t) { if (el.dataset.counted === "done") return; if (!t0) t0 = t; var k = Math.min(1, (t - t0) / 350); k = 1 - Math.pow(1 - k, 3);
+        el.textContent = Math.round(end * k) + "%"; if (k < 1 && !calm()) requestAnimationFrame(step); else { el.textContent = end + "%"; el.removeAttribute("aria-label"); } }
+      el.textContent = "0%"; requestAnimationFrame(step);
+      /* If the browser pauses frames (a hidden tab), the real number is there anyway. */
+      setTimeout(function () { el.dataset.counted = "done"; el.textContent = end + "%"; el.removeAttribute("aria-label"); }, 420);
+    });
+  }
+
+  /* hilo-46 6. Accordions open and close by height. Browsers that can do this in CSS (hilo.css) do it there;
+     the others (such as Safari) get this small fallback. */
+  var cssSize = !!(window.CSS && CSS.supports && CSS.supports("interpolate-size", "allow-keywords"));
+  document.addEventListener("click", function (e) {
+    if (cssSize || calm() || e.defaultPrevented) return;
+    var s = e.target.closest ? e.target.closest("summary") : null, d = s && s.parentNode;
+    if (!d || d.tagName !== "DETAILS" || !d.animate || d.dataset.moving) return;
+    e.preventDefault();
+    var from = d.offsetHeight, closing = d.open, to;
+    if (closing) { var cs = getComputedStyle(d); to = s.offsetHeight + (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0) + (parseFloat(cs.borderTopWidth) || 0) + (parseFloat(cs.borderBottomWidth) || 0); }
+    else { d.open = true; to = d.offsetHeight; }
+    d.dataset.moving = "1"; d.style.overflow = "hidden";
+    var a = d.animate({ height: [from + "px", to + "px"] }, { duration: 300, easing: "cubic-bezier(.2,.7,.2,1)" });
+    a.onfinish = a.oncancel = function () { if (closing) d.open = false; d.style.overflow = ""; delete d.dataset.moving; };
+  });
+
   function setup() {
+    shimmer();
     deep = Array.prototype.slice.call(main.querySelectorAll("[data-depth]"));
     if (calm()) { deep.forEach(function (d) { d.firstElementChild.style.transform = ""; }); return; }
     depth();
@@ -65,6 +109,7 @@
     main.querySelectorAll(".section,.cards,.pic,.woven,.meaning").forEach(function (s) {
       if (s.getBoundingClientRect().top > h) { s.classList.add("rise"); seen.observe(s); }
     });
+    count();
   }
   if (window.MutationObserver) new MutationObserver(function () { requestAnimationFrame(setup); }).observe(main, { childList: true });
   setup();

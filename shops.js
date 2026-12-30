@@ -31,20 +31,19 @@
    an animal) and there is a certificate and a source.
    The certificate must be about the garment or its fabric, and its name must be in the list KNOWN in hilo.js. So "n/a" or "B Corp" does not count,
    and a short name such as "OEKO-TEX", "bluesign" or "IVN" does not either: ask the shop for the full certificate name. A certificate does not prove that a fibre is natural or organic. */
+/* hilo-46 (founder: "everything has to be real clothes"): each example garment has pic, the id of a real garment photo in garments.js
+   whose museum or photographer names the same fibre. It is shown as "Example picture", with its credit. It is not a shop photo. */
 window.HILO_SHOPS=[
  {example:true,name:"Linen house",sells:"Clothes, bedroom",cloth:"100% linen",garments:[
-  {shape:"tee",name:"Linen T-shirt",composition:"100% linen"},
-  {shape:"trousers",name:"Linen trousers",composition:"100% linen"}]},
- {example:true,name:"Wool house",sells:"Clothes",cloth:"85% wool, 15% cashmere",garments:[
-  {shape:"sweater",name:"Wool sweater",composition:"85% wool, 15% cashmere"},
-  {shape:"polo",name:"Merino polo",composition:"100% merino wool"}]},
+  {shape:"polo",name:"Linen shirt",composition:"100% linen",pic:"g-linen-shirt"}]},
+ {example:true,name:"Wool house",sells:"Clothes",cloth:"100% wool",garments:[
+  {shape:"sweater",name:"Wool sweater",composition:"100% wool",pic:"g-wool-sweater"},
+  {shape:"trousers",name:"Wool socks",composition:"100% wool",pic:"g-wool-socks"}]},
  {example:true,name:"Cotton house",sells:"Clothes, bedroom",cloth:"100% cotton",garments:[
-  {shape:"tee",name:"Cotton T-shirt",composition:"100% cotton"},
-  {shape:"polo",name:"Cotton polo",composition:"100% cotton"}]},
- {example:true,name:"Hemp house",sells:"Clothes",cloth:"55% hemp, 45% cotton",garments:[
-  {shape:"trousers",name:"Hemp trousers",composition:"55% hemp, 45% cotton"},
-  {shape:"tee",name:"Hemp T-shirt",composition:"55% hemp, 45% cotton"}]},
- {example:true,name:"Silk house",sells:"Clothes, bedroom",cloth:"70% silk, 30% wool",garments:[
-  {shape:"sweater",name:"Silk and wool knit",composition:"70% silk, 30% wool"},
-  {shape:"tee",name:"Silk top",composition:"100% silk"}]}
+  {shape:"polo",name:"Cotton shirt",composition:"100% cotton",pic:"g-cotton-shirt"},
+  {shape:"polo",name:"Cotton polo",composition:"100% cotton",pic:"g-cotton-polo"}]},
+ {example:true,name:"Hemp house",sells:"Clothes",cloth:"100% hemp",garments:[
+  {shape:"polo",name:"Hemp shirt",composition:"100% hemp",pic:"g-hemp-shirt"}]},
+ {example:true,name:"Silk house",sells:"Clothes, bedroom",cloth:"100% silk",garments:[
+  {shape:"polo",name:"Silk shirt",composition:"100% silk",pic:"g-silk-shirt"}]}
 ];

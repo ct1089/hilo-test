@@ -1,11 +1,7 @@
-/* The sheep helper (hilo-34): sheep D in the bottom right corner, above the tab bar, on every screen.
-   - She never covers a button or words. Tap her: "Ask the sheep", with suggested questions and a search box.
-   - The answers are the fixed list in sheep-faq.js (by Fabric and content, as written).
-     No AI, no internet: nothing typed leaves the phone. No match: the last entry ("fallback") answers.
-   - "Hide the sheep" (here, in the guide or in Learn) hides her. Learn brings her back.
-   - A real button: keyboard and screen reader work. Escape closes the panel.
-   - With "reduce motion" she never moves; else she moves only for a moment when tapped.
-   - Not inside a frame (tests, all-screens page), unless ?sheep=1. */
+/* The sheep helper (hilo-34): bottom right, above the tab bar. Tap her: "Ask the sheep".
+   - Answers: the fixed list in sheep-faq.js. No AI, no internet; no match: the last entry.
+   - "Hide the sheep" hides her; Learn brings her back. A real button; Escape closes.
+   - "Reduce motion": she never moves. Not in a frame unless ?sheep=1. */
 (function () {
   "use strict";
   if (typeof document === "undefined" || !document.body || !window.HiloSheep || !window.HILO_GUIDE_STORE || !window.HILO_FAQ) return;
@@ -29,7 +25,7 @@
   }
   var SMALL = " a an the is it i my me do does can to of in on and or what how why for with el la los las de del un una es mi me que como por para con y o se lo ";
 
-  /* The best answer. Whole keywords count most, shared words a little; both languages. */
+  /* Best answer: whole keywords count most. */
   function answer(q) {
     var p = plain(q);
     if (!p.trim()) return null;
@@ -87,7 +83,7 @@
     document.addEventListener("keydown", function (e) { if ((e.key === "Escape" || e.key === "Esc") && open) { toggle(false); btn.focus(); } });
   }
 
-  /* A short movement, then still (never with "reduce motion"). */
+  /* A short move, then still. */
   function pose(n) {
     try { sheep.pose(n); } catch (e) { return; }
     var t0 = Date.now();
@@ -134,7 +130,6 @@
       return show();
     }
     if (d) return say(byId(d));
-    /* A link: hilo.js opens it; the panel closes. */
     if (b.hasAttribute("data-go") || b.hasAttribute("data-fabric")) toggle(false);
   }
 
@@ -146,40 +141,75 @@
     else { panel.hidden = true; pose("idle"); }
   }
 
-  /* Hidden when the sheep is off, during the guide and in the opening. */
+  /* Hidden when off, in the guide and the opening. */
   function show() {
     var off = S.read().off, busy = document.body.classList.contains("guiding") || !!document.getElementById("intro");
     var was = btn.hidden;
     btn.hidden = off || busy;
-    if (was && !btn.hidden) { btn.style.visibility = "hidden"; btn.classList.add("now"); clearTimeout(tuckWait); tuckWait = setTimeout(settle, 250); } // hidden until her spot is checked
+    if (was && !btn.hidden) { btn.style.visibility = "hidden"; btn.classList.add("now"); clearTimeout(tuckWait); tuckWait = setTimeout(settle, 250); }
     document.body.classList.toggle("helping", !off);
     if ((off || busy) && open) toggle(false);
     if (busy && !off) setTimeout(show, 600);
   }
 
-  /* She never covers a button or words. While the page scrolls she steps aside to the edge (class "tuck");
-     when it stops she comes back, only if nothing is under her spot. */
-  var tuckWait = 0;
-  function under() {
+  /* She never covers a button or words. hilo-46: busy corner: a free spot higher up, else peek (44px), else the edge. */
+  var tuckWait = 0, at = { x: 0, y: 0 }, HOT = "button,a,input,select,textarea,summary,label,[data-go],[data-fabric],[data-act],[tabindex]:not([tabindex='-1']),nav.tabs,.finder>b,.tag";
+  function place(x, y) { at.x = x; at.y = y; btn.style.setProperty("--tx", x + "px"); btn.style.setProperty("--sy", y + "px"); btn.classList.toggle("tuck", x > 0); btn.classList.toggle("moved", y !== 0); }
+  function under(dx, dy) {
     if (btn.hidden || open) return false;
     if (document.getElementById("intro")) return null; // opening
-    var r = btn.getBoundingClientRect(), shift = btn.classList.contains("tuck") ? r.width * 0.62 : 0, hit = false;
-    var x0 = r.left - shift, pts = [[.5, .5], [.15, .2], [.85, .2], [.15, .85], [.85, .85]];
+    var r = home(), hit = false, vw = r.vw;
+    var x0 = r.left + (dx || 0), y0 = r.top + (dy || 0), w = Math.min(r.width, vw - x0), h = r.height;
+    if (w < 8 || y0 < 8) return true;
+    var pts = [[.5, .5], [.15, .2], [.85, .2], [.15, .85], [.85, .85], [.5, 0], [.5, 1], [0, .5], [1, .5], [.02, .02], [.98, .02], [.02, .98], [.98, .98]]; // hilo-45: edges, corners
     var vis = btn.style.visibility;
     btn.style.visibility = "hidden";
     for (var i = 0; i < pts.length && !hit; i++) {
-      var el = document.elementFromPoint(x0 + r.width * pts[i][0], r.top + r.height * pts[i][1]);
-      /* During a page change nothing can be found: look again soon. */
-      if (el === document.documentElement) { btn.style.visibility = vis; return null; }
-      hit = !!(el && el.closest && el.closest("button,a,input,select,textarea,summary,label,[data-go],[data-fabric],[data-act],[tabindex]:not([tabindex='-1']),p,h1,h2,h3,h4,li,figcaption,dt,dd,th,td,blockquote,.small") && !el.closest("#sheep-help,nav.tabs"));
+      var el = document.elementFromPoint(x0 + w * pts[i][0], y0 + h * pts[i][1]);
+      /* mid page change: look again soon; empty page with a screen shown: free */
+      if (el === document.documentElement) { var mn = document.getElementById("main"); if (!mn || !mn.firstElementChild) { btn.style.visibility = vis; return null; } continue; }
+      var c = el && el.closest && !el.closest("#sheep-help") && el.closest(HOT + ",p,h1,h2,h3,h4,li,figcaption,dt,dd,th,td,blockquote,.small");
+      /* hilo-46: words count only where the words are; buttons, links and fields everywhere */
+      if (c && !c.closest(HOT) && document.createRange) hit = words(c, x0, y0, w, h);
+      else hit = !!c;
     }
     btn.style.visibility = vis;
     return hit;
   }
-  function settle() { if (document.elementFromPoint && btn.getBoundingClientRect) { var u = under(); if (u === null) { clearTimeout(tuckWait); tuckWait = setTimeout(settle, 250); } else { btn.classList.toggle("tuck", u); if (btn.classList.contains("now")) { btn.style.visibility = ""; setTimeout(function () { btn.classList.remove("now"); }, 60); } } } }
+  /* Her home box, from her CSS place, not mid-slide. */
+  function home() {
+    var cs = getComputedStyle(btn), de = document.documentElement, vw = de.clientWidth || innerWidth, vh = de.clientHeight || innerHeight;
+    var w = btn.offsetWidth, h = btn.offsetHeight, rt = parseFloat(cs.right), bt = parseFloat(cs.bottom), q;
+    if (isNaN(rt + bt)) { q = btn.getBoundingClientRect(); return { left: q.left - at.x, top: q.top - at.y, width: q.width, height: q.height, vw: vw }; }
+    return { left: vw - rt - w, top: vh - bt - h, width: w, height: h, vw: vw };
+  }
+  function words(c, x, y, w, h) {
+    var g = document.createRange(), rs, i, q;
+    g.selectNodeContents(c); rs = g.getClientRects();
+    for (i = 0; i < rs.length; i++) { q = rs[i]; if (q.width && q.left < x + w + 4 && q.right > x - 4 && q.top < y + h + 4 && q.bottom > y - 4) return true; }
+    return false;
+  }
+  /* [shift right, shift down] */
+  function spots() {
+    var r = home(), edge = r.vw - r.left - r.width, peek = Math.max(0, Math.round(r.width + edge - 44)), list = [[0, 0]], y;
+    /* up to under the top bar */
+    var top = document.querySelector("header"), up = Math.max(240, Math.round(r.top - (top ? top.getBoundingClientRect().bottom : 0) - 8));
+    for (y = 16; y <= up; y += 16) list.push([0, -y]);
+    list.push([peek, 0]);
+    for (y = 16; y <= up; y += 16) list.push([peek, -y]);
+    return list;
+  }
+  function settle() {
+    at.s = 0;
+    if (!document.elementFromPoint || !btn.getBoundingClientRect) return;
+    var s = spots(), u, i, pick = null;
+    for (i = 0; i < s.length; i++) { u = under(s[i][0], s[i][1]); if (u === null) { clearTimeout(tuckWait); tuckWait = setTimeout(settle, 250); return; } if (!u) { pick = s[i]; break; } }
+    if (pick) place(pick[0], pick[1]); else place(48, 0);
+    if (btn.classList.contains("now")) { btn.style.visibility = ""; setTimeout(function () { btn.classList.remove("now"); }, 60); }
+  }
   if (window.addEventListener) window.addEventListener("scroll", function () {
     if (btn.hidden || open) return;
-    btn.classList.add("tuck");
+    place(48, at.y); at.s = 1;
     clearTimeout(tuckWait); tuckWait = setTimeout(settle, 700);
   }, { passive: true });
   if (window.addEventListener) window.addEventListener("resize", function () { clearTimeout(tuckWait); tuckWait = setTimeout(settle, 300); });
@@ -194,8 +224,9 @@
     show();
     clearTimeout(tuckWait); tuckWait = setTimeout(settle, 450);
   };
-  /* check her spot when the app opens */
   tuckWait = setTimeout(settle, 600);
+  /* hilo-46: the page can change under her: look again */
+  if (window.setInterval) window.setInterval(function () { if (at.x !== 48 ? under(at.x, at.y) === true : !at.s && under(0, 0) === false) settle(); }, 1500);
   if (window.addEventListener) window.addEventListener("load", function () { clearTimeout(tuckWait); tuckWait = setTimeout(settle, 300); });
   window.HILO_HELPER = { answer: answer, show: show, open: function () { toggle(true); }, close: function () { toggle(false); } };
   show();

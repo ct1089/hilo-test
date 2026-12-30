@@ -30,24 +30,40 @@ window.HILO_PHOTOS=[
  alt:{en:"Pink rayon (viscose) cloth up close, folded to show how it falls.",es:"Tela de rayón (viscosa) rosa, de cerca, doblada para mostrar cómo cae."},
  author:"Arkirkland",licence:"CC0",licenceUrl:"https://creativecommons.org/publicdomain/zero/1.0/",
  page:"https://commons.wikimedia.org/wiki/File:Rayon_sample.jpg",title:"Rayon sample"},
+/* hilo-46 (Tester audit, founder: "everything has to be real clothes"): more real close-ups, one per fibre, never shared between fibres.
+   Yarn photos and the mattress cloth are "fabric" only, so the "cloth up close" window does not call them cloth of a garment. */
+{id:"hemp-cloth",file:"photos/hemp-cloth.webp",w:1080,h:810,fibre:"hemp",use:["fabric","closeup"],general:false,
+ alt:{en:"Grey hemp cloth up close.",es:"Tela de cáñamo gris, de cerca.",fr:"Du tissu de chanvre gris, de près."},
+ author:"Gaurav Dhwaj Khadka",licence:"CC BY-SA 3.0",licenceUrl:"https://creativecommons.org/licenses/by-sa/3.0/",
+ page:"https://commons.wikimedia.org/wiki/File:Hemp_fabric.jpg",title:"Hemp fabric"},
+{id:"merino-cloth",file:"photos/merino-cloth.webp",w:1080,h:810,fibre:"merino",use:["fabric","closeup"],general:false,
+ alt:{en:"Merino wool knit in two colours, up close, with drops of water on it.",es:"Punto de lana merino de dos colores, de cerca, con gotas de agua.",fr:"Du tricot de laine mérinos de deux couleurs, de près, avec des gouttes d’eau."},
+ author:"David McClenaghan, CSIRO",licence:"CC BY 3.0",licenceUrl:"https://creativecommons.org/licenses/by/3.0/",
+ page:"https://commons.wikimedia.org/wiki/File:CSIRO_ScienceImage_11508_Quickdry_merino_wollen_fabric.jpg",title:"CSIRO ScienceImage 11508 Quickdry merino wollen fabric"},
+{id:"acetate-cloth",file:"photos/acetate-cloth.webp",w:1080,h:809,fibre:"acetate",use:["fabric","closeup"],general:false,
+ alt:{en:"Shiny dark blue acetate cloth of a museum dress, up close.",es:"Tela de acetato azul oscuro y brillante de un vestido de museo, de cerca.",fr:"Du tissu d'acétate bleu foncé et brillant d'une robe de musée, de près."},
+ author:"Daderot",licence:"CC0",licenceUrl:"https://creativecommons.org/publicdomain/zero/1.0/",
+ page:"https://commons.wikimedia.org/wiki/File:Close_up_of_acetate_fabric_-_Strapless_dress_by_Laura_Ashley.jpg",title:"Close up of acetate fabric"},
+{id:"poly-cloth",file:"photos/garments/g-poly-shirt.webp",w:720,h:560,fibre:"polyester",use:["fabric","closeup"],general:false,
+ alt:{en:"A 100% polyester shirt up close.",es:"Una camisa de 100% poliéster, de cerca.",fr:"Une chemise 100% polyester, de près."},
+ author:"Damieng, English Wikipedia",licence:"CC BY-SA 3.0",licenceUrl:"https://creativecommons.org/licenses/by-sa/3.0/",
+ page:"https://commons.wikimedia.org/wiki/File:Polyester_Shirt,_close-up.jpg",title:"Polyester Shirt, close-up"},
+{id:"pp-cloth",file:"photos/pp-cloth.webp",w:1080,h:810,fibre:"polypropylene",use:["fabric"],general:false,
+ alt:{en:"Woven polypropylene raffia cloth in many colours, up close.",es:"Tela tejida de rafia de polipropileno en muchos colores, de cerca.",fr:"Du tissu tissé en raphia de polypropylène de plusieurs couleurs, de près."},
+ author:"Wovenplacemat",licence:"CC BY-SA 4.0",licenceUrl:"https://creativecommons.org/licenses/by-sa/4.0/",
+ page:"https://commons.wikimedia.org/wiki/File:Pp_raffia_fabric.jpg",title:"Pp raffia fabric"},
+{id:"lyocell-cloth",file:"photos/lyocell-cloth.webp",w:640,h:480,fibre:"lyocell",use:["fabric"],general:false,
+ alt:{en:"Quilted mattress cover cloth made with lyocell fibres, up close.",es:"Tela acolchada de una funda de colchón hecha con fibras de lyocell, de cerca.",fr:"Du tissu matelassé d'une housse de matelas faite avec des fibres de lyocell, de près."},
+ author:"Dobrozhinetsky",licence:"CC BY-SA 3.0",licenceUrl:"https://creativecommons.org/licenses/by-sa/3.0/",
+ page:"https://commons.wikimedia.org/wiki/File:Lyocell_Vital_fabric.jpg",title:"Lyocell Vital fabric"},
+{id:"acrylic-stash",file:"photos/acrylic-stash.webp",w:1024,h:768,fibre:"acrylic",use:["fabric"],form:"yarn",general:false,
+ alt:{en:"Balls of acrylic yarn in many colours in a box.",es:"Ovillos de hilo acrílico de muchos colores en una caja.",fr:"Des pelotes de fil acrylique de plusieurs couleurs dans une boîte."},
+ author:"distelfliege",licence:"CC BY 2.0",licenceUrl:"https://creativecommons.org/licenses/by/2.0/",
+ page:"https://commons.wikimedia.org/wiki/File:Acrylic_stash_-1_(12115250915).jpg",title:"Acrylic stash -1"},
+{id:"elastane-yarn",file:"photos/elastane-yarn.webp",w:1080,h:810,fibre:"elastane",use:["fabric"],form:"yarn",general:false,
+ alt:{en:"A spool of white elastane (spandex) yarn up close.",es:"Una bobina de hilo blanco de elastano (spandex), de cerca.",fr:"Une bobine de fil blanc d'élasthanne (spandex), de près."},
+ author:"RAJIVVASUDEV",licence:"CC BY-SA 4.0",licenceUrl:"https://creativecommons.org/licenses/by-sa/4.0/",
+ page:"https://commons.wikimedia.org/wiki/File:A_coarse_spandex_yarn.jpg",title:"A coarse spandex yarn"},
 ];
-/* hilo-43 (founder: "every clothes with real clothes"): the three garment pictures made with AI (HILO_AI_PICS) are gone from the app.
-   Home and Compare show real photos only: a garment from a shop or brand on this computer, or the stand-ins below. */
-/* hilo-32 (Manager, founder): real photos of plain garments for Compare, now for every fibre.
-   Stand-ins with no brand, no logo and no face, under the Unsplash License. They show a garment, never a fibre:
-   the app calls them "Example picture" and never says what they are made of. Easy to swap later (content/design/design-ideas.md).
-   ex-white: the small brand tag in the neck was painted out (Tester, hilo-32). */
-window.HILO_EX_PICS=[
-{id:"ex-top",file:"photos/ex-top.webp",w:720,h:720,site:"Unsplash",cropped:true,
- alt:{en:"A plain dark sleeveless top on a hanger.",es:"Un top oscuro y liso sin mangas, en una percha."},
- author:"H&CO",licence:"Unsplash License",licenceUrl:"https://unsplash.com/license",
- page:"https://unsplash.com/photos/black-sleeveless-top-hanging-on-wardrobe-cp-VMJ-mdKs",title:"Black sleeveless top hanging on wardrobe"},
-{id:"ex-floral",file:"photos/ex-floral.webp",w:720,h:720,site:"Unsplash",cropped:true,
- alt:{en:"A short-sleeved shirt with a flower print on a clothes rail.",es:"Una camisa de manga corta con estampado de flores en un perchero."},
- author:"Ema Lalita",licence:"Unsplash License",licenceUrl:"https://unsplash.com/license",
- page:"https://unsplash.com/photos/a-dress-on-a-swinger-5d0cgAl5BTk",title:"A dress on a swinger"},
-{id:"ex-white",file:"photos/ex-white.webp",w:720,h:720,site:"Unsplash",cropped:true,
- alt:{en:"A plain white short-sleeved shirt on a wooden wardrobe.",es:"Una camisa blanca y lisa de manga corta en un armario de madera."},
- author:"Lisanto 李奕良",licence:"Unsplash License",licenceUrl:"https://unsplash.com/license",
- page:"https://unsplash.com/photos/white-polo-shirt-hanged-on-brown-wooden-cabinet-ve2dwNxZ5Rg",title:"White polo shirt hanged on brown wooden cabinet"}
-];
+/* hilo-43: the AI pictures are gone. hilo-46 (founder: "everything has to be real clothes"): the three Unsplash stand-ins are gone too.
+   Real garment photos are in garments.js (HILO_GARMENTS). */

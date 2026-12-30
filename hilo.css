@@ -140,6 +140,8 @@ details[open] summary::after{transform:rotate(225deg) translate(-3px,-2px)}
 .finder{position:relative;margin:24px 0;aspect-ratio:4/3;display:grid;place-items:center;overflow:hidden;background:#0D1629}
 .finder img{width:100%;height:100%;object-fit:contain}
 .finder b{position:absolute;width:26px;height:26px;border:solid var(--brass-light);border-width:0}
+/* hilo-47 (Tester): a clear hit area around each thin scan corner, so the sheep helper (helper.js) never sits on one. It is not visible. */
+.finder b::before{content:"";position:absolute;inset:-12px}
 .finder b:nth-of-type(1){top:14px;left:14px;border-width:1px 0 0 1px}
 .finder b:nth-of-type(2){top:14px;right:14px;border-width:1px 1px 0 0}
 .finder b:nth-of-type(3){bottom:14px;left:14px;border-width:0 0 1px 1px}
@@ -542,7 +544,11 @@ summary .chip,.frow .chip,.row .chip{flex:none}
 .hpic{margin:18px 0 0;max-width:260px}
 
 /* hilo-34: the corner sheep steps aside to the edge while the page scrolls, or when a button is under her. She stays tappable. */
-#sheep-help.tuck{transform:translateX(62%);opacity:.72}
+/* hilo-45 (Tester): tucked, only an 18px edge of her stays in view. It sits in the 24px side margin of the page, so it never touches a button or words (360-430px). */
+#sheep-help.tuck{transform:translateX(48px);opacity:.72}
+/* hilo-46 (Manager): helper.js picks her spot: --sy moves her up the edge, --tx is how far she peeks out. A peek keeps at least 44px of her in view, fully clear of buttons and words. */
+#sheep-help.moved{transform:translateY(var(--sy,0))}
+#sheep-help.tuck{transform:translate(var(--tx,48px),var(--sy,0));opacity:.86}
 #sheep-help.tuck:hover,#sheep-help.tuck:focus-visible{transform:none;opacity:1}
 #sheep-help{transition:transform .25s ease-out,opacity .25s,box-shadow .2s}
 @media(prefers-reduced-motion:reduce){#sheep-help,#sheep-help.tuck{transition:none!important}}
@@ -614,3 +620,108 @@ textarea.field{border-radius:var(--r-photo)}
 .liketop.on svg{fill:currentColor}
 .heart svg{stroke-linejoin:round}
 .stitch path{stroke-linecap:round}
+
+/* hilo-45 (Tester): small wardrobe and Liked tiles with a shop or brand photo show the garment's name (two lines at most)
+   and a short photo credit under it, in the same small credit style as Result. */
+.goods .gname{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden}
+.goods span.gname{margin-top:2px;color:var(--navy-soft)}
+.goods .tcred{display:block;margin-top:6px;font-size:.7rem;line-height:1.35;color:var(--navy-soft)}
+
+/* hilo-46 (founder: "everything has to be real clothes"): real garment photos instead of drawings. Each is an "Example picture".
+   A wide photo (fit) is shown whole on ecru. The photo fades in (calm, .35s); with reduce motion it simply stands there. */
+.vitrine.vphoto::before{display:none}
+.vit-g .gstage{position:relative;aspect-ratio:4/5;overflow:hidden;border-radius:var(--r-photo);background:#F4EFE6;box-shadow:0 0 0 1px var(--line),0 18px 40px -22px rgba(20,32,58,.45)}
+.vit-g .gstage img{display:block;width:100%;height:100%;object-fit:cover}
+.vitrine .stage.gstage{animation:gin .35s cubic-bezier(.2,.7,.2,1) both;transform:none}
+.gstage.fit,.frame.fit,.gstage.fit img,.frame.fit img,img.fit{background:#fff}.gstage.fit img,.frame.fit img,img.fit{object-fit:contain!important}
+.pic .frame.fit img{transform:none}
+.vcred{margin:14px 16px 0;text-align:center;line-height:1.45}
+.g.ph,.liked .g.ph{padding:0}
+.extag{position:absolute;left:8px;bottom:8px;z-index:1;padding:3px 8px;border-radius:var(--r-pill);background:rgba(250,249,246,.94);color:var(--navy);font-size:.68rem;font-weight:600;line-height:1.3;pointer-events:none}
+.goods .good .tcred{display:block;margin-top:6px;font-size:.7rem;line-height:1.35;color:var(--navy-soft)}
+@keyframes gin{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.vitrine .stage.gstage{animation:none!important}}
+/* hilo-46 (Tester): a fibre with no photo got a 34 px square next to 40-48 px round photo chips, so its name sat 6 px off.
+   Now it is round and the same size, so every name lines up. Photo chips wait on an ecru colour while they load. */
+summary .chip:not(.ph),.frow .chip:not(.ph),.shwhy .chip:not(.ph),.row .chip:not(.ph){width:40px;height:40px;border-radius:50%;box-shadow:0 0 0 2px var(--white),0 0 0 3.5px var(--ring,var(--line))}
+.chip.ph{background:var(--brass-light)}
+/* hilo-46 motion (founder: "more motion and interaction in everything"). Calm: navy and ecru, 200-350 ms, only transform,
+   opacity and colour. Every effect stops with "reduce motion" (block at the end) and none covers or moves text you read. */
+/* 1. The tapped garment photo grows into the next screen. */
+::view-transition-group(hilo-fly){animation-duration:.32s;animation-timing-function:cubic-bezier(.2,.7,.2,1)}
+::view-transition-old(hilo-fly),::view-transition-new(hilo-fly){height:100%;object-fit:cover}
+/* 2. The home picture can be swiped; the new one slides in from that side. Rails of pictures stop on each picture. */
+.next{touch-action:pan-y}
+.hframe.from-r img{animation:fromR .3s cubic-bezier(.2,.7,.2,1) both}
+.hframe.from-l img{animation:fromL .3s cubic-bezier(.2,.7,.2,1) both}
+@keyframes fromR{from{opacity:0;transform:translate3d(28px,0,0)}}
+@keyframes fromL{from{opacity:0;transform:translate3d(-28px,0,0)}}
+.kinds{scroll-snap-type:x proximity}.kinds>*{scroll-snap-align:start}
+/* 3. The result: the photo fades in, the fibre bar fills, the numbers count up (motion.js). */
+.ribbon i{animation-duration:.35s}
+/* 4. A new like: the heart pops with an ecru ring. */
+.heart.pop svg,.liketop.pop svg{animation:hpop .32s cubic-bezier(.2,.8,.3,1) both}
+.heart.pop::after{content:"";position:absolute;inset:-1px;border-radius:50%;box-shadow:0 0 0 0 var(--brass-light);animation:hring .35s ease-out both;pointer-events:none}
+.frow .heart,.body>.heart{position:relative}
+@keyframes hpop{0%{transform:scale(.7)}60%{transform:scale(1.18)}100%{transform:scale(1)}}
+@keyframes hring{from{box-shadow:0 0 0 0 var(--brass-light);opacity:1}to{box-shadow:0 0 0 12px var(--brass-light);opacity:0}}
+/* 5. Rows, brand rows, links and the Liked/History switch: a soft navy tint and a small press. */
+.frow,.past li,.blist button,.seg button,.row,main a{transition:transform .14s ease-out,background-color .2s ease-out}
+.frow:active,.past li:active,.blist button:active,.row:active{background-color:rgba(81,103,157,.08)}
+.blist button:active,.seg button:active,.past .open:active{transform:scale(.98)}
+.seg button[aria-pressed=false]:active{background-color:rgba(81,103,157,.1)}
+main a:active{background-color:rgba(81,103,157,.14);border-radius:3px}
+/* 6. A photo that is still loading shows a soft ecru shimmer, then fades in. */
+.shim{background:linear-gradient(100deg,#EDE4D3 30%,#F8F3EA 50%,#EDE4D3 70%) 0 0/300% 100%!important;animation:wait 1.2s linear infinite}
+.shim>img.wait,.shim>.pc>img.wait{opacity:0}
+img.shown{animation:ifade .3s ease-out both}
+@keyframes ifade{from{opacity:0}}
+/* 7. Accordions open and close by height (CSS where it can, motion.js elsewhere); the chevron turns. */
+summary::after{transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+/* 8. Compare: picture A slides in from the left, B from the right. */
+.two>.expic:first-child .frame{animation:fromL .32s cubic-bezier(.2,.7,.2,1) both}
+.two>.expic:nth-child(2) .frame{animation:fromR .32s cubic-bezier(.2,.7,.2,1) .04s both}
+/* 9. One line under the bottom menu slides to the current screen. */
+.tabs.slide::after{content:"";position:absolute;top:-1px;left:0;height:2px;width:var(--tw,0);transform:translateX(var(--tx,0));background:var(--navy);transition:transform .3s cubic-bezier(.2,.7,.2,1),width .3s;pointer-events:none}
+.tabs.slide button::before,.tabs.slide button[aria-current]::before{width:0!important}
+/* 10. A thin stitch line draws itself under each screen title. */
+.title>h1::after{content:"";display:block;width:64px;height:2px;margin-top:12px;background:var(--stitch);transform-origin:left;animation:sdraw .35s cubic-bezier(.2,.7,.2,1) .08s both}
+@keyframes sdraw{from{transform:scaleX(0)}}
+@media(prefers-reduced-motion:reduce){
+  .hframe.from-r img,.hframe.from-l img,.heart.pop svg,.liketop.pop svg,.two>.expic .frame,.title>h1::after,img.shown,.shim,.ribbon i{animation:none!important}
+  .heart.pop::after{display:none}
+  .frow,.past li,.blist button,.seg button,.row,main a,summary::after,.tabs.slide::after{transition:none!important}
+  .blist button:active,.seg button:active,.past .open:active{transform:none!important}
+  .shim>img.wait,.shim>.pc>img.wait{opacity:1}
+}
+/* hilo-46 (Manager, patterns from similar apps): filter chips, similar natural garments, Scan as the first action */
+.fchips{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 18px}
+.fchips i{flex-basis:100%;height:0}
+.fchip{border:1px solid var(--line);background:var(--white);color:var(--navy);padding:8px 14px;border-radius:var(--r-pill);font-size:.88rem;min-height:40px;transition:background .2s,color .2s,transform .12s ease-out}
+.fchip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:var(--white)}
+.fchip:active{transform:scale(.97)}
+.finds{margin:0 0 26px}
+.finds .wares,.similar .wares{margin-top:14px}
+.similar{margin:22px 0 8px;padding-top:18px;border-top:1px solid var(--line)}
+.similar h2{font:400 1.45rem/1.2 Caslon,Georgia,serif;margin:0 0 6px}
+.similar .credit,.finds .credit{margin-top:8px}
+/* hilo-47 (Tester): the Scan pill is outlined on other screens and filled navy only when Scan is the open screen, so only the current tab looks selected. */
+.tabs button[data-go="home"]{color:var(--navy);font-weight:700;font-size:.95rem;isolation:isolate}
+.tabs button[data-go="home"]::after{content:"";position:absolute;z-index:-1;left:3px;right:3px;top:9px;bottom:9px;border-radius:var(--r-pill);background:transparent;border:1.5px solid var(--navy)}
+.tabs button[data-go="home"][aria-current]{color:var(--white)}
+.tabs button[data-go="home"][aria-current]::after{background:var(--navy);box-shadow:0 3px 10px rgba(20,32,58,.22)}
+.tabs button[data-go="home"]:not([aria-current]):hover{color:var(--navy)}
+.tabs button[data-go="home"]:not([aria-current]):hover::after{background:rgba(20,32,58,.06)}
+@media(prefers-reduced-motion:reduce){.fchip{transition:none}.fchip:active{transform:none}}
+/* hilo-47: the one-time "No cookies, no tracking" line. It is part of the page, not floating, so it covers nothing and does not move. */
+.cnote{margin:14px 24px 0;padding:12px 14px;border:1px solid var(--line);border-left:3px solid var(--navy);background:var(--paper-2);color:var(--navy);font-size:.88rem;line-height:1.45}
+.cnote p{margin:0}
+.cnote span{display:flex;align-items:center;justify-content:flex-end;gap:16px;margin-top:6px}
+.cnote .btn{width:auto;min-height:44px;padding:0 22px;margin:0}
+/* hilo-47: "Clear all my data" in Learn > Privacy, with its question in the page (no pop-up, no motion). */
+.wipebtn{width:auto;min-height:44px;margin-top:14px;padding:0 18px}
+.wipe{margin-top:14px;padding:12px 14px;border:1px solid var(--line);border-left:3px solid var(--navy);background:var(--paper-2)}
+.wipe p{margin:0}
+.wipe span{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px}
+.wipe .btn{width:auto;min-height:44px;padding:0 18px}
+.mail{white-space:nowrap;font-weight:600;user-select:all;-webkit-user-select:all}

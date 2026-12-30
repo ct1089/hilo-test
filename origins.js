@@ -919,8 +919,8 @@ photos:{
   },
   "cotton-field": {
     "file": "photos/origins/cotton-field.webp",
-    "w": 440,
-    "h": 294,
+    "w": 1080,
+    "h": 720,
     "alt": {
       "en": "A cotton field with open white bolls, ready to be picked.",
       "es": "Un campo de algodón con cápsulas blancas abiertas, listas para recoger."
@@ -933,8 +933,8 @@ photos:{
   },
   "flax-field": {
     "file": "photos/origins/flax-field.webp",
-    "w": 440,
-    "h": 330,
+    "w": 1080,
+    "h": 810,
     "alt": {
       "en": "A flax field after harvest: the stems lie in rows on the ground.",
       "es": "Un campo de lino después de la cosecha: los tallos están en hileras en el suelo."
@@ -961,8 +961,8 @@ photos:{
   },
   "merino": {
     "file": "photos/origins/merino.webp",
-    "w": 540,
-    "h": 405,
+    "w": 1080,
+    "h": 810,
     "alt": {
       "en": "A flock of Merino sheep with their lambs in a field.",
       "es": "Un rebaño de ovejas merinas con sus corderos en un prado."
@@ -1017,8 +1017,8 @@ photos:{
   },
   "cashmere-goats": {
     "file": "photos/origins/cashmere-goats.webp",
-    "w": 440,
-    "h": 413,
+    "w": 1080,
+    "h": 1013,
     "alt": {
       "en": "Pashmina goats, goats that grow a cashmere undercoat.",
       "es": "Cabras de pashmina, cabras con un subpelo de cachemira."
@@ -1031,8 +1031,8 @@ photos:{
   },
   "mohair-goat": {
     "file": "photos/origins/mohair-goat.webp",
-    "w": 440,
-    "h": 330,
+    "w": 1080,
+    "h": 808,
     "alt": {
       "en": "An Angora goat with its long, curly coat.",
       "es": "Una cabra de Angora con su pelo largo y rizado."
@@ -1045,8 +1045,8 @@ photos:{
   },
   "pulp-bales": {
     "file": "photos/origins/pulp-bales.webp",
-    "w": 440,
-    "h": 330,
+    "w": 492,
+    "h": 369,
     "alt": {
       "en": "Stacks of wood pulp sheets in a pulp mill.",
       "es": "Pilas de hojas de pasta de madera en una fábrica de celulosa."
@@ -1074,8 +1074,8 @@ photos:{
   },
   "beech-forest": {
     "file": "photos/origins/beech-forest.webp",
-    "w": 440,
-    "h": 330,
+    "w": 1080,
+    "h": 809,
     "alt": {
       "en": "A beech forest.",
       "es": "Un bosque de hayas."
@@ -1200,8 +1200,8 @@ photos:{
   },
   "rubber-tree": {
     "file": "photos/origins/rubber-tree.webp",
-    "w": 440,
-    "h": 587,
+    "w": 810,
+    "h": 1080,
     "alt": {
       "en": "A tapped rubber tree: milky latex runs into a cup.",
       "es": "Un árbol del caucho sangrado: el látex blanco cae en una taza."
@@ -1242,8 +1242,8 @@ photos:{
   },
   "camel": {
     "file": "photos/origins/camel.webp",
-    "w": 540,
-    "h": 360,
+    "w": 1080,
+    "h": 721,
     "alt": {
       "en": "A two-humped Bactrian camel.",
       "es": "Un camello bactriano de dos jorobas."
@@ -1256,8 +1256,8 @@ photos:{
   },
   "yak": {
     "file": "photos/origins/yak.webp",
-    "w": 440,
-    "h": 330,
+    "w": 1080,
+    "h": 810,
     "alt": {
       "en": "A domestic yak.",
       "es": "Un yak doméstico."
@@ -1284,8 +1284,8 @@ photos:{
   },
   "jute-field": {
     "file": "photos/origins/jute-field.webp",
-    "w": 540,
-    "h": 405,
+    "w": 1024,
+    "h": 768,
     "alt": {
       "en": "A field of tall jute plants.",
       "es": "Un campo de plantas de yute altas."
@@ -1298,8 +1298,8 @@ photos:{
   },
   "ramie": {
     "file": "photos/origins/ramie.webp",
-    "w": 440,
-    "h": 617,
+    "w": 770,
+    "h": 1080,
     "alt": {
       "en": "Leaves of the ramie plant.",
       "es": "Hojas de la planta del ramio."
@@ -1312,8 +1312,8 @@ photos:{
   },
   "banana-abaca": {
     "file": "photos/origins/banana-abaca.webp",
-    "w": 540,
-    "h": 304,
+    "w": 1080,
+    "h": 607,
     "alt": {
       "en": "Abacá fibre drying on a farm in Costa Rica.",
       "es": "Fibra de abacá secándose en una finca de Costa Rica."
