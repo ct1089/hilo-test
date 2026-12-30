@@ -265,7 +265,7 @@ function srcSay(x){var b=x.t==="b";return T(b?'According to the brand: {0}':'Acc
 function srcGo(x){return x.link?away(x.link,T(x.t==="b"?'See it on the brand website':'See it at the shop')):""}
 /* The garment's own photo with all its words. k: "A" or "B" in Compare. ex: true when it only stands as an example for a typed label. */
 function srcPic(x,k,ex){var c=srcCred(x),g=srcGo(x);
-  return'<figure class="pic expic srcpic"><div class="frame"><img src="'+esc(x.photo)+'" alt="'+esc(x.name)+'" decoding="async"></div><figcaption class="credit"><b>'+(k?k+CL():"")+(ex?T('Example picture'):esc(x.name))+'</b><br>'+(ex?esc(x.name)+'<br>':"")+esc(x.owner)+'. '+srcSay(x)+(g?'<br>'+g:"")+(c?'<br>'+c:"")+'</figcaption></figure>'}
+  return'<figure class="pic expic srcpic"><div class="frame"><img src="'+esc(x.photo)+'" alt="'+esc(x.name)+'" loading="lazy" decoding="async"></div><figcaption class="credit"><b>'+(k?k+CL():"")+(ex?T('Example picture'):esc(x.name))+'</b><br>'+(ex?esc(x.name)+'<br>':"")+esc(x.owner)+'. '+srcSay(x)+(g?'<br>'+g:"")+(c?'<br>'+c:"")+'</figcaption></figure>'}
 /* All local garments with a photo: brands first, then shops. */
 function pool(){var l=[];BRANDS.forEach(function(b,i){(b.garments||[]).forEach(function(g,j){l.push(srcAt("b",i,j))})});LOCAL.forEach(function(s,i){(s.garments||[]).forEach(function(g,j){l.push(srcAt("s",i,j))})});return l.filter(Boolean)}
 function top(r){return r.list.filter(function(x){return x.f}).sort(function(p,q){return q.p-p.p})[0]}
@@ -284,7 +284,7 @@ document.addEventListener("pointerup",function(e){if(swx===null)return;var dx=e.
 function hero(){
   var l=slides();if(!l.length)return"";var o=l[state.home%l.length],img,tag="",txt,x=o.x,say;
   if(o.p){var p=o.p;img='<img src="'+esc(p.file)+'" width="'+p.w+'" height="'+p.h+'" alt="'+esc(words2(p.alt))+'"'+(p.fit==="contain"?' class="fit"'+fbg(p):'')+' decoding="async">';txt='<b>'+T('Example picture')+'</b><span class="small">'+esc(words2(p.alt))+' '+T('Tap the picture for another.')+'<br>'+credit(p)+'</span>';say=T('Show another example garment')}
-  else{var r=read(x.comp),c=srcCred(x);img='<img src="'+esc(x.photo)+'" alt="'+esc(x.name)+'" decoding="async">';tag=head(r);
+  else{var r=read(x.comp),c=srcCred(x);img='<img src="'+esc(x.photo)+'" alt="'+esc(x.name)+'" loading="lazy" decoding="async">';tag=head(r);
     txt='<b>'+esc(x.name)+'</b><span class="small">'+(x.t==="s"?T('At {0}',esc(x.owner))+(x.price?', '+esc(x.price):''):esc(x.owner))+'<br>'+srcSay(x)+' '+T('Tap the picture for another.')+(c?'<br>'+c:'')+'</span>';
     /* hilo-32 (Manager): a shop or brand garment is not an example. Screen readers hear the garment, its owner and "according to". */
     say=x.t==="s"?T('{0} at {1}, according to the shop: {2}. Show the next picture.',x.name,x.owner,x.comp):x.name+', '+x.owner+'. '+T('According to the brand: {0}',x.comp)+'. '+T('Tap the picture for another.')}
@@ -523,7 +523,7 @@ function look(r,shape,want){var o=gpick(r,shape,null,want,true),t,p;if(o)return 
 function gfor(it,r){var g=it&&it.pic&&gById(it.pic),t=top(r);if(g&&t&&t.p>=50&&(FAM[t.f.id]||t.f.id)===g.fibre)return{g:g,f:fibre(t).toLowerCase().replace(/ \(.*/,"")};return look(r,it&&it.shape||state.shape)}
 function vitrine(r,it){
   if(srcOk(it.src)&&same(it.src,r)){var x=it.src,c=srcCred(x),g=srcGo(x);
-    return'<div class="vitrine vphoto"><div class="vit-g"><div class="stage gstage"><img src="'+esc(x.photo)+'" alt="'+esc(x.name)+'" decoding="async"></div>'+spots()+'</div><p class="small credit vcred"><b>'+esc(x.name)+'</b><br>'+esc(x.owner)+'. '+srcSay(x)+(g?'<br>'+g:"")+(c?'<br>'+c:"")+'</p>'}
+    return'<div class="vitrine vphoto"><div class="vit-g"><div class="stage gstage"><img src="'+esc(x.photo)+'" alt="'+esc(x.name)+'" loading="lazy" decoding="async"></div>'+spots()+'</div><p class="small credit vcred"><b>'+esc(x.name)+'</b><br>'+esc(x.owner)+'. '+srcSay(x)+(g?'<br>'+g:"")+(c?'<br>'+c:"")+'</p>'}
   var o=gfor(it,r);if(!o)return'<div class="vitrine"><div class="vit-g">'+spots()+'</div>';
   var s=gsay(o);return'<div class="vitrine vphoto"><div class="vit-g"><div class="stage gstage'+(o.g.fit==="contain"?" fit":"")+'" data-g="'+esc(o.g.id)+'">'+gimg(o.g)+'</div>'+spots()+'</div><p class="small credit vcred"><b>'+T('Example picture')+'</b> · '+esc(words2(o.g.alt))+(s?'<br>'+s:'')+'<br>'+credit(o.g)+'</p>'}
 /* hilo-31: the "Natural fibre share" (score.js, every word by Legal). One plain bar in one neutral colour: no traffic-light colours,
@@ -603,7 +603,7 @@ V.shop=function(){
   return'<div class="title"><h1 tabindex="-1">'+esc(T(s.name))+'</h1><p class="lede">'+(s.example?T('Example shop. These garments are not real and not for sale.'):esc(T(s.sells||""))+'<br>'+away(s.link,T('Visit the website')))+'</p>'+(s.example?'':'<p class="small" style="margin-top:12px">'+T('The shop states these fabrics and certificates. Hilo did not check them.')+'</p>')+'</div><div class="pad goods">'+l.map(function(g){
     var r=read(words(g)),pic=!s.example&&/^shops\/[\w-]+\.(jpg|jpeg|png|webp)$/.test(g.photo||""),eg=s.example&&gById(g.pic);
     /* hilo-46: an example garment shows a real garment photo of the same fibre (garments.js), called "Example picture", with its credit. */
-    var b='<button class="good" type="button" data-good="'+esc(words(g))+'" data-gshape="'+esc(g.shape)+'"'+(eg?' data-gpic="'+esc(eg.id)+'"':'')+'><span class="g ph">'+(pic?'<img src="'+g.photo+'" alt="" style="width:100%;height:100%;object-fit:cover">':eg?gtile({g:eg}):(function(o){return o?gtile(o):""})(look(r,g.shape)))+'</span><b>'+esc(T(g.name))+'</b><span class="small" style="white-space:pre-line">'+esc(cap(full(r)))+'</span>'+(eg?'<span class="small credit tcred">'+esc(words2(eg.alt))+' '+gcred(eg)+'</span>':'')+'</button>';
+    var b='<button class="good" type="button" data-good="'+esc(words(g))+'" data-gshape="'+esc(g.shape)+'"'+(eg?' data-gpic="'+esc(eg.id)+'"':'')+'><span class="g ph">'+(pic?'<img src="'+g.photo+'" alt="" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover">':eg?gtile({g:eg}):(function(o){return o?gtile(o):""})(look(r,g.shape)))+'</span><b>'+esc(T(g.name))+'</b><span class="small" style="white-space:pre-line">'+esc(cap(full(r)))+'</span>'+(eg?'<span class="small credit tcred">'+esc(words2(eg.alt))+' '+gcred(eg)+'</span>':'')+'</button>';
     return s.example?'<div>'+b+'<p class="small" style="margin-top:8px">'+T('Example. A real shop must show its certificate here.')+'</p></div>':'<div>'+heart({k:"p",name:T(g.name),shop:T(s.name),comp:words(g),link:web(g.link)?g.link:"",shape:g.shape},T(g.name))+b+'<p class="small" style="margin-top:8px">'+(g.price?esc(g.price)+'<br>':'')+T('Certificate stated by the shop: {0}',esc(g.certificate))+'<br>'+covers(g)+'<br>'+away(g.source,T('Where the shop states this'))+(web(g.link)?'<br>'+away(g.link,T('See it at the shop')):'')+'</p></div>';
   }).join("")+'</div><section class="section"><h2>'+T('How Hilo earns money')+'</h2><p class="lede">'+T('When shops join, they pay Hilo a part of what you buy. It never changes the order or what we say about a garment.')+'</p></section>';
 };
@@ -1038,8 +1038,17 @@ else if(has(start)){now=start;state.item={id:"",text:"55% cotton, 30% wool, 15% 
 else if(firstOpen&&!start)now="scan";
 draw();
 if("serviceWorker"in navigator&&/^https?:$/.test(location.protocol))(function(){
-  var waits=[1500,6000,20000];
-  function keepCopy(){navigator.serviceWorker.register("sw.js").catch(function(e){if(waits.length)setTimeout(keepCopy,waits.shift());else console.warn("Hilo will not open offline here.",e)})}
-  if(document.readyState==="complete")keepCopy();else window.addEventListener("load",function(){setTimeout(keepCopy,0)});
+  var waits=[1500,6000,20000],sw=navigator.serviceWorker,had=!!sw.controller;
+  /* hilo-77 (Tester LOW 3): Home has just been drawn (draw() above), so the offline copy is started now and asked
+     to keep the photos as soon as it is ready (was: after the page load event plus 4 s). */
+  function warm(){sw.ready.then(function(r){if(r.active)r.active.postMessage("warm")}).catch(function(){})}
+  function keepCopy(){sw.register("sw.js").then(warm).catch(function(e){if(waits.length)setTimeout(keepCopy,waits.shift());else console.warn("Hilo will not open offline here.",e)})}
+  /* hilo-77 (Tester LOW 1): when a new version takes over this page (not the first install), reload once so the
+     person sees it after one reload. Guards, so it can never loop and never interrupts someone using the app:
+     at most once per page, only in its first 15 s or while it is hidden, and after that reload the new version
+     already controls the page from the start, so no second change comes. Nothing is stored for this. */
+  var swapped=false;
+  sw.addEventListener("controllerchange",function(){if(!had){had=true;return}if(swapped)return;if(performance.now()<15000||document.hidden){swapped=true;location.reload()}});
+  keepCopy();
 })();
 })();

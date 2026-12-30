@@ -485,6 +485,7 @@ window.HILO_FR={ui:{
 "Hilo is not linked to this shop.":"Hilo n'est pas affilié à cette boutique.",
 "Welcome to Hilo":"Bienvenue sur Hilo",
 "Skip":"Passer",
+"Loading…":"Chargement…",
 "The camera did not open. Choose a photo instead.":"L'appareil photo ne s'est pas ouvert. Choisissez plutôt une photo.",
 "This photo could not be opened. Try another one.":"Impossible d'ouvrir cette photo. Essayez-en une autre.",
 "Picture saved to your downloads":"Image enregistrée dans vos téléchargements",

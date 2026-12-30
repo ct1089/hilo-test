@@ -9,11 +9,15 @@
      a small ear, a tiny eye and 4 short legs. No gold, no horn, no fleece lines, no leg tufts.
      Three shapes for the founder to choose from: A "Cloud", B "Pebble", C "Bean". The app uses A until one is picked.
      body: [centre x, centre y, half width, half height, bumps, bump size, top dent]; head and ear: [x, y, rx, ry, turn]. */
+  /* hilo-76 (founder: "put a baby sheep instead"): A is now a lamb. A smaller cloud body, a bigger round head, a small cream
+     tuft of wool on the head, short thicker legs, small ears and big soft eyes (a cream eye with a navy pupil and a tiny light),
+     and a little bounce when she walks. Same colours (navy, cream), no gold, same poses and behaviour.
+     Extra keys: eyeR [eye half width, half height], legW (half leg width), tuft (a small cloud, like the body), bounce (walk hop). */
   /* hilo-46 (founder picked A, "the fur like a cloud", then "less fat"): A is now a cumulus cloud of a few big round lobes,
      some bigger than others, flatter underneath, with a very soft lighter top so the wool feels full. Body clearly wider than tall.
      cloud: [centre x, centre y, half width, half height, lobes [share of the outline, flatness]] */
   var SHAPES = {
-    A: { cloud: [450, 446, 205, 132, [[1, .56], [1.4, .54], [1.6, .53], [1.3, .55], [1, .58], [.9, .72], [1.4, .9], [.9, .72], [.9, .6]]], head: [692, 362, 60, 72, -28], ear: [632, 326, 30, 12, -30], eye: [714, 346], legs: [322, 378, 526, 582] },
+    A: { cloud: [438, 492, 162, 112, [[1, .56], [1.4, .54], [1.6, .53], [1.3, .55], [1, .58], [.9, .72], [1.4, .9], [.9, .72], [.9, .6]]], head: [648, 398, 80, 84, -18], ear: [562, 366, 30, 12, -32], eye: [688, 384], eyeR: [14, 12.5], legs: [344, 394, 486, 536], legW: 25, scale: 1.4, tuft: [634, 324, 48, 28, [[1, .6], [1.2, .58], [1.3, .58], [1.2, .6], [1, .9], [1.4, 1.2], [1, .9]]], bounce: 10 },
     B: { body: [450, 452, 258, 172, 9, .8, 0], head: [716, 368, 60, 70, -26], ear: [655, 330, 30, 12, -26], eye: [738, 352], legs: [300, 364, 540, 604] },
     C: { body: [448, 414, 196, 214, 0, 0, 30], head: [668, 330, 54, 66, -24], ear: [616, 296, 20, 9, -30], eye: [689, 316], legs: [354, 404, 494, 544] }
   };
@@ -43,25 +47,26 @@
     return d + 'Z';
   }
   function ell(e, cls, fill) { return "<ellipse" + (cls ? " class='" + cls + "'" : '') + " cx='" + e[0] + "' cy='" + e[1] + "' rx='" + e[2] + "' ry='" + e[3] + "' transform='rotate(" + e[4] + ' ' + e[0] + ' ' + e[1] + ")' fill='" + fill + "'/>"; }
-  function leg(x, cls, fill) { return "<g class='" + cls + "' fill='" + fill + "'><path d='M" + (x - 18) + ' 540L' + (x - 18) + ' 672Q' + (x - 18) + ' 690 ' + x + ' 690Q' + (x + 18) + ' 690 ' + (x + 18) + ' 672L' + (x + 18) + " 540Z'/></g>"; }
+  function leg(x, cls, fill, w) { w = w || 18; return "<g class='" + cls + "' fill='" + fill + "'><path d='M" + (x - w) + ' 540L' + (x - w) + ' ' + (690 - w) + 'Q' + (x - w) + ' 690 ' + x + ' 690Q' + (x + w) + ' 690 ' + (x + w) + ' ' + (690 - w) + 'L' + (x + w) + " 540Z'/></g>"; }
   function geo(s) {
     var h = s.head, a = h[4] * PI / 180, nx = h[0] - h[3] * .78 * Math.sin(a), ny = h[1] + h[3] * .78 * Math.cos(a), e = s.eye;
     return { nose: [nx, ny], pivot: [h[0] - 46, h[1] + 34], piv: s.legs.map(function (x) { return [x, 560]; }), eye: e };
   }
   function RIGOF(s) {
-    var G = geo(s), h = s.head, e = s.eye, m = G.nose, mx = n1(m[0] - 4), my = n1(m[1] - 12), b = s.body || s.cloud, half = s.cloud ? b[2] * 1.18 : b[2];
+    var G = geo(s), h = s.head, e = s.eye, m = G.nose, er = s.eyeR || [7, 5.5], W = s.legW, mx = n1(m[0] - 4), my = n1(m[1] - 12), b = s.body || s.cloud, half = s.cloud ? b[2] * 1.18 : b[2];
     /* the cloud: a slightly deeper cream all over, a lighter cloud on top of it, and a soft light on the top lobes */
     var wool = s.cloud ? "<path class='hs-body' d='" + cloudPath(b) + "' fill='{W}' stroke='{S}' stroke-width='6' stroke-linejoin='round'/>" +
       "<path d='" + cloudPath(b, .88, -6, -12) + "' fill='{C}'/>"
       : "<path class='hs-body' d='" + bodyPath(b) + "' fill='{C}' stroke='{S}' stroke-width='6' stroke-linejoin='round'/>";
-    return "<g transform='translate(490 690) scale(1.2) translate(-490 -690)'><ellipse class='hs-shadow' cx='446' cy='694' rx='" + Math.round(half * .92) + "' ry='11' fill='{H}'/><g class='hs-root'>" +
-      leg(s.legs[1], 'hs-l1', '{D}') + leg(s.legs[2], 'hs-l2', '{D}') + leg(s.legs[0], 'hs-l0', '{K}') + leg(s.legs[3], 'hs-l3', '{K}') + wool +
+    return "<g transform='translate(490 690) scale(" + (s.scale || 1.2) + ") translate(-490 -690)'><ellipse class='hs-shadow' cx='446' cy='694' rx='" + Math.round(half * .92) + "' ry='11' fill='{H}'/><g class='hs-root'>" +
+      leg(s.legs[1], 'hs-l1', '{D}', W) + leg(s.legs[2], 'hs-l2', '{D}', W) + leg(s.legs[0], 'hs-l0', '{K}', W) + leg(s.legs[3], 'hs-l3', '{K}', W) + wool +
       "<g class='hs-head'>" + ell(s.ear, 'hs-ear', '{K}') + ell(h, '', '{K}') +
+      (s.tuft ? "<path class='hs-tuft' d='" + cloudPath(s.tuft) + "' fill='{C}' stroke='{S}' stroke-width='5' stroke-linejoin='round'/>" : '') +
       "<g fill='{C}' stroke='{C}' stroke-linecap='round' stroke-linejoin='round'>" +
-      "<ellipse class='hs-eye' cx='" + e[0] + "' cy='" + e[1] + "' rx='7' ry='5.5' stroke='none'/>" +
+      "<ellipse class='hs-eye' cx='" + e[0] + "' cy='" + e[1] + "' rx='" + er[0] + "' ry='" + er[1] + "' stroke='none'/>" +
       "<path class='hs-heye' d='M" + (e[0] - 8) + ' ' + (e[1] + 3) + 'Q' + e[0] + ' ' + (e[1] - 6) + ' ' + (e[0] + 8) + ' ' + (e[1] + 3) + "' fill='none' stroke-width='3.5'/>" +
       "<circle class='hs-glint' cx='" + e[0] + "' cy='" + e[1] + "' r='0' stroke='none'/>" +
-      "<circle class='hs-pupil' cx='" + e[0] + "' cy='" + e[1] + "' r='3' fill='{K}' stroke='none'/>" +
+      "<circle class='hs-pupil' cx='" + e[0] + "' cy='" + e[1] + "' r='3' fill='" + (s.eyeR ? '{P}' : '{K}') + "' stroke='none'/>" +
       "<path class='hs-m-smile' d='M" + n1(+mx - 8) + ' ' + my + 'Q' + mx + ' ' + n1(+my + 6) + ' ' + n1(+mx + 8) + ' ' + my + "' fill='none' stroke-width='3' opacity='.8'/>" +
       "<ellipse class='hs-m-o' cx='" + mx + "' cy='" + n1(+my + 2) + "' rx='4' ry='5.5' stroke='none'/>" +
       "<path class='hs-m-worry' d='M" + n1(+mx - 10) + ' ' + n1(+my + 3) + 'Q' + n1(+mx - 5) + ' ' + n1(+my - 4) + ' ' + mx + ' ' + n1(+my + 3) + 'Q' + n1(+mx + 5) + ' ' + n1(+my + 9) + ' ' + n1(+mx + 10) + ' ' + n1(+my + 2) + "' fill='none' stroke-width='3'/>" +
@@ -92,7 +97,7 @@
 
   function build(o) {
     var c = o.color || PAPER, f = o.face || NAVY, k = o.head || HEAD;
-    return RIGOF(SHAPES[shapeOf(o)]).replace(/\{C\}/g, c).replace(/\{K\}/g, k).replace(/\{D\}/g, mix(k, f, .3))
+    return RIGOF(SHAPES[shapeOf(o)]).replace(/\{C\}/g, c).replace(/\{K\}/g, k).replace(/\{D\}/g, mix(k, f, .3)).replace(/\{P\}/g, mix(k, f, .75))
       .replace(/\{S\}/g, mix(c, '#8A7F68', .3)).replace(/\{W\}/g, mix(c, '#8A7F68', .1)).replace(/\{T\}/g, THINK)
       .replace(/\{H\}/g, dark(f) ? '#000000' : f)
       .replace("class='hs-shadow'", "class='hs-shadow' opacity='" + (dark(f) ? .24 : .10) + "'");
@@ -100,7 +105,7 @@
 
   // ---- the rig: writes transforms and face parts from a parameter object ----
   function rig(root, shape) {
-    var GE = geo(SHAPES[shape]), PIV = GE.piv, EX = GE.eye[0], EY = GE.eye[1], HP = GE.pivot;
+    var SH = SHAPES[shape], GE = geo(SH), PIV = GE.piv, EX = GE.eye[0], EY = GE.eye[1], HP = GE.pivot, ER = SH.eyeR || [7, 5.5], LAMB = !!SH.eyeR;
     function q(s) { return root.querySelector(s); }
     var E = { root: q('.hs-root'), head: q('.hs-head'), shadow: q('.hs-shadow'), eye: q('.hs-eye'), heye: q('.hs-heye'), pupil: q('.hs-pupil'), glint: q('.hs-glint'),
       legs: [0, 1, 2, 3].map(function (i) { return q('.hs-l' + i); }), think: q('.hs-think'), qm: q('.hs-q'),
@@ -116,11 +121,14 @@
       for (var i = 0; i < 4; i++) E.legs[i].setAttribute('transform', 'rotate(' + d(p.legs[i]) + ' ' + PIV[i][0] + ' ' + PIV[i][1] + ')');
       var e = p.eye || 1, b = cl(p.blink || 0), wide = e > 1.12, hap = !!p.happyEye;
       show(E.heye, hap); show(E.eye, !hap);
-      E.eye.setAttribute('rx', (7 * e).toFixed(2));
-      E.eye.setAttribute('ry', Math.max(1, (wide ? 7 * e : 5.5 * (p.lid || 1)) * (1 - b)).toFixed(2));
+      E.eye.setAttribute('rx', (ER[0] * e).toFixed(2));
+      E.eye.setAttribute('ry', Math.max(1, (wide ? ER[0] * e : ER[1] * (p.lid || 1)) * (1 - b)).toFixed(2));
       E.eye.setAttribute('transform', 'rotate(' + (-7 + (p.eyeRot || 0)) + ' ' + EX + ' ' + EY + ')');
-      var pu = !!p.pupil && !hap && b < .5 && wide; show(E.pupil, pu); show(E.glint, false);
-      if (pu) { E.pupil.setAttribute('cx', (EX + 1 + (p.px || 0) * .4).toFixed(1)); E.pupil.setAttribute('cy', (EY + (p.py || 0) * .4).toFixed(1)); E.pupil.setAttribute('r', (2.6 * e).toFixed(2)); }
+      /* hilo-76: the lamb always has a soft navy pupil with a tiny light in it (big soft eyes), except when blinking or happy. */
+      var pu = !hap && b < .5 && (LAMB || (!!p.pupil && wide)); show(E.pupil, pu); show(E.glint, pu && LAMB);
+      if (pu) { var pr = LAMB ? Math.min(ER[1] * (p.lid || 1), ER[0]) * .86 * Math.min(e, 1.2) : 2.6 * e, pcx = EX + (LAMB ? 2.5 : 1) + (p.px || 0) * .4, pcy = EY + (LAMB ? 1 : 0) + (p.py || 0) * .4;
+        E.pupil.setAttribute('cx', pcx.toFixed(1)); E.pupil.setAttribute('cy', pcy.toFixed(1)); E.pupil.setAttribute('r', pr.toFixed(2));
+        if (LAMB) { E.glint.setAttribute('cx', (pcx + pr * .35).toFixed(1)); E.glint.setAttribute('cy', (pcy - pr * .4).toFixed(1)); E.glint.setAttribute('r', (pr * .36).toFixed(2)); } }
       for (var k in E.m) show(E.m[k], p.mouth === k);
       var th = p.think || 0, t = p.t || 0; show(E.think, th > .01);
       E.dots.forEach(function (c, j) { c.setAttribute('opacity', cl(th * 3 - j).toFixed(2)); c.setAttribute('transform', 'translate(0 ' + (5 * Math.sin(t * 2.2 + j)).toFixed(1) + ')'); });
@@ -188,14 +196,14 @@
   function mount(el, o) {
     o = o || {};
     el.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="96 40 820 740" width="100%" height="100%" role="img" aria-label="' + (o.label || 'Oveja de Hilo') + '" style="display:block;overflow:visible">' + build(o) + '</svg>';
-    var apply = rig(el, shapeOf(o)), RM = reduced();
+    var apply = rig(el, shapeOf(o)), RM = reduced(), BOUNCE = SHAPES[shapeOf(o)].bounce || 4;
     var st = { pose: 'idle', ps: 0, walk: false, ws: 0, from: null, bs: -9, last: null }, raf = 0;
     function params(t) {
       var u = t - st.ps, p = fill(POSES[st.pose](u)); p.t = t;
       if (st.walk) {
         var ph = 2 * PI * (t - st.ws) / 1.1, w = walkLegs(ph, 1);
         for (var i = 0; i < 4; i++) if (!(i === 3 && LEG_POSES[st.pose])) p.legs[i] = w[i];
-        p.hop += 4 * Math.pow(Math.cos(ph), 2); p.head += .012 * Math.sin(2 * ph);
+        p.hop += BOUNCE * Math.pow(Math.cos(ph), 2); p.head += .012 * Math.sin(2 * ph);
       }
       if (st.from && t - st.bs < .25) p = blend(st.from, p, ez((t - st.bs) / .25));
       return p;
@@ -239,7 +247,7 @@
       // slow, dignified walk in; settles at 3 s
       var e = io(P(t, 0, 3)), amp = 1 - sio(P(t, 2.3, 3)), ph = t * 2 * PI / 1.25;
       var p = base(); p.t = t; p.x = -1600 * (1 - e); p.legs = walkLegs(ph, amp / .26 * .2);
-      p.hop = 4 * Math.pow(Math.cos(ph), 2) * amp;
+      p.hop = (SHAPES[shapeOf(o)].bounce || 4) * Math.pow(Math.cos(ph), 2) * amp; // hilo-76: the lamb bounces a little more
       // one gentle head lift, one slow blink, a fine calm smile
       p.head = -.075 * sio(P(t, 3.1, 3.9)) + .035 * sio(P(t, 4.8, 5.5)) + .006 * Math.sin(t * 1.6);
       p.blink = Math.sin(PI * P(t, 4.05, 4.5));
