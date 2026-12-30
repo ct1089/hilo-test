@@ -50,6 +50,8 @@ Wikimedia Commons. Each file page was opened on 16 Dec 2026 to check the licence
 | origins/wool-sheep.webp | Merino Sheep (50983026983) | Bernard Spragg. NZ | [Public domain](https://commons.wikimedia.org/wiki/File:Merino_Sheep_(50983026983).jpg) | https://commons.wikimedia.org/wiki/File:Merino_Sheep_(50983026983).jpg |
 | origins/wool-yarn.webp | Worsted wool yarn | Pschemp | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) | https://commons.wikimedia.org/wiki/File:Worsted_wool_yarn.JPG |
 | origins/yak.webp | Domestic yak (87748) | Gannu03 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) | https://commons.wikimedia.org/wiki/File:Domestic_yak_(87748).jpg |
+| origins/cotton-waste.webp | Hard Waste Helmshore 6095 | Clem Rutter | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) | https://commons.wikimedia.org/wiki/File:Hard_Waste_Helmshore_6095.JPG | Cropped (museum sign left out). hilo-73.
+| origins/pla-filament.webp | Filaments PLA | Richardspa | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | https://commons.wikimedia.org/wiki/File:Filaments_PLA.jpg | Cropped (notebook with logo and handwriting left out). hilo-73.
 
 ## More photos so fibres do not share one photo (hilo-39)
 
