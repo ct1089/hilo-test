@@ -324,7 +324,9 @@ function gpick(r,shape,not,want,strict){
   var g=gById(GEN[shape]||"g-tee");if(!ok(g))g=GARS.filter(function(x){return!x.fibre&&ok(x)})[0];
   return g?{g:g,gen:true}:null}
 /* What an example picture is, in plain words. */
-function gsay(o){return o.plain?"":o.yarn?esc(T("A real photo of {0} yarn up close. It is not a photo of your garment.",o.f)):o.cloth?esc(T("A real photo of {0} cloth up close. It is not a photo of your garment.",o.f)):o.other?esc(T("Not your garment. A real garment of another shape with {0}, the main fibre on your label.",o.f)):o.shape?esc(T("Example shape, not this fabric")):esc(o.gen?T("Not your garment. It only shows the kind of garment: we do not know what it is made of."):T("Not your garment. A real garment with {0}, the main fibre on your label.",o.f))}
+function gsay(o){return o.plain?"":o.yarn?esc(T("A real photo of {0} yarn up close. It is not a photo of your garment.",o.f)):o.cloth?esc(T("A real photo of {0} cloth up close. It is not a photo of your garment.",o.f)):o.other?esc(T("Not your garment. A real garment of another shape with {0}, the main fibre on your label.",du(o.f))):o.shape?esc(T("Example shape, not this fabric")):esc(o.gen?T("Not your garment. It only shows the kind of garment: we do not know what it is made of."):T("Not your garment. A real garment with {0}, the main fibre on your label.",du(o.f)))}
+/* hilo-70 (Manager): French needs the partitive after "avec": du coton, de la soie, de l'acrylique. Other languages keep the plain name. */
+function du(n){if(LANG!=="fr"||!n)return n;return/^[aeiouéèêâîôûh]/i.test(n)?"de l'"+n:/^(laine|soie|viscose|ramie|vigogne|fibre|chlorofibre|plume|fourrure)/i.test(n)?"de la "+n:"du "+n}
 /* hilo-46: a photo shown whole ("contain") gets the colour of its own backdrop around it, so no band shows. */
 function fbg(g){return g&&g.fit==="contain"&&/^#[0-9a-f]{6}$/i.test(g.bg||"")?' style="background:'+g.bg+'"':''}
 function gimg(g,lazy){return'<img src="'+esc(g.file)+'" width="'+g.w+'" height="'+g.h+'" alt="'+esc(words2(g.alt))+'"'+fbg(g)+(lazy?' loading="lazy"':'')+' decoding="async">'}

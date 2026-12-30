@@ -168,7 +168,7 @@
       var el = document.elementFromPoint(x0 + w * pts[i][0], y0 + h * pts[i][1]);
       /* mid page change: look again soon; empty page with a screen shown: free */
       if (el === document.documentElement) { var mn = document.getElementById("main"); if (!mn || !mn.firstElementChild) { btn.style.visibility = vis; return null; } continue; }
-      var c = el && el.closest && !el.closest("#sheep-help") && el.closest(HOT + ",p,h1,h2,h3,h4,li,figcaption,dt,dd,th,td,blockquote,.small");
+      var c = el && el.closest && !el.closest("#sheep-help") && el.closest(HOT + ",p,h1,h2,h3,h4,li,figcaption,dt,dd,th,td,blockquote,.small,span,b");
       /* hilo-46: words count only where the words are; buttons, links and fields everywhere */
       if (c && !c.closest(HOT) && document.createRange) hit = words(c, x0, y0, w, h);
       else hit = !!c;
