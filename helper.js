@@ -33,7 +33,7 @@
       (e.matchOnly || []).forEach(function (k) { if (p.indexOf(plain(k).replace("y ", "")) > -1) n += 99; });
       if (n > top) { top = n; best = e; }
     });
-    /* hilo-36: "what is <fibre>", unless a fixed answer fits better; hilo-37: match-only wins */
+    /* hilo-36: "what is <fibre>" unless a fixed answer fits; 37: match-only wins */
     var f = fibreIn(p);
     if (f && top < 99 && ((/^ (what (is|are|s)|whats|que (es|son)|qu est ce que|c est quoi) /.test(p) || p === f[1]) && !(best && best.link === "fibre:" + f[0].id && /^What is/.test(best.q.en)) || top < 2)) return fibreAnswer(f[0]);
     return top >= 2 ? best : FALL;
@@ -132,13 +132,13 @@
     if (busy && !off) setTimeout(show, 600);
   }
   /* She never covers a button or words. hilo-77 (MED 2): every line of words counts; on a new screen hidden
-     until a spot is free (up the edge, peek 44px, 12px edge). */
+     until a spot is free (up the edge, peek, edge). */
   var tuckWait = 0, at = { x: 0, y: 0 }, view = "", EDGE = 12, HOT = "button,a,input,select,textarea,summary,label,[data-go],[data-fabric],[data-act],[tabindex]:not([tabindex='-1']),nav.tabs,.finder>b,.tag";
   var CT = window.clearTimeout ? clearTimeout : Date;
   function place(x, y) { at.x = x; at.y = y; btn.style.setProperty("--tx", x + "px"); btn.style.setProperty("--sy", y + "px"); btn.classList.toggle("tuck", x > 0); btn.classList.toggle("moved", y !== 0); }
   function wait() { btn.style.visibility = "hidden"; btn.classList.add("now"); }
-  function reveal() { btn.classList.remove("away"); btn.style.visibility = ""; } // "now" stays: every move is a jump, never a slide over words
-  /* Her home box (CSS place, not mid-slide) */
+  function reveal() { btn.classList.remove("away"); btn.style.visibility = ""; } // "now" stays: no slides
+  /* Her home box */
   function home() {
     var cs = getComputedStyle(btn), de = D.documentElement, vw = de.clientWidth, vh = de.clientHeight, w = btn.offsetWidth, h = btn.offsetHeight;
     return { left: vw - parseFloat(cs.right) - w, top: vh - parseFloat(cs.bottom) - h, width: w, height: h, vw: vw, vh: vh };
@@ -184,8 +184,11 @@
   }
   function later(ms) { CT(tuckWait); tuckWait = setTimeout(settle, ms); }
   function settle() {
+    if (!D.createTreeWalker || btn.hidden || open) return at.s = 0;
+    var y = window.scrollY;
+    if (y !== at.sy) { at.sy = y; at.t = Date.now(); if (!at.s) wait(); at.s = 1; }
+    if (Date.now() - at.t < 290) return later(300);
     at.s = 0;
-    if (!D.createTreeWalker || btn.hidden || open) return;
     if (under(0, 0, []) == null) return later(150);
     var B = boxes(home()), s = spots(), i, pick = null, seen = btn.style.visibility !== "hidden", free = seen && under(at.x, at.y, B) === false;
     for (i = 0; i < s.length && !pick; i++) if (!under(s[i][0], s[i][1], B)) pick = s[i];
@@ -194,7 +197,8 @@
     if (pick) { place(pick[0], pick[1]); reveal(); } else btn.classList.add("away");
   }
   function on(o, n, f, c) { if (o && o.addEventListener) o.addEventListener(n, f, c); }
-  on(window, "scroll", function () { if (btn.hidden || open) return; var r = home(); place(Math.round(r.vw - r.left - EDGE), at.y); at.s = 1; later(250); }, { passive: true });
+  /* hilo-78: hidden while the page moves, placed after 300 ms still */
+  on(window, "scroll", function () { at.sy = -1; settle(); }, { passive: true });
   on(window, "resize", function () { later(150); });
   build();
   pose("idle");

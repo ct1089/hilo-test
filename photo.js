@@ -61,14 +61,19 @@ function tilt(src){
 var WAYS=[["line",32,32,null],["line",44,40,null],["plain",32,"6",null],["line",32,32,{soft:0,r:.8,lo:.3}],["line",44,40,{soft:0}],["plain",42,"11",null],["line",32,32,{soft:2}]];
 function read(img,progress){
   var all=[],best={text:"",found:0,sure:false,raw:"",turn:0},done=0,total=26,over=false,timer;
-  var late=new Promise(function(ok){timer=setTimeout(function(){over=true;if(worker){worker.terminate();worker=loading=null}ok(best)},LIMIT)});
+  /* hilo-78 (Tester LOW C): stopping the reader while it was starting a step gave "Cannot read properties of null
+     (reading 'postMessage')". Now the time limit only lets go of it (the next read starts a fresh one) and it is
+     stopped as soon as its current step has ended, so no step can start on a stopped reader. */
+  var busy=0,quit=null;
+  var late=new Promise(function(ok){timer=setTimeout(function(){over=true;var x=worker;if(x){worker=loading=null;if(busy)quit=x;else x.terminate()}ok(best)},LIMIT)});
   function rest(){return new Promise(function(ok){setTimeout(ok,0)})}
   var work=start().then(function(w){
     function words(c,mode,turn,name){
       if(over||!c)return Promise.resolve(null);
       tell=function(p){progress&&!over&&progress(Math.min(.97,(done+p)/total))};
-      return w.setParameters({tessedit_pageseg_mode:mode}).then(function(){return w.recognize(c)}).then(function(r){
-        var t=r.data.text,q=HILO_LABEL.clean(t);q.raw=t;q.turn=turn;q.conf=r.data.confidence;q.some=q.found||(q.words||[]).length?1:0;done++;
+      busy++;
+      return w.setParameters({tessedit_pageseg_mode:mode}).then(function(){return over?null:w.recognize(c)}).finally(function(){if(!--busy&&quit){quit.terminate();quit=null}}).then(function(r){
+        if(!r)return null;var t=r.data.text,q=HILO_LABEL.clean(t);q.raw=t;q.turn=turn;q.conf=r.data.confidence;q.some=q.found||(q.words||[]).length?1:0;done++;
         window.HILO_LOG&&HILO_LOG.push([name,Math.round(turn),t.slice(0,300)]);all.push(q);best=HILO_LABEL.vote(all);return q;
       });
     }
