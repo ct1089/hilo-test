@@ -48,7 +48,10 @@
   var NAVY = '#14203A', PAPER = '#FAF9F6', GOLD = '#DCC594';
   /* hilo-80 (Tester MED 1): the head and legs are a soft slate grey, lighter than hilo-79's #4B556E (2.2:1 on navy, legs 1.7:1),
      so she is clear on navy and on the cream pages and reads as one sheep: #7D8597 is 4.4:1 on navy #14203A, 3.2:1 on the
-     cream page #F4F0E6; the back legs 3.7:1 on navy. Still faceless and plain. */
+     cream page #F4F0E6; the back legs 3.7:1 on navy. Still faceless and plain.
+     hilo-81 (Tester LOW 2): the back legs are only a shade darker than the head now (1% navy instead of 12%), so they are
+     3.2:1 on the intro glow (#263559), 3.1:1 on its brightest spot behind them (#2C385A, measured on screen) and 4.3:1
+     on navy; the front legs, the head and the drawing are unchanged. */
   var HEAD = '#7D8597'; // the plain head and legs (no gold on the sheep)
   function cl(v, a, b) { a = a == null ? 0 : a; b = b == null ? 1 : b; return Math.max(a, Math.min(b, v)); }
   function ez(v) { v = cl(v); return v * v * (3 - 2 * v); }
@@ -63,7 +66,7 @@
   /* o.color: the fleece; o.ground: the colour behind her (the shadow is darker on a navy ground) */
   function build(o) {
     var c = o.color || PAPER, k = HEAD, navy = o.ground === NAVY;
-    return drawing(SHEEP).replace(/\{C\}/g, c).replace(/\{K\}/g, k).replace(/\{D\}/g, mix(k, NAVY, .12))
+    return drawing(SHEEP).replace(/\{C\}/g, c).replace(/\{K\}/g, k).replace(/\{D\}/g, mix(k, NAVY, .01))
       .replace(/\{S\}/g, mix(c, '#8A7F68', .3)).replace(/\{W\}/g, mix(c, '#8A7F68', .1)).replace(/\{H\}/g, '#000000')
       .replace("class='hs-shadow'", "class='hs-shadow' opacity='" + (navy ? .24 : .10) + "'");
   }

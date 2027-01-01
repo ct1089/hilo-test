@@ -35,18 +35,29 @@
    when the browser stopped the offline helper (sw.js) in the middle of a reload, hilo.js arrived from it empty, so Cotla did
    not start. Now, when the page has loaded and the screen is still empty: reload (1st time; the browser then has the whole
    files); if still empty, remove the offline helper and its copy and reload (2nd time); after that, show a short note with
-   a reload button. The try count lives only in this tab's window.name, is cleared as soon as Cotla starts, and is never
-   stored or sent, so this can never loop. */
+   a reload button. The try count is never stored or sent, so this can never loop.
+   hilo-81 (Tester LOW 3): the try count in this tab's window.name is read and cleared at once when this page starts, it is
+   written only right before Cotla's own reload, it names this page's address (so no other page can use it), and it is
+   cleared again if the tab goes anywhere else.
+   hilo-81 (Tester LOW 1): the note page follows the chosen language (html lang, title), hides the buttons that cannot work
+   without Cotla (tabs, language, Liked, the COTLA home link) and keeps a gap above the Reload button. */
+var cotlaTry=(function(){var p="cotla-retry-",h=location.origin+location.pathname,v=window.name||"",n=0;
+  if(v.indexOf(p)===0&&v.slice(p.length+2)===h)n=+v.charAt(p.length)||0;if(v.indexOf(p)===0)window.name="";
+  /* beforeunload: a name change made only at pagehide was ignored by the test browser (measured); pagehide stays as a backup */
+  var me=false,off=function(){if(!me&&window.name.indexOf(p)===0)window.name=""};addEventListener("beforeunload",off);addEventListener("pagehide",off);
+  return{n:n,mark:function(k){me=true;window.name=p+k+"|"+h}}})();
 addEventListener("load",function(){setTimeout(function(){
-  var m=document.getElementById("main"),r=/^cotla-retry-(\d)$/.exec(window.name||""),n=r?+r[1]:0,L="en",sw=navigator.serviceWorker;
-  if(!m||m.firstElementChild){if(r)window.name="";return}
+  var m=document.getElementById("main"),n=cotlaTry.n,L="en",sw=navigator.serviceWorker;
+  if(!m||m.firstElementChild)return;
   try{L=localStorage.getItem("hilo-lang")||"en"}catch(e){}
-  if(n>=2){var t={es:["Cotla no se ha podido cargar del todo. Comprueba tu conexión y vuelve a intentarlo.","Volver a cargar"],fr:["Cotla n'a pas pu se charger entièrement. Vérifiez votre connexion et réessayez.","Recharger"]}[L]||["Cotla could not load completely. Please check your connection and try again.","Reload"];
-    m.innerHTML='<div class="section plain"><p></p><button type="button" class="btn"></button></div>';m.querySelector("p").textContent=t[0];var b=m.querySelector("button");b.textContent=t[1];
-    b.onclick=function(){window.name="";location.reload()};return}
-  window.name="cotla-retry-"+(n+1);
+  if(n>=2){var t={es:["Cotla no se ha podido cargar del todo. Comprueba tu conexión y vuelve a intentarlo.","Volver a cargar","Cotla: ¿qué llevas puesto de verdad?"],fr:["Cotla n'a pas pu se charger entièrement. Vérifiez votre connexion et réessayez.","Recharger","Cotla : que portez-vous vraiment ?"]}[L]||["Cotla could not load completely. Please check your connection and try again.","Reload","Cotla: what are you really wearing?"];
+    document.documentElement.lang=L==="es"||L==="fr"?L:"en";document.title=t[2];
+    [].forEach.call(document.querySelectorAll(".tabs,#lang,.liketop"),function(e){e.style.visibility="hidden"});
+    var w=document.querySelector(".wordmark");if(w){w.disabled=true;w.setAttribute("aria-label","Cotla");w.style.cursor="default"}
+    m.innerHTML='<div class="section plain"><p></p><button type="button" class="btn" style="margin-top:20px"></button></div>';m.querySelector("p").textContent=t[0];var b=m.querySelector("button");b.textContent=t[1];
+    b.onclick=function(){location.reload()};return}
   /* a reload asked for right at the load event can be dropped by the browser (measured), so it is asked again if still here */
-  var gone=false,go=function(){if(gone)return;gone=true;setTimeout(function(){location.reload()},250);setTimeout(function(){location.reload()},2500);setTimeout(function(){location.replace(location.href)},6000)};
+  var gone=false,re=function(f){cotlaTry.mark(n+1);f()},go=function(){if(gone)return;gone=true;setTimeout(function(){re(function(){location.reload()})},250);setTimeout(function(){re(function(){location.reload()})},2500);setTimeout(function(){re(function(){location.replace(location.href)})},6000)};
   if(n===1&&sw&&sw.getRegistrations){sw.getRegistrations().then(function(l){return Promise.all(l.map(function(x){return x.unregister()}))}).then(function(){return caches.keys()}).then(function(l){return Promise.all(l.filter(function(c){return c.indexOf("hilo-")===0}).map(function(c){return caches.delete(c)}))}).then(go,go);setTimeout(go,4000)}
   else go();
 },0)});
