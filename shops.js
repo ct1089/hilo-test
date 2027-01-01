@@ -1,4 +1,4 @@
-/* Hilo: the shops. Only data here. The rules that decide what is shown are in hilo.js (look for "Shops").
+/* Cotla: the shops. Only data here. The rules that decide what is shown are in hilo.js (look for "Shops").
 
    NEVER write a real shop in this file before it has given its permission in writing. Everybody can read this file.
    So also no names of people, no e-mail addresses and no phone numbers here.

@@ -1,5 +1,5 @@
 /*
-  Hilo: all texts, Dutch (nl) and English (en). Facts checked 14 December 2026.
+  Cotla: all texts, Dutch (nl) and English (en). Facts checked 14 December 2026.
 
   Notes for the page:
   - Words in {braces} are filled in by the page: {part}, {total}, {fabric}, {percent}, {number}.
@@ -15,7 +15,7 @@
 (function () {
   "use strict";
 
-  var APP_NAME = "Hilo"; // the name people see; change it only here
+  var APP_NAME = "Cotla"; // the name people see; change it only here
 
   var EU_NAMES = "https://eur-lex.europa.eu/eli/reg/2011/1007/oj/nld"; // EU rules on fibre names and labels
   var RVO = "https://business.gov.nl/regulations/labelling-clothing/"; // Dutch government, for businesses
@@ -72,8 +72,8 @@
       labelNames: ["biologisch katoen", "biokatoen", "bio katoen", "bio-katoen", "organisch katoen", "organic cotton", "organically grown cotton", "algodón orgánico", "algodon organico", "algodón ecológico", "algodon ecologico", "algodón biológico", "algodon biologico"],
       type: "plant",
       what: {
-        nl: "Het label zegt dat dit katoen biologisch is geteeld. Hilo heeft dat niet gecontroleerd. De vezel zelf is gewoon katoen.",
-        en: "The label says that this cotton was grown organically. Hilo has not checked that. The fibre itself is still cotton."
+        nl: "Het label zegt dat dit katoen biologisch is geteeld. Cotla heeft dat niet gecontroleerd. De vezel zelf is gewoon katoen.",
+        en: "The label says that this cotton was grown organically. Cotla has not checked that. The fibre itself is still cotton."
       },
       care: care(
         "Was het net als ander katoen, gekleurd vaak op 30 of 40 graden.",

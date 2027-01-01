@@ -1,4 +1,4 @@
-/* Hilo sheep guide (hilo-24, made small in hilo-34). The founder asked for "the sheep walking and explaining each thing".
+/* Cotla sheep guide (hilo-24, made small in hilo-34). The founder asked for "the sheep walking and explaining each thing".
    Rules:
    - The first time a screen opens, a small sheep walks in at the bottom, to her corner above the tab bar.
      She says one short line per part in a small bubble next to her (hilo-34: no big bubble in the middle),
@@ -66,7 +66,7 @@
     document.body.appendChild(box);
     document.body.classList.add("guiding");
     var walker = box.querySelector(".gs"), flip = box.querySelector(".gsf"), text = box.querySelector(".gt"), next = box.querySelector(".gnext");
-    var sheep = window.HiloSheep.mount(flip, { label: T("Hilo sheep") }); // hilo-35: sheep D colours (cream fleece), like the opening
+    var sheep = window.HiloSheep.mount(flip, { label: T("Cotla sheep") }); // hilo-35: sheep D colours (cream fleece), like the opening
     walker.setAttribute("aria-hidden", "true");
     tour = { v: v, box: box, sheep: sheep, list: list, i: -1, x: 0, ring: null, timer: 0 };
     next.addEventListener("click", function (e) { if (tour && !(e && e.detail > 1)) step(tour.i + 1); }); // hilo-36: a double tap counts as one tap; no error after the end

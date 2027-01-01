@@ -1,7 +1,7 @@
 /* Real photos of cloth, saved in the app, so they work without internet.
    Every photo has a free licence and comes from Wikimedia Commons. Who made it and the licence are in photos/CREDITS.md and in Learn.
    fibre: the fibre that the maker of the photo names. Empty when the source does not say it: then general is true,
-   and Hilo shows the photo only as a general picture, never as "this is linen".
+   and Cotla shows the photo only as a general picture, never as "this is linen".
    use: where the photo is shown. fabric = the fabric page.
    hilo-31: the six museum photos (shirts and trousers from about 1810 to 1940) are gone (founder: "change the real photos of clothes").
    The photos of where each fibre comes from are in origins.js.

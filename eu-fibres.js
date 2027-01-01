@@ -1,4 +1,4 @@
-/* Hilo: 17 more fibre names from the EU list of official fibre names, in English and Spanish. Checked 15 December 2026.
+/* Cotla: 17 more fibre names from the EU list of official fibre names, in English and Spanish. Checked 15 December 2026.
    Where the facts come from: content/brands/fibres.md (EU Regulation 1007/2011, Annex I, read in seven languages,
    and ISO 2076:2013 for man-made fibres). "Seen on" links are shop pages from content/brands/products.csv.
    Same fields as content.js. This file is loaded after new-fibres.js and adds these fibres to the same list.
@@ -19,11 +19,11 @@
   var SEEN_METAL = "https://www.c-and-a.com/es/es/shop/jersey-navideno-el-grinch-2267069/1";
   var SEEN_YAK = "https://www.massimodutti.com/es/jersey-punto-cuello-redondo-mezcla-algodon-l00905211";
 
-  /* Hilo did not look up washing advice for these fibres, and says so. */
+  /* Cotla did not look up washing advice for these fibres, and says so. */
   function care(en, es) {
     return {
-      en: "Follow the washing symbols in your garment first. Hilo has no washing advice of its own for " + en + " yet.",
-      es: "Sigue primero los símbolos de lavado de tu prenda. Hilo todavía no tiene un consejo de lavado propio para " + es + "."
+      en: "Follow the washing symbols in your garment first. Cotla has no washing advice of its own for " + en + " yet.",
+      es: "Sigue primero los símbolos de lavado de tu prenda. Cotla todavía no tiene un consejo de lavado propio para " + es + "."
     };
   }
 
@@ -56,8 +56,8 @@
       },
       care: care("elastomultiester", "el elastomultiéster"),
       goodToKnow: {
-        en: "It is not the same name as elastane. Some labels say \"elastoester\". That is not an EU name, and Hilo does not know if it is the same fibre, so it shows it as not known.",
-        es: "No es el mismo nombre que elastano. Algunas etiquetas dicen \"elastoester\". No es un nombre de la UE y Hilo no sabe si es la misma fibra, así que lo muestra como desconocido."
+        en: "It is not the same name as elastane. Some labels say \"elastoester\". That is not an EU name, and Cotla does not know if it is the same fibre, so it shows it as not known.",
+        es: "No es el mismo nombre que elastano. Algunas etiquetas dicen \"elastoester\". No es un nombre de la UE y Cotla no sabe si es la misma fibra, así que lo muestra como desconocido."
       },
       sources: [EU_NAMES, ISO, SEEN_ELE]
     },
@@ -120,8 +120,8 @@
       },
       care: care("polylactide", "la polilactida"),
       goodToKnow: {
-        en: "It starts from sugars, but the fibre itself is made in a factory, so Hilo counts it with the synthetic fibres.",
-        es: "Empieza con azúcares, pero la fibra se hace en una fábrica, así que Hilo la cuenta con las fibras sintéticas."
+        en: "It starts from sugars, but the fibre itself is made in a factory, so Cotla counts it with the synthetic fibres.",
+        es: "Empieza con azúcares, pero la fibra se hace en una fábrica, así que Cotla la cuenta con las fibras sintéticas."
       },
       sources: [EU_NAMES, ISO]
     },
@@ -174,7 +174,7 @@
       },
       sources: [EU_NAMES, ISO, SEEN_CUPRO]
     },
-    /* ---- metal: the label names the material. Hilo does not sort it as plant, animal, regenerated or synthetic. ---- */
+    /* ---- metal: the label names the material. Cotla does not sort it as plant, animal, regenerated or synthetic. ---- */
     {
       id: "metal", exact: true,
       names: { en: "Metal fibre", es: "Fibra metálica" },

@@ -1,4 +1,4 @@
-/* Hilo: all screens. Fabric facts come from content.js and new-fibres.js, shops from shops.js, label reading from label.js and photo.js.
+/* Cotla: all screens. Fabric facts come from content.js and new-fibres.js, shops from shops.js, label reading from label.js and photo.js.
    Nothing is sent anywhere. Saved garments stay on the person's own device. */
 (function(){
 "use strict";
@@ -44,9 +44,9 @@ function proposal(t){
   return t.split("\n").map(function(l){var m=/^([^:%]+): /.exec(l);return(m?part(m[1])+": ":"")+l.slice(m?m[0].length:0).split(", ").map(function(w){var r=HILO_LABEL.read("100% "+w.replace(/^(\?|[\d.]+)% /,""));return r.ok&&r.list[0].f?w.match(/^(\?|[\d.]+)/)[0].replace(".",",")+"% "+fibre(r.list[0]).toLowerCase():w}).join(", ")}).join("\n");
 }
 function setLang(l){
-  LANG=l==="es"&&ES?"es":l==="fr"?"fr":"en";document.documentElement.lang=LANG;document.title=T("Hilo: what are you really wearing?");
+  LANG=l==="es"&&ES?"es":l==="fr"?"fr":"en";document.documentElement.lang=LANG;document.title=T("Cotla: what are you really wearing?");
   document.querySelectorAll("[data-t]").forEach(function(b){b.textContent=T(b.dataset.t)});
-  $(".wordmark").setAttribute("aria-label",T("Hilo, home"));$(".tabs").setAttribute("aria-label",T("Main"));
+  $(".wordmark").setAttribute("aria-label",T("Cotla, home"));$(".tabs").setAttribute("aria-label",T("Main"));
   /* hilo-40 (founder): three short codes, EN · ES · FR. The chosen one is pressed. */
   var b=$("#lang");b.setAttribute("aria-label",T("Language"));b.querySelectorAll("[data-lang]").forEach(function(x){x.setAttribute("aria-pressed",String(x.dataset.lang===LANG))});topHeart();
 }
@@ -65,7 +65,7 @@ function shapeName(s){return T(SHAPES.filter(function(x){return x[0]===s})[0][1]
 function open(g){state.item={id:g.id||"",text:g.text,shape:g.shape,name:g.name||"",wash:g.wash||"",scan:!!g.scan};if(g.src)state.item.src=g.src;if(typeof g.pic==="string"&&gById(g.pic))state.item.pic=g.pic;state.result=read(g.text);state.shape=g.shape;go("result")}
 function keep(){var i=state.saved.findIndex(function(g){return g.id===state.item.id});if(i>-1){state.saved[i]=state.item;store()}}
 /* hilo-19: Likes and History. Both stay only in this browser (localStorage). Nothing is sent anywhere.
-   A like keeps only what is needed to show the product or fabric again. History keeps the words Hilo read and
+   A like keeps only what is needed to show the product or fabric again. History keeps the words Cotla read and
    the result it showed, never the label photo, and only the last 100. */
 var LIKES=[],PAST=[],MAXH=100,HEART={},pastN=0;
 function str(s,n){return typeof s==="string"&&s.length>0&&s.length<=(n||200)}
@@ -92,7 +92,7 @@ function like(k){
   if(i>-1&&now==="saved")document.querySelectorAll("[data-like]").forEach(function(b){if(b.dataset.like!==k)return;var row=b.closest(".frow,.liked > div");if(!row)return;
     var all=[].slice.call(document.querySelectorAll("main [data-like]")),n=all[all.indexOf(b)+1]||all[all.indexOf(b)-1],sec=row.parentNode.closest("section");row.remove();
     if(sec&&!sec.querySelector("[data-like]"))sec.remove();(n&&document.contains(n)?n:$("h1")).focus()});
-  toast(T(!ok?"Liked until you close Hilo. This browser does not let us keep it.":i<0?"Saved to Liked":"Removed from Liked"));
+  toast(T(!ok?"Liked until you close Cotla. This browser does not let us keep it.":i<0?"Saved to Liked":"Removed from Liked"));
 }
 /* One history item. The same search or label twice in a row is kept once, with the newest date. */
 function addPast(h){h.t=Date.now();h.id=h.t.toString(36)+"-"+(pastN++).toString(36);var top=PAST[0];if(top&&top.k===h.k&&(top.text||top.q)===(h.text||h.q))PAST.shift();PAST.unshift(h);if(PAST.length>MAXH)PAST.length=MAXH;return pastKeep()}
@@ -184,7 +184,7 @@ function cuKey(e){if(e.key==="Escape"||e.key==="Esc"){closeup(true);return}
   var a=document.activeElement,first=l[0],last=l[l.length-1];
   if(e.shiftKey&&(a===first||!box.contains(a))){e.preventDefault();last.focus()}else if(!e.shiftKey&&(a===last||!box.contains(a))){e.preventDefault();first.focus()}}
 /* hilo-24: the sheep guide (guide.js) keeps one small note on this device: if it is hidden, and which screens it already showed. */
-var GSCREENS=["home","result","fabrics","compare","shops","learn","scan"]; // hilo-46: "scan" = Hilo already opened once on the Scan screen
+var GSCREENS=["home","result","fabrics","compare","shops","learn","scan"]; // hilo-46: "scan" = Cotla already opened once on the Scan screen
 function gRead(){var o={};try{o=JSON.parse(localStorage.getItem("hilo-guide")||"{}")||{}}catch(e){}var s={};GSCREENS.forEach(function(v){if(o.seen&&o.seen[v]===1)s[v]=1});return{off:o.off===true,seen:s,note:o.note===1}}
 function gWrite(o){var s={};GSCREENS.forEach(function(v){if(o.seen&&o.seen[v])s[v]=1});try{localStorage.setItem("hilo-guide",JSON.stringify(o.note?{off:!!o.off,seen:s,note:1}:{off:!!o.off,seen:s}))}catch(e){}}
 window.HILO_GUIDE_STORE={read:gRead,write:gWrite,screens:GSCREENS};
@@ -195,11 +195,11 @@ var DEMO=[["sweater","55% cotton, 30% wool, 15% polyamide"],["polo","95% cotton,
 /* Shops. The data is in shops.js. These rules decide what is shown.
    A real shop: only with the permission "yes", its date and where the proof is kept.
    Every garment, also an example: only natural fibres.
-   A garment of a real shop: also a certificate that Hilo knows, and the page that states it. An example has no certificate, and says so. */
+   A garment of a real shop: also a certificate that Cotla knows, and the page that states it. An example has no certificate, and says so. */
 var SHOPS=window.HILO_SHOPS||[];
 function filled(s){return typeof s==="string"&&s.trim().length>1&&!/^(no|none|unknown|asked|waiting|not stated|ninguno|todo)$/i.test(s.trim())}
 /* Certificates about a garment or its fabric. "n/a", "none stated" or "organic" is no certificate, and B Corp is only about the company.
-   Hilo shows a garment only when one of these names is there. The full name is needed: "OEKO-TEX", "bluesign" or "IVN" alone can also be about a company.
+   Cotla shows a garment only when one of these names is there. The full name is needed: "OEKO-TEX", "bluesign" or "IVN" alone can also be about a company.
    This list checks the name only, not whether the certificate is real. Is a good one missing? Check it at its own website first, then add it. */
 var KNOWN=/(^|[^a-z])(gots|global organic textile standard|oeko[ -]?tex[® ]*(standard 100|made in green|organic cotton)|standard 100 (by|de|von|van) oeko[ -]?tex|bluepass (consumer product|article)|bluesign[® ]*(product|approved (fabric|article|yarn|material))|organic content standard|ocs (100|blended)|rws|responsible wool standard|responsible mohair standard|responsible alpaca standard|materials matter standard|ivn([- ]?naturtextil)?[- ]*(zertifiziert |certified )?best|naturtextil[- ]*(ivn )?(zertifiziert |certified )?best|masters of linen|masters of flax fib(re|er)|european flax[™® ]*(certified|standard)|good cashmere standard|fairtrade cotton|regenerative organic certified|sfa certified|woolmark)([^a-z]|$)/,
 /* "GOTS pending" or "no GOTS" is no certificate yet. "GOTS no. 123" is a number. */
@@ -209,7 +209,7 @@ function certified(s){
   var n=s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/(^|[^a-z])n(o|r|um|umero|umber)?[.°º]? ?:? ?(?=[a-z.-]*\d)/g,"$1");
   return KNOWN.test(n)&&!NOTYET.test(n);
 }
-/* What the certificate is about. Only these four words count. With anything else Hilo says that the shop does not state it. */
+/* What the certificate is about. Only these four words count. With anything else Cotla says that the shop does not state it. */
 function covers(g){var c=g.covers;return c==="garment"?T("The shop says the certificate covers the garment."):c==="fabric"?T("The shop says the certificate covers the fabric."):c==="yarn"?T("The shop says the certificate covers the yarn."):c==="fibre"?T("The shop says the certificate covers the fibre."):T("The shop does not state what the certificate covers.")}
 function web(u){return typeof u==="string"&&/^https:\/\/[^\s"'<>]+$/.test(u)}
 function ready(s){
@@ -244,7 +244,7 @@ var V={};
 V.home=function(){
   return'<section class="hero"><h1 tabindex="-1">'+T("What are you <em>really</em> wearing?")+'</h1><svg class="stitch" viewBox="0 0 240 18" aria-hidden="true" focusable="false"><path d="M2 9c30-10 50 10 80 0s50-10 80 0 50 10 76 0"/><path class="pull" d="M2 9c30-10 50 10 80 0s50-10 80 0 50 10 76 0"/></svg>'+hero()+'</section>'+
   '<div class="pad"><button class="btn" type="button" data-go="scan">'+T('Scan a label')+'</button><button class="btn line" type="button" data-go="type">'+T('Type it in')+'</button>'+(PAST.length?'<button class="textlink" type="button" data-go="history" style="display:block;margin:0 auto">'+T('Your history')+'</button>':'')+'</div>'+
-  '<section class="section"><h2>'+T('How Hilo works')+'</h2><ol class="steps">'+[T('Scan the label, or type it in.'),T('Check every word and number.')+' '+T('You know your label best.'),T('See what your garment is made of, fibre by fibre.')].map(function(t){return'<li>'+t+'</li>'}).join("")+'</ol></section>'+
+  '<section class="section"><h2>'+T('How Cotla works')+'</h2><ol class="steps">'+[T('Scan the label, or type it in.'),T('Check every word and number.')+' '+T('You know your label best.'),T('See what your garment is made of, fibre by fibre.')].map(function(t){return'<li>'+t+'</li>'}).join("")+'</ol></section>'+
   cards()+
   '<section class="section"><h2>'+T('How to read the stripe')+'</h2><p class="lede">'+T('Each colour band is a kind of fibre. The wider the band, the more of it there is. The small photo shows where it comes from.')+'</p>'+legend()+'</section>'+
   '<section class="section band"><h2>'+T('Our promise')+'</h2><p class="lede">'+T('We say what we know, and what we do not. No brand can pay to change what you read here.')+'</p></section>';
@@ -261,7 +261,7 @@ function srcOk(x){return!!x&&(x.t==="b"?bpic(x.photo):x.t==="s"&&own(x.photo))&&
 function srcCode(t,o,g){var i=(t==="b"?BRANDS:LOCAL).indexOf(o),j=(o.garments||[]).indexOf(g);return srcAt(t,i,j)?' data-src="'+t+":"+i+":"+j+'"':""}
 function srcFrom(c){var m=/^([bs]):(\d+):(\d+)$/.exec(c||"");return m?srcAt(m[1],+m[2],+m[3]):null}
 function srcCred(x){return filled(x.credit)?(x.t==="b"?bcredit(x.credit):esc(LANG==="fr"&&FRL.frCredit&&FRL.frCredit(x.credit)||x.credit)):""}
-function srcSay(x){var b=x.t==="b";return T(b?'According to the brand: {0}':'According to the shop: {0}',esc(x.comp))+'<br>'+T(b?'Hilo is not linked to this brand.':'Hilo is not linked to this shop.')}
+function srcSay(x){var b=x.t==="b";return T(b?'According to the brand: {0}':'According to the shop: {0}',esc(x.comp))+'<br>'+T(b?'Cotla is not linked to this brand.':'Cotla is not linked to this shop.')}
 function srcGo(x){return x.link?away(x.link,T(x.t==="b"?'See it on the brand website':'See it at the shop')):""}
 /* The garment's own photo with all its words. k: "A" or "B" in Compare. ex: true when it only stands as an example for a typed label. */
 function srcPic(x,k,ex){var c=srcCred(x),g=srcGo(x);
@@ -300,8 +300,8 @@ function fabricById(id){return C.fabrics.filter(function(f){return f.id===id})[0
 function words2(o){return o[LANG]||o.en}
 /* hilo-39: the brand photo credit is written in English in brands-local.js. In Spanish it is rebuilt from the same parts.
    A credit in any other form is shown as written. */
-function bcredit(s){var m=/^Product (photos?): (.+), from (\S+), read on (\d{1,2}) (January|February|March|April|May|June|July|August|September|October|November|December) (\d{4})\. Hilo cropped (?:it|them) so that no faces? shows?\.$/.exec(s);
-  if(!m)return esc(s);return esc(T(m[1]==="photos"?"Product photos: {0}, from {1}, read on {2}. Hilo cropped them so that no faces show.":"Product photo: {0}, from {1}, read on {2}. Hilo cropped it so that no face shows.",m[2],m[3],T("{0} "+m[5]+" {1}",LANG==="fr"&&m[4]==="1"?"1er":m[4],m[6])))}
+function bcredit(s){var m=/^Product (photos?): (.+), from (\S+), read on (\d{1,2}) (January|February|March|April|May|June|July|August|September|October|November|December) (\d{4})\. Cotla cropped (?:it|them) so that no faces? shows?\.$/.exec(s);
+  if(!m)return esc(s);return esc(T(m[1]==="photos"?"Product photos: {0}, from {1}, read on {2}. Cotla cropped them so that no faces show.":"Product photo: {0}, from {1}, read on {2}. Cotla cropped it so that no face shows.",m[2],m[3],T("{0} "+m[5]+" {1}",LANG==="fr"&&m[4]==="1"?"1er":m[4],m[6])))}
 function credit(p){return T("Photo: {0}",esc(p.author||T("author not known")))+', '+away(p.licenceUrl||p.page,p.licence==="Public domain"?T('Public domain'):esc(p.site?T(p.licence):p.licence))+', '+away(p.page,p.site||"Wikimedia Commons")+(p.cropped?". "+T("Cropped and made smaller."):"")}
 /* hilo-46 (founder: "everything has to be real clothes or look like real clothes"): real photos of real garments (garments.js)
    take the place of the drawings and of the three stand-ins. Each one is only an "Example picture", never the person's own garment.
@@ -401,7 +401,7 @@ var KINDPIC={Natural:["cotton-boll","merino"],Regenerated:["pulp-bales"],Synthet
 function kindRow(x,used){return thumb((KINDPIC[x[0]]||[]).filter(function(k){return(used||[]).indexOf(k)<0}),x[2],"sm")+'<span>'+T(x[0])+'</span>'}
 function legend(){return'<div style="margin-top:16px">'+[["plant","Plant fibre","Cotton, linen, hemp"],["animal","Animal fibre","Wool, cashmere, silk"],["regenerated","Regenerated fibre","Viscose, modal, lyocell"],["synthetic","Synthetic fibre","Polyester, nylon, elastane"]].map(function(x){return'<div class="row">'+thumb(TYPEPIC[x[0]],COL[x[0]][0])+'<span><b style="font-weight:600">'+T(x[1])+'</b><br><span class="small">'+T(x[2])+'</span></span><span></span></div>'}).join("")+'<p class="small" style="margin-top:12px">'+T('Who took the small round photos?')+' <button class="textlink" type="button" data-go="learn">'+T('See Photo credits in Learn')+'</button></p></div>'}
 
-/* hilo-31: free scans. 5 label scans a month are free. Hilo Pro (unlimited scans) is not for sale yet: "Coming soon".
+/* hilo-31: free scans. 5 label scans a month are free. Cotla Pro (unlimited scans) is not for sale yet: "Coming soon".
    The count is kept only on this device ("hilo-scans": the month and the number) and starts again each month.
    Typing a label is always free and never counted. Nothing is sent anywhere. */
 var FREE=5;
@@ -412,17 +412,17 @@ function countScan(){try{localStorage.setItem("hilo-scans",JSON.stringify({m:mon
 function counter(){return'<p class="count">'+T("Free scans left this month: {0} of {1}",String(scansLeft()),String(FREE))+'</p>'}
 window.HILO_SCANS={used:scansUsed,left:scansLeft,count:countScan,FREE:FREE};
 V.pro=function(){
-  return'<div class="title"><h1 tabindex="-1">'+T('Hilo Pro')+'</h1><p class="lede">'+T('Unlimited label scans.')+'</p></div><div class="pad"><div class="plans">'+[["€2.99","a month, incl. VAT"],["€19.99","a year, incl. VAT"]].map(function(x){return'<div class="plan"><b>'+T(x[0])+'</b><span>'+T(x[1])+'</span></div>'}).join("")+'</div>'+
-  '<p class="small" style="margin:0 0 12px">'+T('Planned prices. They may change before Pro is available.')+'</p><button class="btn" type="button" disabled aria-disabled="true">'+T('Coming soon')+'</button><p class="small" style="margin-top:12px">'+T('There is no payment in Hilo yet. Nothing is collected: no email, no card.')+'</p><p class="small" style="margin-top:10px">'+T('Everything else in Hilo stays free: typing a label, Fabrics, Compare, Shops and Learn.')+'</p>'+counter()+'<p class="small">'+T('The count is kept only on this device and starts again each month.')+'</p><button class="btn line" type="button" data-go="type">'+T('Type it in')+'</button></div>';
+  return'<div class="title"><h1 tabindex="-1">'+T('Cotla Pro')+'</h1><p class="lede">'+T('Unlimited label scans.')+'</p></div><div class="pad"><div class="plans">'+[["€2.99","a month, incl. VAT"],["€19.99","a year, incl. VAT"]].map(function(x){return'<div class="plan"><b>'+T(x[0])+'</b><span>'+T(x[1])+'</span></div>'}).join("")+'</div>'+
+  '<p class="small" style="margin:0 0 12px">'+T('Planned prices. They may change before Pro is available.')+'</p><button class="btn" type="button" disabled aria-disabled="true">'+T('Coming soon')+'</button><p class="small" style="margin-top:12px">'+T('There is no payment in Cotla yet. Nothing is collected: no email, no card.')+'</p><p class="small" style="margin-top:10px">'+T('Everything else in Cotla stays free: typing a label, Fabrics, Compare, Shops and Learn.')+'</p>'+counter()+'<p class="small">'+T('The count is kept only on this device and starts again each month.')+'</p><button class="btn line" type="button" data-go="type">'+T('Type it in')+'</button></div>';
 };
 V.scan=function(){
   var p=state.photo,cam=navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.isSecureContext;
   var file=function(t,line){return'<label class="btn'+(line?" line":"")+'">'+T(t)+'<input class="vh" id="photo" type="file" accept="image/*"></label>'};
-  if(!state.reading&&HILO_PHOTO.can&&!scansLeft())return'<section class="house dark scan"><h1 tabindex="-1">'+T("Scan a label")+'</h1>'+counter()+'<p class="small" style="margin-top:10px">'+T("You have used your {0} free scans this month.",String(FREE))+' '+T("Typing a label stays free.")+'</p><button class="btn" type="button" data-go="pro">'+T('See Hilo Pro')+'</button><button class="btn line" type="button" data-go="type">'+T('Type it in')+'</button></section>';
+  if(!state.reading&&HILO_PHOTO.can&&!scansLeft())return'<section class="house dark scan"><h1 tabindex="-1">'+T("Scan a label")+'</h1>'+counter()+'<p class="small" style="margin-top:10px">'+T("You have used your {0} free scans this month.",String(FREE))+' '+T("Typing a label stays free.")+'</p><button class="btn" type="button" data-go="pro">'+T('See Cotla Pro')+'</button><button class="btn line" type="button" data-go="type">'+T('Type it in')+'</button></section>';
   return'<section class="house dark scan"><h1 tabindex="-1">'+T(state.reading?"Reading your label":"Scan a label")+'</h1>'+(HILO_PHOTO.can&&!state.reading?counter():'')+'<p class="small" style="margin-top:10px">'+(state.reading?T("This can take a little longer the first time."):T("Look inside the collar or along the side seam.")+" "+T("Let the label fill the frame."))+'</p><div class="finder" id="finder">'+(p?'<img src="'+p+'" alt="'+T('The label photo you chose')+'">':'<div class="tag" aria-hidden="true">'+T('55% COTTON<br>30% WOOL<br>15% POLYAMIDE')+'</div>')+(p&&!state.reading?"":'<span class="beam"></span>')+'<b></b><b></b><b></b><b></b></div>'+
   (state.reading?'<div class="bar" role="progressbar" aria-label="'+T('Reading the label')+'" aria-valuemin="0" aria-valuemax="100"><i id="bar"></i></div><button class="btn line" type="button" data-act="stop">'+T('Type it in instead')+'</button>':
    (cam?'<button class="btn" type="button" data-act="camera" id="cam">'+T('Open the camera')+'</button>'+file("Choose a photo",1):file("Take or choose a photo"))+'<button class="btn line" type="button" data-go="type">'+T('Type it in')+'</button>')+
-  '<p class="small" style="margin-top:18px">'+T(HILO_PHOTO.can?"Hilo reads the photo on this device. It is not sent or saved.":"Opened as a file, Hilo cannot read photos by itself. You can copy the words from your photo.")+'</p>'+(HILO_PHOTO.can&&!state.reading?'<button class="textlink" type="button" data-go="pro">'+T('See Hilo Pro')+'</button>':'')+'</section>';
+  '<p class="small" style="margin-top:18px">'+T(HILO_PHOTO.can?"Cotla reads the photo on this device. It is not sent or saved.":"Opened as a file, Cotla cannot read photos by itself. You can copy the words from your photo.")+'</p>'+(HILO_PHOTO.can&&!state.reading?'<button class="textlink" type="button" data-go="pro">'+T('See Cotla Pro')+'</button>':'')+'</section>';
 };
 /* "?% cotton": the percentage could not be read. The person types it. */
 var OPEN=/\?\s*%/;
@@ -432,7 +432,7 @@ V.type=function(){
   return'<div class="title"><h1 tabindex="-1">'+T(c&&c.found?"Is this right?":"What does it say?")+'</h1><p class="lede">'+T(c&&c.found?"You know your label best.":"Copy the fabrics from the label. Names in English, Dutch, Spanish, French, German and Italian work.")+'</p></div><form class="pad" id="typed" novalidate>'+(state.photo?'<img class="proof" src="'+state.photo+'" alt="'+T('The label photo you chose')+'">':"")+msg+
   '<label class="lab" for="words">'+T('Fabrics on the label')+'</label><textarea class="field" id="words" placeholder="'+T('60% cotton, 40% polyester')+'" autocapitalize="off" spellcheck="false">'+esc(state.draft)+'</textarea><div id="problem" role="alert"></div><p class="small" style="margin-top:12px">'+T('Is there a lining? Write it on a new line, such as Lining: 100% viscose.')+'</p>'+(c?'<div style="height:18px"></div>':'<p class="small" style="margin-top:14px">'+T('Or try an example')+'</p><div class="try">'+["100% linen","80% wool, 20% nylon"].map(local).concat(T("50% algodón, 50% viscosa")).map(function(t){return'<button class="textlink" type="button" data-fill="'+t+'">'+t+'</button>'}).join("")+'</div>')+'<button class="btn" type="submit">'+T('Show my garment')+'</button>'+(c?'<button class="btn line" type="button" data-act="again">'+T('Take another photo')+'</button>':"")+'</form>';
 };
-/* "Could be:" When Hilo does not know a word on the label, it still gives a careful guess: 1 to 3 likely fibres and why.
+/* "Could be:" When Cotla does not know a word on the label, it still gives a careful guess: 1 to 3 likely fibres and why.
    A guess is never shown as the answer: it has no percentage, it never says natural or organic, and it never changes the
    stripe, the kinds or the shop lists. Those keep the word as "not known". */
 var GUESS=[
@@ -459,7 +459,7 @@ var GUESS=[
 var CODES=[[/^(co|cot|ba)$/,["cotton"]],[/^(li|ln)$/,["linen"]],[/^(wo|wv|wl)$/,["wool"]],[/^(se|si|sk)$/,["silk"]],[/^(cv|vi|vis|vic)$/,["viscose"]],[/^(cmd|md)$/,["modal"]],
  [/^(cly|ly)$/,["lyocell"]],[/^(pes|pl|po|pol|poly|polye|polyes|rpo|rpes|rpl|rpet)$/,["polyester"]],[/^pe$/,["polyester","polyethylene"]],[/^(pa|pa6|pa66|ny|nyl)$/,["polyamide"]],
  [/^(pan|pc|ac|acr|acry)$/,["acrylic"]],[/^(el|ea|ela|elas|sp|spx|ep)$/,["elastane"]],[/^pp$/,["polypropylene"]]];
-/* Words that are not a fibre at all (leather, down, "other fibres"): Hilo already explains them, so no guess. */
+/* Words that are not a fibre at all (leather, down, "other fibres"): Cotla already explains them, so no guess. */
 var NOGUESS=/^(su[eè]de$|ante$|nubuck|nob[uú]k|daim$|wildleder|pvc|policloreto|polyvinyl|inne|outros|pele|couro|skóra|piel|pieles|cuero|leather|leer|leder|cuir|fur|down|feathers?|plum|dons|duvet|other|otras|otros|andere|overige|diverse|sonstige|autres|altre|outras)/;
 function far(a,b){if(Math.abs(a.length-b.length)>2)return 9;var p=[],i,j,c,d;for(j=0;j<=b.length;j++)p[j]=j;for(i=1;i<=a.length;i++){c=[i];for(j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[b.length]}
 function cap(s){return s?s.charAt(0).toUpperCase()+s.slice(1):s}
@@ -474,7 +474,7 @@ function guess(x){
   if(/(^|\s)(su[eè]de|nubuck|nob[uú]k|daim)(\s|$)|wildleder/.test(n)||/^ante( |$)/.test(n)){
     if(/synth|sint[eé]t|poly|poli[eé]s|nylon|nailon|microfib|imitation|imitaci|like|look|effect|efecto|vegan|artif|faux|fake|simili|kunst/.test(n)){for(i=0;i<GUESS.length;i++)if(GUESS[i][0].test("faux suede"))return{ids:GUESS[i][1],why:T(GUESS[i][2]),check:T(GUESS[i][3])}}
     return null}
-  /* Other brand and product names (HEATTECH, Primaloft…): Hilo does not know their fibre, so no guess. */
+  /* Other brand and product names (HEATTECH, Primaloft…): Cotla does not know their fibre, so no guess. */
   if(/^(heattech|airism|puffertech|souffl|heat iq|buttery soft|flashdry|dryvent|windwall|pertex|heatseeker|heatgear|coldgear|climacool|cloudspun|warmcell|pwrmode|primaloft|netplus|yulex|capilene|lenzing|cordura|gore ?tex|goretex|windstopper|sympatex)/.test(n))return null;
   if(x.f&&x.f.id==="metal")n="metal";
   for(i=0;i<GUESS.length;i++)if(GUESS[i][0].test(n))return{ids:GUESS[i][1],why:cap(T(GUESS[i][2],String(x.name).length<=4?String(x.name).toUpperCase():x.name)),check:T(GUESS[i][3]),say:GUESS[i][4]?T(GUESS[i][4]):""};
@@ -483,7 +483,7 @@ function guess(x){
   if(best)return{ids:[best.id],why:T("The word looks like {0}. Maybe a letter is missing or different.",best.m.toLowerCase()),check:T("Look at the label again and type the word exactly as it is written.")};
   /* A word that sounds like plastic is never pointed to a natural fibre. */
   if(/poly|poli[eu]|nylon|nailon|acryl|acril|elast|spandex|lycra|vinyl|vinil|plast|synthet|sint[eé]t|microfib|fleece|uretan/.test(n))return{ids:["polyester","polyamide"],why:T("The word sounds like a synthetic fibre. Polyester and polyamide are the synthetic fibres found most often in clothes."),check:T("Look for the same word in another language on the label, or ask the shop.")};
-  return{ids:["polyester","cotton"],why:T("Hilo does not know this word. Polyester and cotton are the fibres found most often in clothes, so they are the first to check."),check:T("Look for the same word in another language on the label, or ask the shop.")};
+  return{ids:["polyester","cotton"],why:T("Cotla does not know this word. Polyester and cotton are the fibres found most often in clothes, so they are the first to check."),check:T("Look for the same word in another language on the label, or ask the shop.")};
 }
 function guessNames(ids){var l=ids.map(function(id){var f=fabricById(id);return f?short(fact(f,"name")):id});return l.length===1?l[0]:T("{0} or {1}",l.slice(0,-1).join(", "),l[l.length-1])}
 function couldBe(r){var seen={};return[r].concat(r.others||[]).map(function(p){return p.list.map(function(x){var g=guess(x),k=String(x.name).toLowerCase();if(!g||seen[k])return"";seen[k]=1;
@@ -552,7 +552,7 @@ function washSay(r,w){
 }
 function spots(){var t=state.shape==="trousers",a=t?[[36,52,"fibre","Fabric"],[50,9,"care","Washing"],[67,78,"unknown","Not on the label"]]:[[44,52,"fibre","Fabric"],[50,t?9:8,"care","Washing"],[65,80,"unknown","Not on the label"]];return a.map(function(x){return'<button class="spot" type="button" aria-pressed="false" style="left:'+x[0]+'%;top:'+x[1]+'%" data-spot="'+x[2]+'" aria-label="'+T(x[3])+'"></button>'}).join("")}
 function fabricRow(f,c,qty,name,open){
-  if(!f)return'<details'+(open?" open":"")+'><summary><span class="chip" style="background:'+c+'"></span><span><b style="font-weight:600">'+esc(name)+'</b><br><span class="small">'+T('Not in our list')+'</span></span></summary><div class="body">'+(guess({name:name})?'<p>'+esc(T("This name is not in our list, so Hilo cannot say for sure what it is. Check the label again or ask the shop."))+'</p>':'<p>'+esc(T(C.ui.en.unknownMessage))+'</p>')+couldBe({list:[{name:name}],others:[]})+'</div></details>';
+  if(!f)return'<details'+(open?" open":"")+'><summary><span class="chip" style="background:'+c+'"></span><span><b style="font-weight:600">'+esc(name)+'</b><br><span class="small">'+T('Not in our list')+'</span></span></summary><div class="body">'+(guess({name:name})?'<p>'+esc(T("This name is not in our list, so Cotla cannot say for sure what it is. Check the label again or ask the shop."))+'</p>':'<p>'+esc(T(C.ui.en.unknownMessage))+'</p>')+couldBe({list:[{name:name}],others:[]})+'</div></details>';
   return'<details'+(open?" open":"")+'><summary>'+fthumb(f.id,f.type,c)+'<span><b style="font-weight:600">'+(qty?qty+" ":"")+esc(fact(f,"name"))+'</b><br><span class="small">'+T(KIND[f.type])+'</span></span></summary><div class="body">'+heart({k:"f",id:f.id},fact(f,"name"))+pics("fabric").filter(function(p){return p.fibre===f.id}).slice(0,2).map(function(p){return pic(p)}).join("")+'<h3>'+T('What it is')+'</h3><p>'+esc(fact(f,"what"))+'</p><h3>'+T('Washing')+'</h3><p>'+esc(fact(f,"care"))+'</p><h3>'+T('Good to know')+'</h3><p>'+esc(fact(f,"goodToKnow"))+'</p>'+knowMore(f,open&&state.oopen===f.id)+'<p style="margin-top:12px">'+f.sources.map(function(u,i){return'<a aria-label="'+T("Source {0} about {1}",i+1,esc(short(fact(f,"name"))))+', '+esc(u.split("/")[2].replace(/^www\./,""))+'" href="'+esc(u)+'" target="_blank" rel="noopener">'+T("Source {0}",i+1)+'</a>'}).join(" &nbsp; ")+'</p></div></details>';
 }
 V.fabrics=function(){
@@ -577,7 +577,7 @@ V.compare=function(){
   return'<div class="title"><h1 tabindex="-1">'+T('Compare')+'</h1><p class="lede">'+T('Two labels, side by side.')+'</p></div><div class="pad"><form id="cmp"><div class="two"><div><label class="lab" for="ca" style="margin-top:0">A</label><textarea class="field" id="ca" style="font-size:1rem">'+esc(state.cmp[0])+'</textarea></div><div><label class="lab" for="cb" style="margin-top:0">B</label><textarea class="field" id="cb" style="font-size:1rem">'+esc(state.cmp[1])+'</textarea></div></div><button class="btn line" type="submit" style="margin:12px 0 26px">'+T('Compare')+'</button></form>'+
   (ok?'<div class="two">'+exPic(a,"A")+exPic(b,"B",exFile(a,"A"))+'</div><p style="font:400 1.55rem/1.2 Caslon,Georgia,serif;text-align:center;margin:20px 0 4px" role="status">'+say+'</p><table class="table"><thead><tr><th scope="col">A</th><th scope="col"><span class="vh">'+T('Kind')+'</span></th><th scope="col">B</th></tr></thead><tbody>'+[["Natural","natural"],["Regenerated","regenerated"],["Synthetic","synthetic"],["Not known","unknown"]].filter(function(x){return x[1]!=="unknown"||ka.unknown||kb.unknown}).map(function(x){return'<tr><td>'+num(ka[x[1]])+'%</td><th scope="row"><span class="ckind">'+(KINDPIC[x[0]]?thumb(KINDPIC[x[0]],"var(--line)","sm"):"")+'<span>'+T(x[0])+'</span></span></th><td>'+num(kb[x[1]])+'%</td></tr>'}).join("")+'</tbody></table>'+meaning(a,b,ka,kb)+'<p class="small" style="margin-top:16px">'+T('This compares the labels only. It does not tell you which garment was made better.')+'</p>'+[[a,"A"],[b,"B"]].map(function(x){return(x[0].part?'<p class="note">'+x[1]+CL()+T("only the {0} is compared.",part(x[0].part).toLowerCase())+(rest(x[0])?' '+T("Also on the label: {0}.",esc(rest(x[0]))):'')+'</p>':'')+rounding(x[0],x[1])}).join(""):'<p class="note" role="alert">'+(a.ok?"B":"A")+CL()+esc(problem(a.ok?b:a))+'</p>')+'</div>';
 };
-/* What the kinds in the table mean, in plain words, and what Hilo knows about the biggest fibre of each label. */
+/* What the kinds in the table mean, in plain words, and what Cotla knows about the biggest fibre of each label. */
 var MEAN={natural:"Grown by a plant or an animal.",regenerated:"Made in a factory from plant cellulose, often from wood.",synthetic:"Made in a factory, usually from oil or natural gas.",unknown:"The name on the label does not tell which fibre it is."};
 function meaning(a,b,ka,kb){
   var kinds=[["Natural","natural"],["Regenerated","regenerated"],["Synthetic","synthetic"],["Not known","unknown"]].filter(function(x){return ka[x[1]]||kb[x[1]]});
@@ -600,17 +600,17 @@ function tiles(l){return l.length?l.map(function(s){var tp=tilePic(s);return'<bu
 function away(u,t){return'<a href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">'+t+'</a>'}
 V.shop=function(){
   var s=SHOPS[state.shop],l=goods(s);
-  return'<div class="title"><h1 tabindex="-1">'+esc(T(s.name))+'</h1><p class="lede">'+(s.example?T('Example shop. These garments are not real and not for sale.'):esc(T(s.sells||""))+'<br>'+away(s.link,T('Visit the website')))+'</p>'+(s.example?'':'<p class="small" style="margin-top:12px">'+T('The shop states these fabrics and certificates. Hilo did not check them.')+'</p>')+'</div><div class="pad goods">'+l.map(function(g){
+  return'<div class="title"><h1 tabindex="-1">'+esc(T(s.name))+'</h1><p class="lede">'+(s.example?T('Example shop. These garments are not real and not for sale.'):esc(T(s.sells||""))+'<br>'+away(s.link,T('Visit the website')))+'</p>'+(s.example?'':'<p class="small" style="margin-top:12px">'+T('The shop states these fabrics and certificates. Cotla did not check them.')+'</p>')+'</div><div class="pad goods">'+l.map(function(g){
     var r=read(words(g)),pic=!s.example&&/^shops\/[\w-]+\.(jpg|jpeg|png|webp)$/.test(g.photo||""),eg=s.example&&gById(g.pic);
     /* hilo-46: an example garment shows a real garment photo of the same fibre (garments.js), called "Example picture", with its credit. */
     var b='<button class="good" type="button" data-good="'+esc(words(g))+'" data-gshape="'+esc(g.shape)+'"'+(eg?' data-gpic="'+esc(eg.id)+'"':'')+'><span class="g ph">'+(pic?'<img src="'+g.photo+'" alt="" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover">':eg?gtile({g:eg}):(function(o){return o?gtile(o):""})(look(r,g.shape)))+'</span><b>'+esc(T(g.name))+'</b><span class="small" style="white-space:pre-line">'+esc(cap(full(r)))+'</span>'+(eg?'<span class="small credit tcred">'+esc(words2(eg.alt))+' '+gcred(eg)+'</span>':'')+'</button>';
     return s.example?'<div>'+b+'<p class="small" style="margin-top:8px">'+T('Example. A real shop must show its certificate here.')+'</p></div>':'<div>'+heart({k:"p",name:T(g.name),shop:T(s.name),comp:words(g),link:web(g.link)?g.link:"",shape:g.shape},T(g.name))+b+'<p class="small" style="margin-top:8px">'+(g.price?esc(g.price)+'<br>':'')+T('Certificate stated by the shop: {0}',esc(g.certificate))+'<br>'+covers(g)+'<br>'+away(g.source,T('Where the shop states this'))+(web(g.link)?'<br>'+away(g.link,T('See it at the shop')):'')+'</p></div>';
-  }).join("")+'</div><section class="section"><h2>'+T('How Hilo earns money')+'</h2><p class="lede">'+T('When shops join, they pay Hilo a part of what you buy. It never changes the order or what we say about a garment.')+'</p></section>';
+  }).join("")+'</div><section class="section"><h2>'+T('How Cotla earns money')+'</h2><p class="lede">'+T('When shops join, they pay Cotla a part of what you buy. It never changes the order or what we say about a garment.')+'</p></section>';
 };
 /* Shops from their own public website (hilo-16). The data is in shops-local/shops-local.js, on this computer only:
    the shops have not given written permission yet, so that folder never goes online (it has its own .gitignore).
-   Hilo copies the shop's words, its public price and its product page, and checks none of it. So every composition says "according to the shop".
-   A garment stands under "Plant and animal fibres" only when the shop puts it there AND Hilo reads only plant or animal fibres in it.
+   Cotla copies the shop's words, its public price and its product page, and checks none of it. So every composition says "according to the shop".
+   A garment stands under "Plant and animal fibres" only when the shop puts it there AND Cotla reads only plant or animal fibres in it.
    Lyocell, viscose or modal (no plastic) stand apart, under "Mixed with other fibres". Plastic fibres are not listed at all (see noPlastic). */
 var LOCAL=[];
 function locals(){LOCAL=(window.HILO_LOCAL_SHOPS||[]).filter(function(s){return!!s&&filled(s.name)&&!s.example})}
@@ -618,7 +618,7 @@ locals();
 try{(function(){var s=document.createElement("script");s.src="shops-local/shops-local.js";s.onload=function(){locals();if(/^(shops|store|home|compare|saved|result)$/.test(now))draw()};(document.head||document.body).appendChild(s)})()}catch(e){}
 /* Only a photo or logo that is saved in the folder shops-local. Never a picture from the shop's website itself. */
 function own(p){return typeof p==="string"&&/^shops-local\/[\w\/-]+\.(webp|jpg|png)$/.test(p)&&p.indexOf("..")<0}
-/* The product page, without the bits that only count clicks (utm_, gclid, ref …). Hilo earns nothing from it. */
+/* The product page, without the bits that only count clicks (utm_, gclid, ref …). Cotla earns nothing from it. */
 function plainLink(u){if(!web(u))return"";var a=u.split("#")[0].split("?"),q=(a[1]||"").split("&").filter(function(x){return x&&!/^(utm_[a-z]+|gclid|fbclid|msclkid|mc_[a-z]+|ref|ref_|aff[a-z_]*|affiliate|partner|campaign|source|srsltid)=/i.test(x)});return a[0]+(q.length?"?"+q.join("&"):"")}
 /* The kinds of garment, in this order. The shop's own word decides the kind; with no match it goes under "Other". */
 var KINDS=[["T-shirts",/t-?shirt|\btee|camiseta|shirtje/i,"tee"],["Shirts and blouses",/shirt|blouse|overhemd|hemd|camisa|blusa/i,"polo"],["Sweaters and cardigans",/sweat|jumper|cardigan|knit|trui|vest\b|jersey|hood|sudadera|chaqueta de punto|pullover/i,"sweater"],
@@ -627,13 +627,13 @@ var KINDS=[["T-shirts",/t-?shirt|\btee|camiseta|shirtje/i,"tee"],["Shirts and bl
  ["Accessories",/scarf|hat|beanie|glove|sjaal|muts|accessor|bufanda|gorro|guante|bag|tas\b/i,"tee"],["Home",/towel|sheet|bed|blanket|pillow|home|hogar|toalla|s[aá]bana|manta|handdoek|deken/i,"tee"]];
 function kind(g){var c=String(g.category||"")+" "+String(g.name||""),i;for(i=0;i<KINDS.length;i++)if(KINDS[i][1].test(String(g.category||"")))return KINDS[i];for(i=0;i<KINDS.length;i++)if(KINDS[i][1].test(c))return KINDS[i];return["Other",/$^/,"tee"]}
 function kindName(k){return k==="T-shirts"?T('T-shirts'):k==="Shirts and blouses"?T('Shirts and blouses'):k==="Sweaters and cardigans"?T('Sweaters and cardigans'):k==="Trousers and shorts"?T('Trousers and shorts'):k==="Dresses and skirts"?T('Dresses and skirts'):k==="Pyjamas"?T('Pyjamas'):k==="Underwear"?T('Underwear'):k==="Socks"?T('Socks'):k==="Baby"?T('Baby'):k==="Accessories"?T('Accessories'):k==="Home"?T('Home'):T('Other')}
-/* Plant and animal fibres only: the shop says so, and Hilo reads it so too. */
+/* Plant and animal fibres only: the shop says so, and Cotla reads it so too. */
 function pure(g){return/^natural$/i.test(String(g.section||"").trim())&&natural(read(String(g.composition||"")))}
 /* Founder's rule (15 Dec): a garment with plastic fibre in any amount is not listed at all: polyester, polyamide, elastane, acrylic, lurex …
-   Also not listed: a composition that Hilo cannot read completely, and a row the data marks "removed". The scanner still reads every label.
-   hilo-22: a fibre Hilo does not know is allowed only in the separate block, only with a note in English and Spanish that says
+   Also not listed: a composition that Cotla cannot read completely, and a row the data marks "removed". The scanner still reads every label.
+   hilo-22: a fibre Cotla does not know is allowed only in the separate block, only with a note in English and Spanish that says
    what is not known, and only when its name is a plant or wood (eucalyptus, banana, bamboo …). Some plastic names (lurex, EVA, PU)
-   are also unknown to Hilo, so an unknown name alone is never enough. */
+   are also unknown to Cotla, so an unknown name alone is never enough. */
 var PLANTISH=/^(?!.*(poly|lurex|eva\b|pu\b|elast|spandex|lycra|nylon|acryl|vinyl|pvc|plastic|metal|rubber|micro|leather|leder|cuero|pelle|cuir|piel)).*(eucalyptus|banana|bamboo|beech|wood|pineapple|nettle|cactus)/i;
 function noted(g){return!!g.note&&filled(g.note.en)&&filled(g.note.es)}
 /* hilo-24 (Tester): a row that only gives the lining or a pocket says nothing about the outer fabric, so it is left out. */
@@ -656,7 +656,7 @@ var KWANT={"T-shirts":"tee","Shirts and blouses":"shirt","Sweaters and cardigans
 function showable(g){return own(g.photo)||!/^(Accessories|Home)$/.test(kind(g)[0])}
 function stores(){
   if(!LOCAL.length)return"";
-  return'<section class="stores" aria-labelledby="st"><h2 id="st">'+T('Shops on their own website')+'</h2><p class="small">'+T('Garments, compositions and prices according to each shop. Hilo did not check them.')+' '+T('Hilo is not linked to these shops.')+'</p>'+LOCAL.map(function(s,i){
+  return'<section class="stores" aria-labelledby="st"><h2 id="st">'+T('Shops on their own website')+'</h2><p class="small">'+T('Garments, compositions and prices according to each shop. Cotla did not check them.')+' '+T('Cotla is not linked to these shops.')+'</p>'+LOCAL.map(function(s,i){
     var l=best(s);
     return'<article class="store"><button type="button" class="logo" data-store="'+i+'" aria-label="'+esc(T('Open the shop {0}',s.name))+'">'+logo(s)+'<span class="go">'+(wares(s).length?T('See everything ({0})',String(wares(s).length)):T('Garments coming soon'))+' →</span></button>'
      +'<h3 class="kicker">'+(flagged(s).length?T('Best sellers'):T('From this shop'))+'</h3><div class="strip">'+(l.length?l.map(function(g){return'<button type="button" class="pick" data-store="'+i+'" data-at="'+wares(s).indexOf(g)+'"><span class="ph">'+face(g)+'</span><b>'+esc(g.name)+'</b>'+(filled(g.price)?'<span class="pr">'+esc(g.price)+'</span>':'')+'</button>'}).join(""):[0,1,2].map(function(){return'<span class="pick wait" aria-hidden="true"><span class="ph"></span><b></b></span>'}).join(""))+'</div></article>';
@@ -664,9 +664,9 @@ function stores(){
 }
 V.store=function(){
   var s=LOCAL[state.store]||LOCAL[0];if(!s)return V.shops();
-  var bar=chipBar(wares(s)),l=wares(s).filter(chipOk),groups=[[T('Plant and animal fibres'),T('According to the shop, and Hilo reads only fibres from plants or animals in them.'),l.filter(pure),"a"],[T('Mixed with other fibres'),T('Kept apart: according to the shop these also have fibres such as lyocell, viscose or modal, or the shop lists them apart.'),l.filter(function(g){return!pure(g)}),"b"]];
+  var bar=chipBar(wares(s)),l=wares(s).filter(chipOk),groups=[[T('Plant and animal fibres'),T('According to the shop, and Cotla reads only fibres from plants or animals in them.'),l.filter(pure),"a"],[T('Mixed with other fibres'),T('Kept apart: according to the shop these also have fibres such as lyocell, viscose or modal, or the shop lists them apart.'),l.filter(function(g){return!pure(g)}),"b"]];
   var used=[];KINDS.concat([["Other"]]).forEach(function(k){if(l.some(function(g){return kind(g)[0]===k[0]}))used.push(k[0])});
-  return(own(s.logo)?'<div class="storehead">'+logo(s,true)+'</div>':'')+'<div class="title"><h1 tabindex="-1">'+esc(s.name)+'</h1><p class="lede">'+(web(s.link)?away(plainLink(s.link),T('Visit the website')):'')+'</p><p class="small" style="margin-top:12px">'+T('Compositions and prices according to the public website of the shop{0}. Hilo did not check them, and earns nothing when you buy.',/^\d{4}-\d\d-\d\d$/.test(s.copied||"")?" ("+esc(s.copied)+")":"")+' '+T('Hilo is not linked to this shop.')+'</p></div>'
+  return(own(s.logo)?'<div class="storehead">'+logo(s,true)+'</div>':'')+'<div class="title"><h1 tabindex="-1">'+esc(s.name)+'</h1><p class="lede">'+(web(s.link)?away(plainLink(s.link),T('Visit the website')):'')+'</p><p class="small" style="margin-top:12px">'+T('Compositions and prices according to the public website of the shop{0}. Cotla did not check them, and earns nothing when you buy.',/^\d{4}-\d\d-\d\d$/.test(s.copied||"")?" ("+esc(s.copied)+")":"")+' '+T('Cotla is not linked to this shop.')+'</p></div>'
    +bar+(l.length?'<nav class="kinds pad" aria-label="'+esc(T('Kinds of garment'))+'">'+used.map(function(k){return'<button type="button" data-jump="k-'+esc(k.replace(/\W+/g,"-"))+'">'+kindName(k)+'</button>'}).join("")+'</nav>':(wares(s).length?'<p class="pad">'+T('No garment matches both choices.')+'</p>'+clearChips():'<p class="pad">'+T('Garments coming soon')+'</p>'))
    +groups.filter(function(x){return x[2].length}).map(function(x){return'<section class="section block-'+x[3]+'"><h2>'+x[0]+'</h2><p class="small">'+x[1]+'</p>'+shareNote()+used.map(function(k){
       var m=x[2].filter(function(g){return kind(g)[0]===k});if(!m.length)return"";
@@ -677,9 +677,9 @@ V.store=function(){
 };
 /* hilo-23: well-known brands, from their own public websites. The data is in brands-local/brands-local.js, on this computer only.
    A small selection per brand (never the whole range), the brand name as plain text (no logo), the composition exactly as
-   the brand wrote it ("according to the brand"), a link to the brand's own page, and Hilo's own drawing.
+   the brand wrote it ("according to the brand"), a link to the brand's own page, and Cotla's own drawing.
    hilo-39 (founder): a garment may show the brand's own main product photo, saved in brands-local/photos (cropped, no face,
-   no logo). Only a photo from that folder is shown (bpic); with no photo the garment keeps Hilo's drawing.
+   no logo). Only a photo from that folder is shown (bpic); with no photo the garment keeps Cotla's drawing.
    The same plastic rule as the shops: noPlastic(). Kept apart from the shops above. */
 function bpic(p){return typeof p==="string"&&/^brands-local\/photos\/[\w-]+\.webp$/.test(p)&&p.indexOf("..")<0}
 var BRANDS=[];
@@ -691,14 +691,14 @@ try{(function(){var s=document.createElement("script");s.src="brands-local/brand
 function bread(b){return b&&/^\d{4}-\d\d-\d\d$/.test(b.read)?b.read:"2026-12-15"}
 function brands(){
   if(!BRANDS.length)return"";
-  return'<section class="stores brands" aria-labelledby="br"><h2 id="br">'+T('Well-known brands')+'</h2><p class="small">'+T('A few garments from each brand, not the whole range. Compositions according to the public website of each brand ({0}). Hilo did not check them.',BRANDS.map(bread).sort().pop())+' '+T('Hilo is not linked to these brands.')+'</p><ul class="blist">'+BRANDS.map(function(b,i){
+  return'<section class="stores brands" aria-labelledby="br"><h2 id="br">'+T('Well-known brands')+'</h2><p class="small">'+T('A few garments from each brand, not the whole range. Compositions according to the public website of each brand ({0}). Cotla did not check them.',BRANDS.map(bread).sort().pop())+' '+T('Cotla is not linked to these brands.')+'</p><ul class="blist">'+BRANDS.map(function(b,i){
     return'<li><button type="button" data-brand="'+i+'"><b>'+esc(b.name)+'</b><span class="small">'+(b.garments.filter(fine).length===1?T('1 garment'):T('{0} garments',String(b.garments.filter(fine).length)))+' →</span></button></li>'}).join("")+'</ul></section>';
 }
 V.brand=function(){
   var b=BRANDS[state.brand]||BRANDS[0];if(!b)return V.shops();
-  var bar=chipBar(b.garments.filter(fine)),l=b.garments.filter(fine).filter(chipOk),groups=[[T('Plant and animal fibres'),T('According to the brand, and Hilo reads only fibres from plants or animals in them.'),l.filter(function(g){return natural(read(String(g.composition)))}),"a"],[T('Mixed with other fibres'),T('Kept apart: according to the brand these also have fibres such as lyocell, viscose or modal.'),l.filter(function(g){return!natural(read(String(g.composition)))}),"b"]];
+  var bar=chipBar(b.garments.filter(fine)),l=b.garments.filter(fine).filter(chipOk),groups=[[T('Plant and animal fibres'),T('According to the brand, and Cotla reads only fibres from plants or animals in them.'),l.filter(function(g){return natural(read(String(g.composition)))}),"a"],[T('Mixed with other fibres'),T('Kept apart: according to the brand these also have fibres such as lyocell, viscose or modal.'),l.filter(function(g){return!natural(read(String(g.composition)))}),"b"]];
   /* hilo-47 (Manager): the page is headed "Brand: name", in plain text, never a logo or wordmark. */
-  return'<div class="title"><h1 tabindex="-1">'+T('Brand: {0}',esc(b.name))+'</h1><p class="small" style="margin-top:12px">'+T('A few garments from this brand, not the whole range. Compositions according to the public website of the brand ({0}). Hilo did not check them, and earns nothing when you buy.',bread(b))+' '+T('Hilo is not linked to this brand.')+'</p></div>'
+  return'<div class="title"><h1 tabindex="-1">'+T('Brand: {0}',esc(b.name))+'</h1><p class="small" style="margin-top:12px">'+T('A few garments from this brand, not the whole range. Compositions according to the public website of the brand ({0}). Cotla did not check them, and earns nothing when you buy.',bread(b))+' '+T('Cotla is not linked to this brand.')+'</p></div>'
    +bar+(l.length?'':'<p class="pad">'+T('No garment matches both choices.')+'</p>'+clearChips())+groups.filter(function(x){return x[2].length}).map(function(x){return'<section class="section block-'+x[3]+'"><h2>'+x[0]+'</h2><p class="small">'+x[1]+'</p>'+shareNote()+'<div class="goods wares">'+x[2].map(function(g){var u=plainLink(g.link),sh=kind(g)[2];
       return'<div>'+heart({k:"p",t:"b",name:String(g.name),shop:String(b.name),comp:String(g.composition),link:u||"",shape:sh,photo:bpic(g.photo)?g.photo:""},String(g.name))+'<button class="good" type="button" data-good="'+esc(g.composition)+'" data-gshape="'+esc(sh)+'"'+srcCode("b",b,g)+'><span class="g ph">'+(bpic(g.photo)?'<img src="'+esc(g.photo)+'" alt="" loading="lazy" decoding="async">':face({composition:g.composition,category:g.category,name:g.name}))+'</span><b>'+esc(g.name)+'</b></button><p class="small">'+T('According to the brand: {0}',esc(g.composition))+shareLine(g.composition)+(u?'<br>'+away(u,T('See it on the brand website')):'')+'</p></div>'}).join("")+'</div></section>'}).join("")
    +(l.some(function(g){return bpic(g.photo)})&&filled(b.credit)?'<p class="small pad credit">'+bcredit(b.credit)+' '+T('Photos were cropped and made smaller for the app.')+'</p>':'')+takedown()
@@ -734,7 +734,7 @@ function realCredits(l){var seen=[];return l.filter(function(x){if(seen.indexOf(
 /* Shops screen: with a chip chosen, the garments that match, from every shop and brand on this computer. */
 function finds(){if(!LOCAL.length&&!BRANDS.length)return"";var all=realOnes(),bar=chipBar(all.map(function(x){return x.g}));if(!bar)return"";
   var l=(state.ct||state.cf)?all.filter(function(x){return chipOk(x.g)}):[];
-  return'<section class="finds" aria-labelledby="fdT"><h2 id="fdT" class="exh">'+T('Find a garment')+'</h2>'+bar.replace(' pad"','"')+(state.ct||state.cf?'<p class="small" role="status">'+(l.length===1?T('1 garment'):T('{0} garments',String(l.length)))+'. '+T('Compositions according to each shop or brand. Hilo did not check them.')+' '+T('Hilo is not linked to these shops or brands.')+(l.length?'':' '+T('No garment matches both choices.'))+'</p>'+(l.length?'':clearChips(true))+'<div class="goods wares">'+l.map(realCard).join("")+'</div>'+realCredits(l):'')+'</section>'}
+  return'<section class="finds" aria-labelledby="fdT"><h2 id="fdT" class="exh">'+T('Find a garment')+'</h2>'+bar.replace(' pad"','"')+(state.ct||state.cf?'<p class="small" role="status">'+(l.length===1?T('1 garment'):T('{0} garments',String(l.length)))+'. '+T('Compositions according to each shop or brand. Cotla did not check them.')+' '+T('Cotla is not linked to these shops or brands.')+(l.length?'':' '+T('No garment matches both choices.'))+'</p>'+(l.length?'':clearChips(true))+'<div class="goods wares">'+l.map(realCard).join("")+'</div>'+realCredits(l):'')+'</section>'}
 var WANT={tee:"T-shirts",polo:"Shirts and blouses",sweater:"Sweaters and cardigans",trousers:"Trousers and shorts"};
 function similar(r){
   if(!LOCAL.length&&!BRANDS.length)return"";var s=SH.share(r);if(!s.ok||s.p>=50)return"";
@@ -744,30 +744,30 @@ function similar(r){
   pool.forEach(function(x){if(pick.length<3&&used.indexOf(x.o)<0){pick.push(x);used.push(x.o)}});
   pool.forEach(function(x){if(pick.length<3&&pick.indexOf(x)<0)pick.push(x)});
   if(!pick.length)return"";
-  return'<section class="similar" aria-labelledby="smT"><h2 id="smT">'+T('Similar garments in natural fibres')+'</h2><p class="small">'+T('The same kind of garment, made only of plant or animal fibres according to the shop or brand. Hilo did not check them, and earns nothing when you buy.')+' '+T('Hilo is not linked to these shops or brands.')+'</p><div class="goods wares">'+pick.map(realCard).join("")+'</div>'+realCredits(pick)+'</section>'}
+  return'<section class="similar" aria-labelledby="smT"><h2 id="smT">'+T('Similar garments in natural fibres')+'</h2><p class="small">'+T('The same kind of garment, made only of plant or animal fibres according to the shop or brand. Cotla did not check them, and earns nothing when you buy.')+' '+T('Cotla is not linked to these shops or brands.')+'</p><div class="goods wares">'+pick.map(realCard).join("")+'</div>'+realCredits(pick)+'</section>'}
 V.learn=function(){
-  return'<div class="title"><h1 tabindex="-1">'+T('Learn')+'</h1><p class="lede">'+T('What the words and logos on a label really promise.')+'</p></div><section class="pad plain"><h2>'+T('Certificates')+'</h2><div style="margin-top:8px">'+CERTS.map(function(c){return'<details><summary><span><b style="font-weight:600">'+c[0]+'</b><br><span class="small">'+T(c[1])+'</span></span></summary><div class="body"><h3>'+T('It covers')+'</h3><p>'+T(c[2])+'</p><h3>'+T('It does not promise')+'</h3><p>'+T(c[3])+'</p><p style="margin-top:12px"><a href="'+c[4]+'" target="_blank" rel="noopener">'+T('Read it at the source')+'</a></p></div></details>'}).join("")+'</div></section><section class="section plain faq"><h2>'+T('Often said, not quite true')+'</h2><div style="margin-top:8px">'+MYTHS.map(function(m){return'<details><summary><span>'+T(m[0])+'</span></summary><div class="body"><p>'+T(m[1])+'</p></div></details>'}).join("")+'</div></section><section class="section plain"><h2>'+T('Washing symbols')+'</h2><div style="margin-top:8px">'+C.symbols.map(function(s){return'<details><summary><span>'+esc(fact(s,"name"))+'</span></summary><div class="body"><p>'+esc(fact(s,"meaning"))+'</p></div></details>'}).join("")+'</div></section>'+guideBox()+('<section class="section plain" id="privacy"><h2>'+T('Privacy')+'</h2>'+['What Hilo keeps on this device: your language, the garments you save, your likes and your history, how many free scans you used this month, and which screens the sheep guide has shown. It stays in this browser and you can delete it at any time: in History (Clear all), with the remove buttons, with Clear all my data below, or by clearing this site\'s data in your browser.','Hilo sends nothing. A label photo is read on this device and is never kept or uploaded.','Every file of Hilo, also the label reader, comes from the same website. Like every website, its host may keep the IP addresses of visitors in its logs.'].map(function(t){return'<p class="small" style="margin-top:10px">'+T(t)+'</p>'}).join("")+cookies()+privMore()+'</section>'+aboutRes()+'<section class="section plain"><h2>'+T('Photo credits')+'</h2><p class="lede">'+T('All photos are saved in the app, so they work without internet. Each has a free licence.')+'</p><p class="small" style="margin-top:10px">'+T('Photos were cropped and made smaller for the app.')+'</p><ul style="padding-left:18px;margin:14px 0 0">'+PICS.concat(GARS,Object.keys(OR.photos).map(function(k){return OR.photos[k]})).filter(function(p,i,a){for(var j=0;j<i;j++)if(a[j].file===p.file)return false;return true}).map(function(p){return'<li class="small" style="margin-bottom:10px">'+esc(words2(p.alt)).replace(/\.?$/,". ")+credit(p)+'</li>'}).join("")+'</ul><p class="small" style="margin-top:12px">'+T('Fonts: Libre Caslon Display and Hanken Grotesk, under the SIL Open Font License 1.1. The licence texts are in the app, in the fonts folder.')+'</p></section>');
+  return'<div class="title"><h1 tabindex="-1">'+T('Learn')+'</h1><p class="lede">'+T('What the words and logos on a label really promise.')+'</p></div><section class="pad plain"><h2>'+T('Certificates')+'</h2><div style="margin-top:8px">'+CERTS.map(function(c){return'<details><summary><span><b style="font-weight:600">'+c[0]+'</b><br><span class="small">'+T(c[1])+'</span></span></summary><div class="body"><h3>'+T('It covers')+'</h3><p>'+T(c[2])+'</p><h3>'+T('It does not promise')+'</h3><p>'+T(c[3])+'</p><p style="margin-top:12px"><a href="'+c[4]+'" target="_blank" rel="noopener">'+T('Read it at the source')+'</a></p></div></details>'}).join("")+'</div></section><section class="section plain faq"><h2>'+T('Often said, not quite true')+'</h2><div style="margin-top:8px">'+MYTHS.map(function(m){return'<details><summary><span>'+T(m[0])+'</span></summary><div class="body"><p>'+T(m[1])+'</p></div></details>'}).join("")+'</div></section><section class="section plain"><h2>'+T('Washing symbols')+'</h2><div style="margin-top:8px">'+C.symbols.map(function(s){return'<details><summary><span>'+esc(fact(s,"name"))+'</span></summary><div class="body"><p>'+esc(fact(s,"meaning"))+'</p></div></details>'}).join("")+'</div></section>'+guideBox()+('<section class="section plain" id="privacy"><h2>'+T('Privacy')+'</h2>'+['What Cotla keeps on this device: your language, the garments you save, your likes and your history, how many free scans you used this month, and which screens the sheep guide has shown. It stays in this browser and you can delete it at any time: in History (Clear all), with the remove buttons, with Clear all my data below, or by clearing this site\'s data in your browser.','Cotla sends nothing. A label photo is read on this device and is never kept or uploaded.','Every file of Cotla, also the label reader, comes from the same website. Like every website, its host may keep the IP addresses of visitors in its logs.'].map(function(t){return'<p class="small" style="margin-top:10px">'+T(t)+'</p>'}).join("")+cookies()+privMore()+'</section>'+aboutRes()+'<section class="section plain"><h2>'+T('Photo credits')+'</h2><p class="lede">'+T('All photos are saved in the app, so they work without internet. Each has a free licence.')+'</p><p class="small" style="margin-top:10px">'+T('Photos were cropped and made smaller for the app.')+'</p><ul style="padding-left:18px;margin:14px 0 0">'+PICS.concat(GARS,Object.keys(OR.photos).map(function(k){return OR.photos[k]})).filter(function(p,i,a){for(var j=0;j<i;j++)if(a[j].file===p.file)return false;return true}).map(function(p){return'<li class="small" style="margin-bottom:10px">'+esc(words2(p.alt)).replace(/\.?$/,". ")+credit(p)+'</li>'}).join("")+'</ul><p class="small" style="margin-top:12px">'+T('Fonts: Libre Caslon Display and Hanken Grotesk, under the SIL Open Font License 1.1. The licence texts are in the app, in the fonts folder.')+'</p></section>');
 };
-/* hilo-47 (Legal, plan/cookie-check.md): no cookie banner, because Hilo sets no cookies and has no trackers. What it keeps on the
+/* hilo-47 (Legal, plan/cookie-check.md): no cookie banner, because Cotla sets no cookies and has no trackers. What it keeps on the
    device is only there for what the person asked for. So: one block in Learn > Privacy, and one short line the first time,
    with "Privacy" and "OK" only (no Accept or Reject, nothing to tick). The line sits in the page, above the screen, so it never
    covers Scan; after OK or Privacy it does not come back on this device (kept in the guide's own note "hilo-guide", no new stored item).
    It does not move, so "reduce motion" is kept. */
 var GHPRIV="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement";
-function cookies(){return'<h3 style="margin-top:22px">'+T('Cookies and storage on your device')+'</h3>'+['Hilo uses no cookies, no analytics, no ads and no trackers.','To work, Hilo saves a few things in your browser\'s storage on this device only: your likes, history and wardrobe, your language, whether you have seen the intro, and a copy of the app so it works offline. Your label photo is read on your device and never uploaded.','This storage is needed for features you choose to use, so we do not ask for permission. Nobody else can read it, and we do not receive it.','To delete it: use "Clear all my data" here, or clear this site\'s data in your browser settings.'].map(function(t){return'<p class="small" style="margin-top:10px">'+T(t)+'</p>'}).join("")+wipeBox()
-  +'<p class="small" style="margin-top:10px">'+T('Hilo is hosted on GitHub Pages. Like any web host, GitHub records technical data such as your IP address when the page loads.')+' '+away(GHPRIV,T('See GitHub\'s privacy statement.'))+'</p><p class="small" style="margin-top:10px">'+T('When you open a link to a shop or brand, you leave Hilo, and that site\'s own cookie rules apply.')+'</p>'}
+function cookies(){return'<h3 style="margin-top:22px">'+T('Cookies and storage on your device')+'</h3>'+['Cotla uses no cookies, no analytics, no ads and no trackers.','To work, Cotla saves a few things in your browser\'s storage on this device only: your likes, history and wardrobe, your language, whether you have seen the intro, and a copy of the app so it works offline. Your label photo is read on your device and never uploaded.','This storage is needed for features you choose to use, so we do not ask for permission. Nobody else can read it, and we do not receive it.','To delete it: use "Clear all my data" here, or clear this site\'s data in your browser settings.'].map(function(t){return'<p class="small" style="margin-top:10px">'+T(t)+'</p>'}).join("")+wipeBox()
+  +'<p class="small" style="margin-top:10px">'+T('Cotla is hosted on GitHub Pages. Like any web host, GitHub records technical data such as your IP address when the page loads.')+' '+away(GHPRIV,T('See GitHub\'s privacy statement.'))+'</p><p class="small" style="margin-top:10px">'+T('When you open a link to a shop or brand, you leave Cotla, and that site\'s own cookie rules apply.')+'</p>'}
 /* hilo-47 (Legal, plan/legal-app-check-2026-12-30.md, items 1, 2 and 5; founder via Manager, 30 December 2026): the rest of the
-   privacy notice (camera, who runs Hilo, rights and a complaint to the AEPD, why it is stored, date), the "About Hilo's results" text,
-   and the takedown line on brand and shop pages. Who runs it: only "Hilo", never a person's name. Contact: the Hilo email, approved
+   privacy notice (camera, who runs Cotla, rights and a complaint to the AEPD, why it is stored, date), the "About Cotla's results" text,
+   and the takedown line on brand and shop pages. Who runs it: only "Cotla", never a person's name. Contact: the Cotla email, approved
    by the founder; shown as plain text (no mailto link, nothing opens by itself). No imprint or legal notice page (founder). */
 var HCONTACT="healthyct0@gmail.com",PRIVDATE="2026-12-30";
 function pdate(){var d=PRIVDATE.split("-"),n=+d[2],m=+d[1]-1;return LANG==="es"?n+" de "+["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"][m]+" de "+d[0]:LANG==="fr"?n+" "+["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"][m]+" "+d[0]:n+" "+["January","February","March","April","May","June","July","August","September","October","November","December"][m]+" "+d[0]}
-function privMore(){return[['Camera.','If you allow it, Hilo uses your camera only while you scan a label. The picture is read on this device and then dropped.'],['Who runs Hilo.','Hilo. It is a test version and not yet a company. Questions, or a request about your data: {0}.'],['Your rights.','Hilo does not receive your data, so there is nothing for us to look up or delete: you control it on your device. You can still ask us anything, and you may complain to the Spanish data protection authority (AEPD, aepd.es) or the one in your country.'],['Why we store it.','Only to give you the features you use (GDPR art. 6.1.b and f). No profiling, no selling, no advertising.']].map(function(x){return'<p class="small" style="margin-top:10px"><b>'+T(x[0])+'</b> '+T(x[1],'<span class="mail">'+HCONTACT+'</span>')+'</p>'}).join("")+'<p class="small" style="margin-top:10px">'+T('Last updated: {0}.',pdate())+'</p>'}
-function aboutRes(){return'<section class="section plain" id="about-results"><h2>'+T('About Hilo\'s results')+'</h2><p class="small" style="margin-top:10px">'+T('Hilo explains what a care label and its fibres usually mean. It is general information, not a test of the garment.')+'</p><ul class="small" style="padding-left:18px;margin:10px 0 0">'+['Hilo can misread a label. Always check the label itself.','A result is not a promise of quality, durability or how a garment will wash.','Shop and brand information is shown as they publish it ("according to the shop/brand"). Hilo did not check it.','Hilo is not linked to the shops and brands shown, unless a page says so. Names and brands belong to their owners.','Hilo is free to use, as it is, and may change or stop. Nothing here limits your rights as a consumer.'].map(function(t){return'<li style="margin-bottom:6px">'+T(t)+'</li>'}).join("")+'</ul></section>'}
+function privMore(){return[['Camera.','If you allow it, Cotla uses your camera only while you scan a label. The picture is read on this device and then dropped.'],['Who runs Cotla.','Cotla. It is a test version and not yet a company. Questions, or a request about your data: {0}.'],['Your rights.','Cotla does not receive your data, so there is nothing for us to look up or delete: you control it on your device. You can still ask us anything, and you may complain to the Spanish data protection authority (AEPD, aepd.es) or the one in your country.'],['Why we store it.','Only to give you the features you use (GDPR art. 6.1.b and f). No profiling, no selling, no advertising.']].map(function(x){return'<p class="small" style="margin-top:10px"><b>'+T(x[0])+'</b> '+T(x[1],'<span class="mail">'+HCONTACT+'</span>')+'</p>'}).join("")+'<p class="small" style="margin-top:10px">'+T('Last updated: {0}.',pdate())+'</p>'}
+function aboutRes(){return'<section class="section plain" id="about-results"><h2>'+T('About Cotla\'s results')+'</h2><p class="small" style="margin-top:10px">'+T('Cotla explains what a care label and its fibres usually mean. It is general information, not a test of the garment.')+'</p><ul class="small" style="padding-left:18px;margin:10px 0 0">'+['Cotla can misread a label. Always check the label itself.','A result is not a promise of quality, durability or how a garment will wash.','Shop and brand information is shown as they publish it ("according to the shop/brand"). Cotla did not check it.','Cotla is not linked to the shops and brands shown, unless a page says so. Names and brands belong to their owners.','Cotla is free to use, as it is, and may change or stop. Nothing here limits your rights as a consumer.'].map(function(t){return'<li style="margin-bottom:6px">'+T(t)+'</li>'}).join("")+'</ul></section>'}
 function takedown(){return'<p class="small pad credit">'+T('Are you this brand or shop and want something changed or removed? Write to {0} and we will do it quickly.','<span class="mail">'+HCONTACT+'</span>')+'</p>'}
-/* hilo-47 (Manager and Legal): one "Clear all my data" button. It asks first (in the page, no pop-up), then deletes everything Hilo
+/* hilo-47 (Manager and Legal): one "Clear all my data" button. It asks first (in the page, no pop-up), then deletes everything Cotla
    keeps in this browser: local storage, IndexedDB, the offline copy (caches) and the offline helper, and reloads. */
-function wipeBox(){return state.wipeAsk?'<div class="wipe" role="group" aria-labelledby="wipeQ"><p class="small" id="wipeQ"><b>'+T('Delete everything Hilo keeps on this device?')+'</b> '+T('Your likes, history, wardrobe, settings and the offline copy go. This cannot be undone.')+'</p><span><button type="button" class="btn" data-act="wipe-yes">'+T('Yes, delete all')+'</button><button type="button" class="btn line" data-act="wipe-no">'+T('Cancel')+'</button></span></div>':'<button type="button" class="btn line wipebtn" data-act="wipe">'+T('Clear all my data')+'</button>'}
+function wipeBox(){return state.wipeAsk?'<div class="wipe" role="group" aria-labelledby="wipeQ"><p class="small" id="wipeQ"><b>'+T('Delete everything Cotla keeps on this device?')+'</b> '+T('Your likes, history, wardrobe, settings and the offline copy go. This cannot be undone.')+'</p><span><button type="button" class="btn" data-act="wipe-yes">'+T('Yes, delete all')+'</button><button type="button" class="btn line" data-act="wipe-no">'+T('Cancel')+'</button></span></div>':'<button type="button" class="btn line wipebtn" data-act="wipe">'+T('Clear all my data')+'</button>'}
 function wipeAll(){var jobs=[];try{localStorage.clear()}catch(e){}try{sessionStorage.clear()}catch(e){}
   try{if(window.indexedDB&&indexedDB.databases)jobs.push(indexedDB.databases().then(function(l){return Promise.all(l.map(function(d){return new Promise(function(ok){var r=indexedDB.deleteDatabase(d.name);r.onsuccess=r.onerror=r.onblocked=function(){ok()}})}))}).catch(function(){}))}catch(e){}
   try{if(window.caches)jobs.push(caches.keys().then(function(k){return Promise.all(k.map(function(n){return caches.delete(n)}))}).catch(function(){}))}catch(e){}
@@ -775,15 +775,15 @@ function wipeAll(){var jobs=[];try{localStorage.clear()}catch(e){}try{sessionSto
   var done=function(){location.reload()};Promise.all(jobs).then(done,done)}
 var noteOff=gRead().note;
 function noteSeen(){noteOff=true;var o=gRead();o.note=true;gWrite(o)}
-function cnote(){return noteOff?"":'<aside class="cnote" role="note"><p>'+T('Hilo saves your likes, history and settings only on this device. No cookies, no tracking.')+'</p><span><button type="button" class="textlink" data-act="cpriv">'+T('Privacy')+'</button><button type="button" class="btn line" data-act="cok">'+T('OK')+'</button></span></aside>'}
+function cnote(){return noteOff?"":'<aside class="cnote" role="note"><p>'+T('Cotla saves your likes, history and settings only on this device. No cookies, no tracking.')+'</p><span><button type="button" class="textlink" data-act="cpriv">'+T('Privacy')+'</button><button type="button" class="btn line" data-act="cok">'+T('OK')+'</button></span></aside>'}
 /* hilo-19: "Liked" (was "Saved"). Products and fabrics with a heart, then the garments saved from a label.
-   Hilo sells nothing: a liked product only links to the shop's own page. */
+   Cotla sells nothing: a liked product only links to the shop's own page. */
 function seg(on){return'<div class="seg pad" role="group" aria-label="'+T('Liked and history')+'"><button type="button" data-go="saved" aria-pressed="'+(on==="saved")+'">'+T('Liked')+'</button><button type="button" data-go="history" aria-pressed="'+(on==="history")+'">'+T('History')+'</button></div>'}
 V.saved=function(){
   var p=LIKES.filter(function(x){return x.k==="p"}),f=LIKES.filter(function(x){return x.k==="f"});
   return'<div class="title"><h1 tabindex="-1">'+T('Liked')+'</h1><p class="lede">'+T('What you liked, and the garments you saved. Only on this device.')+'</p></div>'+seg("saved")+
   (LIKES.length?"":'<p class="pad small" style="margin-top:18px">'+T('Tap the heart on a product or a fabric to keep it here.')+'</p>')+
-  (p.length?'<section class="section"><h2>'+T('Products')+'</h2><p class="small" style="margin-top:8px">'+T('You cannot buy in Hilo. Each product links to the shop.')+'</p><div class="goods liked" style="margin-top:18px">'+p.map(likedProduct).join("")+'</div></section>':"")+
+  (p.length?'<section class="section"><h2>'+T('Products')+'</h2><p class="small" style="margin-top:8px">'+T('You cannot buy in Cotla. Each product links to the shop.')+'</p><div class="goods liked" style="margin-top:18px">'+p.map(likedProduct).join("")+'</div></section>':"")+
   (f.length?'<section class="section"><h2>'+T('Fabrics')+'</h2><div style="margin-top:8px">'+f.map(likedFabric).join("")+'</div></section>':"")+
   wardrobe();
 };
@@ -794,20 +794,20 @@ function shortCred(t,c,owner){var m=/, from ([\w.-]+\.[a-z]{2,}), read on /i.exe
   return m?T("Photo: {0}",esc(owner)+", "+esc(m[1])):(t==="b"?bcredit(c):esc(LANG==="fr"&&FRL.frCredit&&FRL.frCredit(c)||c))}
 function likedProduct(x){var r=read(x.comp),sh=SHAPES.some(function(s){return s[0]===x.shape})?x.shape:"sweater",b=x.t==="b",o=ownerOf(x.t,x.shop),c=o&&filled(o.credit)?String(o.credit):"",ph=c&&(b?bpic(x.photo):own(x.photo));
   var eg=!ph&&r.ok&&look(r,sh);
-  return'<div>'+heart(x,x.name)+'<span class="g ph">'+(ph?'<img src="'+esc(x.photo)+'" alt="" loading="lazy" decoding="async">':eg?gtile(eg):"")+'</span><b class="gname">'+esc(x.name)+'</b><p class="small">'+esc(x.shop)+'<br>'+T(b?'According to the brand: {0}':'According to the shop: {0}',esc(x.comp))+(b?'<br>'+T('Hilo is not linked to this brand.'):'')+(x.link?'<br>'+away(plainLink(x.link)||x.link,T(b?'See it on the brand website':'See it at the shop')):'')+'</p>'+(ph?'<p class="small credit tcred">'+shortCred(x.t,c,x.shop)+'</p>':eg?'<p class="small credit tcred">'+exTag(eg)+'. '+gcred(eg.g)+'</p>':'')+'</div>'}
+  return'<div>'+heart(x,x.name)+'<span class="g ph">'+(ph?'<img src="'+esc(x.photo)+'" alt="" loading="lazy" decoding="async">':eg?gtile(eg):"")+'</span><b class="gname">'+esc(x.name)+'</b><p class="small">'+esc(x.shop)+'<br>'+T(b?'According to the brand: {0}':'According to the shop: {0}',esc(x.comp))+(b?'<br>'+T('Cotla is not linked to this brand.'):'')+(x.link?'<br>'+away(plainLink(x.link)||x.link,T(b?'See it on the brand website':'See it at the shop')):'')+'</p>'+(ph?'<p class="small credit tcred">'+shortCred(x.t,c,x.shop)+'</p>':eg?'<p class="small credit tcred">'+exTag(eg)+'. '+gcred(eg.g)+'</p>':'')+'</div>'}
 function likedFabric(x){var f=fabricById(x.id),n=fact(f,"name");
   return'<div class="frow"><button type="button" class="fgo" data-fabric="'+esc(f.id)+'">'+fthumb(f.id,f.type,THREAD[f.id]||COL[f.type][0])+'<span><b style="font-weight:600">'+esc(n)+'</b><br><span class="small">'+T(KIND[f.type])+'</span></span></button>'+heart(x,n)+'</div>'}
 /* hilo-19: History. Label scans, typed labels and searches, newest first. Tap one to open it again. */
 V.history=function(){
   return'<div class="title"><h1 tabindex="-1">'+T('History')+'</h1><p class="lede">'+T('Your label scans and searches, newest first.')+'</p></div>'+seg("history")+
-  '<div class="pad"><p class="small" style="margin-top:18px">'+T('Kept only on this device and never sent. Hilo keeps the words, never the photo, and only the last {0}.',String(MAXH))+'</p>'+
+  '<div class="pad"><p class="small" style="margin-top:18px">'+T('Kept only on this device and never sent. Cotla keeps the words, never the photo, and only the last {0}.',String(MAXH))+'</p>'+
   (PAST.length?'<ol class="past">'+PAST.map(pastRow).join("")+'</ol><button class="textlink" type="button" data-act="clearpast">'+T('Clear all')+'</button>':pics("history").slice(0,1).map(function(p){return pic(p,"hpic")}).join("")+'<p class="lede" style="margin:18px 0 22px">'+T('Nothing here yet. Scan a label or search, and it shows up here.')+'</p><button class="btn" type="button" data-go="scan">'+T('Scan a label')+'</button>')+'</div>';
 };
 function when(t){var d=new Date(t);try{var s=d.toLocaleString(({es:"es-ES",fr:"fr-FR"})[LANG]||"en-GB",{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"});return LANG==="fr"&&d.getDate()===1?s.replace(/^1(?!\d)/,"1er"):s}catch(e){return d.toISOString().slice(0,16).replace("T"," ")}}
 function pastRow(h,i){
   var w=h.q?"“"+h.q+"”":cap(shown(h)),k=h.k==="scan"?T('Scanned label'):h.k==="typed"?T('Typed label'):h.k==="fabrics"?T('Search in Fabrics'):T('Search in Shops');
   return'<li><button type="button" class="open" data-past="'+esc(h.id)+'"><span class="small"><b>'+k+'</b> · <time datetime="'+new Date(h.t).toISOString()+'">'+esc(when(h.t))+'</time></span><span class="what">'+esc(w)+'</span>'+
-  (h.unsure?'<span class="small">'+T('Hilo was not sure when it read this photo. You checked the words.')+'</span>':'')+
+  (h.unsure?'<span class="small">'+T('Cotla was not sure when it read this photo. You checked the words.')+'</span>':'')+
   (Array.isArray(h.could)?h.could.filter(function(c){return Array.isArray(c)&&str(c[0],40)&&Array.isArray(c[1])}).map(function(c){return'<span class="small">'+T('Could be:')+' '+esc(guessNames(c[1]))+' '+T('(a guess for {0}, not what the label says)',esc(c[0]))+'</span>'}).join(""):'')+
   '</button><button type="button" class="del" data-unpast="'+esc(h.id)+'" aria-label="'+esc(T('Delete: {0}, {1} ({2} of {3})',w.split("\n")[0],when(h.t),String(i+1),String(PAST.length)))+'">'+T('Delete')+'</button></li>'}
 function wardrobe(){
@@ -872,7 +872,7 @@ function picture(){
     cap2.forEach(function(p){var w="",b=p[1];p[0].split(" ").forEach(function(v){if(w&&x.measureText(w+" "+v).width>940){cl.push([w,b]);w=v}else w=w?w+" "+v:v});if(w)cl.push([w,b])});
     cl=cl.slice(0,7);var bh=Math.max(420,775-cl.length*lh-14);
     x.fillStyle="#FAF9F6";x.fillRect(0,0,1080,1350);x.fillStyle="#14203A";x.fillRect(0,0,1080,150);x.fillStyle="#A98545";x.fillRect(0,150,1080,3);
-    x.textAlign="center";x.fillStyle="#fff";x.font="64px Caslon, Georgia, serif";x.fillText("H  I  L  O",540,97);
+    x.textAlign="center";x.fillStyle="#fff";x.font="64px Caslon, Georgia, serif";x.fillText("C  O  T  L  A",540,97);
     var k=Math.min(760/i.naturalWidth,bh/i.naturalHeight),dw=i.naturalWidth*k,dh=i.naturalHeight*k;x.drawImage(i,160+(760-dw)/2,190+(bh-dh)/2,dw,dh);
     x.fillStyle="#3C3530";cl.forEach(function(l,n){x.font=(l[1]?"600 ":"")+"25px 'Hanken Grotesk', Arial, sans-serif";x.fillText(l[0],540,190+bh+14+24+n*lh,1000)});
     var at=90;r.list.forEach(function(f){var w=f.p/r.total*900;x.fillStyle=f.c;x.fillRect(at,1030,w+1,34);at+=w});
@@ -882,9 +882,9 @@ function picture(){
     do{size-=2;x.font=size+"px Caslon, Georgia, serif";lines=[];full(r).split("\n").forEach(function(p){lines.push("");cap(p).replace(/, /g,",\n").split("\n").forEach(function(w){if(lines[lines.length-1]&&x.measureText(lines[lines.length-1]+w).width>940)lines.push("");lines[lines.length-1]+=w+" "})})}while(size>16&&(lines.length*size*1.18>230||lines.some(function(l){return x.measureText(l.trim()).width>1000})));
     lines.forEach(function(l,n){x.fillText(l.trim(),540,1084+size+n*size*1.18,1000)});
     c.toBlob(function(b){
-      var f;try{f=new File([b],"hilo-garment.png",{type:"image/png"})}catch(e){}
+      var f;try{f=new File([b],"cotla-garment.png",{type:"image/png"})}catch(e){}
       if(f&&navigator.canShare&&navigator.canShare({files:[f]})&&navigator.maxTouchPoints)return navigator.share({files:[f]}).catch(function(){});
-      var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="hilo-garment.png";a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},5000);toast(T("Picture saved to your downloads"));
+      var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="cotla-garment.png";a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},5000);toast(T("Picture saved to your downloads"));
     },"image/png");
   };
   i.src=ph.currentSrc||ph.src;
@@ -982,7 +982,7 @@ document.addEventListener("click",function(e){
     if(i<0){state.item.id=Date.now().toString(36);state.saved.unshift(state.item)}
     else{state.saved.splice(i,1);state.item.id=""}
     ok=store();draw();$('[data-act="save"]').focus({preventScroll:true});
-    toast(T(!ok?"Saved until you close Hilo. This browser does not let us keep it.":i<0?"Saved to your wardrobe":"Removed from your wardrobe"));
+    toast(T(!ok?"Saved until you close Cotla. This browser does not let us keep it.":i<0?"Saved to your wardrobe":"Removed from your wardrobe"));
   }
   if(d.act==="tocompare"){var t=full(state.result);state.cmpSrc=state.item.src||null;state.cmp=[t,state.cmp[1]===t?local("100% linen"):state.cmp[1]];go("compare")}
   if(d.shop){state.shop=+d.shop;go("shop")}
@@ -997,7 +997,7 @@ document.addEventListener("submit",function(e){
   e.preventDefault();
   if(e.target.id==="cmp"){state.cmp=[$("#ca").value,$("#cb").value];return draw()}
   if(e.target.id==="typed"){state.draft=$("#words").value;var r=read(state.draft),c=state.check,sc=!!(c&&c.found);if(r.ok){if(sc&&!c.counted){c.counted=true;countScan()}addPast({k:sc?"scan":"typed",text:r.text,shape:state.shape,parts:snapshot(r),unsure:sc&&!!(c.guess||!c.sure),could:coulds(r)});return open({text:r.text,shape:state.shape,scan:sc})}
-    $("#problem").innerHTML='<p class="note">'+esc(OPEN.test(state.draft)?T("Look at your label and type the number in place of each ?. Hilo does not guess it."):problem(r))+'</p>'+(!OPEN.test(state.draft)&&r.bad&&r.bad.list.length&&!r.bad.loose&&r.bad.total!==100?couldTotal(r.bad.total):"");$("#words").focus()}
+    $("#problem").innerHTML='<p class="note">'+esc(OPEN.test(state.draft)?T("Look at your label and type the number in place of each ?. Cotla does not guess it."):problem(r))+'</p>'+(!OPEN.test(state.draft)&&r.bad&&r.bad.list.length&&!r.bad.loose&&r.bad.total!==100?couldTotal(r.bad.total):"");$("#words").focus()}
 });
 document.addEventListener("input",function(e){if(e.target.id==="words")state.draft=e.target.value;if(e.target.id==="ca")state.cmp[0]=e.target.value;if(e.target.id==="cb")state.cmp[1]=e.target.value;if(e.target.id==="name"){state.item.name=e.target.value.trim();keep()}if(e.target.id==="fq"){state.fq=e.target.value;state.fopen="";$("#flist").innerHTML=fabricList()}if(e.target.id==="q"){state.q=e.target.value;var h=document.createElement("div");h.innerHTML=V.shops();$("#tiles").innerHTML=$("#tiles",h).innerHTML}});
 document.addEventListener("change",function(e){if(e.target.id==="fq"||e.target.id==="q"){var q=e.target.value.trim();if(q.length>1)addPast({k:e.target.id==="fq"?"fabrics":"shops",q:q.slice(0,60)})}if(e.target.id==="photo"&&e.target.files[0]){stopCamera();take(URL.createObjectURL(e.target.files[0]))}});
@@ -1028,7 +1028,7 @@ try{history.replaceState(null,"",location.pathname+location.search+(start?"#"+st
 var kept="en";try{kept=localStorage.getItem("hilo-lang")||"en"}catch(e){}
 var ql=/[?&]lang=(es|fr)\b/.exec(location.search);if(ql)kept=ql[1];
 setLang(kept);state.cmp=state.cmp.map(local);
-/* hilo-46 (Manager): Scan is the obvious first action. The very first time Hilo opens on a device it starts on the Scan screen
+/* hilo-46 (Manager): Scan is the obvious first action. The very first time Cotla opens on a device it starts on the Scan screen
    (the camera opens only when you tap). Every later open starts at Home, as before. Remembered in the sheep guide's own note
    on this device (no new stored item). */
 var firstOpen=false;try{firstOpen=localStorage.getItem("hilo-guide")===null}catch(e){}
@@ -1042,7 +1042,7 @@ if("serviceWorker"in navigator&&/^https?:$/.test(location.protocol))(function(){
   /* hilo-77 (Tester LOW 3): Home has just been drawn (draw() above), so the offline copy is started now and asked
      to keep the photos as soon as it is ready (was: after the page load event plus 4 s). */
   function warm(){sw.ready.then(function(r){if(r.active)r.active.postMessage("warm")}).catch(function(){})}
-  function keepCopy(){sw.register("sw.js").then(warm).catch(function(e){if(waits.length)setTimeout(keepCopy,waits.shift());else console.warn("Hilo will not open offline here.",e)})}
+  function keepCopy(){sw.register("sw.js").then(warm).catch(function(e){if(waits.length)setTimeout(keepCopy,waits.shift());else console.warn("Cotla will not open offline here.",e)})}
   /* hilo-77 (Tester LOW 1): when a new version takes over this page (not the first install), reload once so the
      person sees it after one reload. Guards, so it can never loop and never interrupts someone using the app:
      at most once per page, only in its first 15 s or while it is hidden, and after that reload the new version

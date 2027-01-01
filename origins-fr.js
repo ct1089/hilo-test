@@ -1,4 +1,4 @@
-/* Hilo: French for origins.js ("En savoir plus : d'où elle vient") and for the photo alt texts in photos.js.
+/* Cotla: French for origins.js ("En savoir plus : d'où elle vient") and for the photo alt texts in photos.js.
    Written 16 December 2026 by Fabric and content. Source: Coder's hilo-39 app/origins.js and app/photos.js (EN text).
    texts: same ids and fields as HILO_ORIGINS.texts[id].en (where/how/good, or text). The src lists stay as they are
    (they are names of sources and links). photos: alt text by photo id, for HILO_ORIGINS.photos.

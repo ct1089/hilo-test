@@ -11,18 +11,18 @@ cashmere:"caxemira|kaszmir|caxemir|cachemira reciclada|cachemire|kaschmir|kasjmi
 /* JavaScript sees letters such as "å" as the end of a word, so each name ends at "no letter". */
 var PARTS=[["Lining",/^(lining|binnenmateriaal|binnenstof|voering|forro|doublure|futter|fodera|foder|fôr|fór|vuori|pierwsza podszewka|druga podszewka|podszewka)(?![a-zà-ÿł])/],["Outer fabric",/^(outer fabric|buitenmateriaal|outer|outside|shell|main fabric|main|buitenstof|bovenstof|buitenkant|stof|exterior|tela principal|tejido principal|tela exterior|tejido exterior|parte exterior|capa exterior|cara exterior|tissu extérieur|tessuto esterno|tessuto principale|tecido principal|materiał pierwszy|materiał główny|materiał zasadniczy|wierzch|obermaterial|hauptmaterial|extérieur|tissu principal|oberstoff|esterno|yttertyg|ytterstoff|yderstof|päällinen|päämateriaali|päällikangas)(?![a-zà-ÿł])/],["Filling",/^(filling|padding|fill|vulling|relleno|garnissage|füllung|imbottitura|fyllning|vaddering|stoppning|fyld|fyll|toppaus|täyte|wattierung|pierwsza wyściółka|wyściółka|wypełnienie)(?![a-zà-ÿł])/],["Rib",/^(rib|ribbing|canalé|canale)(?![a-zà-ÿł])/],["Trim",/^(trim|ribete|cuffs?|collar|boord|kraag|manchet|puños?|kragen|manschetten?|bündchen|polsini|colletto|col)\b/],["Waistband",/^(waist ?band|elastic waist|elasticated waist|waist|cinturilla|cintura elástica|cintura|tailleband|taille|ceinture|bund|cintura elastica)\b/],["Other part",/^(other part|otra parte)\b/],["Sleeves",/^(sleeves?|mouwen|mouw|mangas?|manica|maniche|manches?|ärmel|rękawy?)\b/],
 ["Pocket",/^(pocketing|pockets?|zakvoering|zakken|zak|bolsillos?|poches?|taschenbeutel|taschenfutter|taschen?|tasche|tasca|tasche)\b/],["Body",/^(body|cuerpo|corps|corpo)\b/],["Hood",/^(hood|capuchon|capucha|capuche|kapuze|cappuccio|capuz|kaptur)\b/],["Front",/^(front|voorkant|delantero|devant|vorderteil)\b/],["Back",/^(back|achterkant|espalda|rückenteil|dietro|costas)\b/],["Sequins",/^(sequins?|pailletten|paillettes?|lentejuelas?|lentejuela)\b/]];
-var SAY={rayon:"Rayon is a group name. It can be viscose, modal or another fibre, so Hilo shows it as not known. Does the label also say viscose or modal? Then type that word instead.",
-tencel:"Tencel is a brand name. There is Tencel lyocell and Tencel modal, so Hilo shows it as not known. Does the label also say lyocell or modal? Then type that word instead.",
+var SAY={rayon:"Rayon is a group name. It can be viscose, modal or another fibre, so Cotla shows it as not known. Does the label also say viscose or modal? Then type that word instead.",
+tencel:"Tencel is a brand name. There is Tencel lyocell and Tencel modal, so Cotla shows it as not known. Does the label also say lyocell or modal? Then type that word instead.",
 recycled:"The label says recycled. That is about where the material came from. It does not change the kind of fibre.",
 except:"The label leaves out a part, such as the trim. It does not say here what that part is made of."};
-/* Words that are no fibre, or a claim that Hilo cannot check. Hilo never guesses a fibre for them. */
-SAY.claim="The label names a certificate or a claim, such as RWS. Hilo cannot check it, so it is shown as written and is not a checked certificate.";
-SAY.other="Other fibres are small amounts that the label does not name. Hilo cannot say what they are.";
-SAY.down="Down and feathers are a filling from birds, not a fibre in Hilo's list. Hilo shows them as not known.";
-SAY.leather="Leather and fur are not textile fibres. Hilo shows them as not known.";
+/* Words that are no fibre, or a claim that Cotla cannot check. Cotla never guesses a fibre for them. */
+SAY.claim="The label names a certificate or a claim, such as RWS. Cotla cannot check it, so it is shown as written and is not a checked certificate.";
+SAY.other="Other fibres are small amounts that the label does not name. Cotla cannot say what they are.";
+SAY.down="Down and feathers are a filling from birds, not a fibre in Cotla's list. Cotla shows them as not known.";
+SAY.leather="Leather and fur are not textile fibres. Cotla shows them as not known.";
 SAY.lace="Lace is a way of making fabric, not a fibre. Look for the fibre names of the lace.";
-SAY.coating="This is a leather look-alike: a plastic coating, often polyurethane (PU), on a fabric. It is not real leather, and Hilo shows it as not known.";
-SAY.pvc="PVC is a plastic (polyvinyl chloride). It is not in Hilo's list of fibres, so Hilo shows it as not known.";
+SAY.coating="This is a leather look-alike: a plastic coating, often polyurethane (PU), on a fabric. It is not real leather, and Cotla shows it as not known.";
+SAY.pvc="PVC is a plastic (polyvinyl chloride). It is not in Cotla's list of fibres, so Cotla shows it as not known.";
 SAY.crystal="Crystal is a decoration, not a textile fibre.";
 SAY.trade="This looks like a brand or product name, not a fibre name. Look for the fibre name next to it.";
 /* Extra words next to a fibre name that do not change the fibre: where it grew, a claim, or a brand name.
@@ -77,7 +77,7 @@ Object.keys(MORE).forEach(function(id){if(BY[id])MORE[id].split("|").forEach(fun
 /* "acetato de etileno y vinilo" (EVA) and "tereftalato de polietileno" (PET) are plastics with a fibre name inside.
    A photo can break them over two lines. They become one short word that is no fibre, so "acetato" alone is never read. */
 function plastic(s){return String(s).replace(/acetat[oe]\s+(?:de\s+)?(?:etileno|ethylene)\s*(?:(?:y|and|e|-)\s*)?(?:vinil[o0]?|vinyl)/gi,"EVA").replace(/(?:etileno|ethylene)[\s-]*(?:(?:y|and)\s+)?(?:vinil[o0]?|vinyl)[\s-]*(?:de\s+)?acetat[oe]/gi,"EVA").replace(/(?:tereftalato|terephthalate)\s+(?:de\s+)?(?:polietileno|polyethylene)/gi,"PET").replace(/(?:polyethylene|polietileno)\s+(?:terephthalate|tereftalato)/gi,"PET")}
-/* Words before the number that are only a claim, such as "certificado GOTS 100% algodón". Hilo keeps them, but cannot check them. */
+/* Words before the number that are only a claim, such as "certificado GOTS 100% algodón". Cotla keeps them, but cannot check them. */
 function claimy(s){var w=bits(norm(s).replace(/[^a-zà-ÿł\- ]+/g," ").replace(/\s+/g," ").trim());return!!w[0]&&w.some(function(x){return CLAIM.test(x)})&&w.every(function(x){return CLAIM.test(x)||LINK.test(x)||/^(organic|org[aá]nic[oa]s?|bio|biol[oó]gic[oa]s?)$/.test(x)})}function num(n){return String(Math.round(n*100)/100)}
 function short(n){return n.replace(/ \(.*/,"")}
 /* Is this the start of a new part, such as Lining? Gives its name and the words after it. */
@@ -91,7 +91,7 @@ function part(l){
   s=s.replace(/^(van|de|del|of|aus|di|en)\s+(?=\d)/,"");/* "lining van 100% polyester" */
   return{name:name,rest:s};
 }
-/* "Yoke: 100% cotton": a part that Hilo does not know keeps the name that is written there. */
+/* "Yoke: 100% cotton": a part that Cotla does not know keeps the name that is written there. */
 function other(l){
   var m=/^\s*([a-zà-ÿł][a-zà-ÿłąćęńóśźż '\/()-]*?)\s*:\s*(?:([a-zà-ÿł][a-zà-ÿłąćęńóśźż '()-]{0,30}?)\s*:\s*)?(?=\d+(?:[.,]\d+)?\s*%\s*[a-zà-ÿł]|$)/i.exec(l);if(!m||m[1].length>40||known(m[1])||m[2]&&known(m[2]))return null;
   var plain=PLAIN.test(norm(m[1]));
@@ -260,11 +260,11 @@ function read(text){
   return main;
 }
 
-/* "100% CAMEL WOOL" is not plain wool. These animals are not in the list of Hilo, so their hair or wool stays "not known". */
+/* "100% CAMEL WOOL" is not plain wool. These animals are not in the list of Cotla, so their hair or wool stays "not known". */
 var ANIMAL=/^(camels?|camellos?|chameau|kamel|kameel|cammello|dromedar[a-z]*|yaks?|yack|vicu[nñ]as?|vigogne|vikunja|vigogna|guanac[oa]s?|huarizo|angora|rabbits?|conejo|lapin|kaninchen|konijn|coniglio|hares?|liebre|goats?|cabra|ch[eè]vre|ziegen?|geit|geiten|capra|kashgora|cashgora|possum|opossum|qiviut|qiviuq|musk|muskox|ox|bison|bisonte|buffalo|b[uú]falo|minks?|vis[oó]n|beaver|castor|biber|otter|nutria|reindeer|deer|ciervo|horse|caballo|cow|vaca|dogs?|perro|rock|mineral|glass|steel|acero|vidrio|soy|soya|soja|vegan|vegana?|plant|cactus|milk|leche|corn|paper|pineapple|piña|bamboo|bamb[uú]|spider|sea)$/;
 /* Words that may stand next to wool, silk or cotton without changing the fibre. */
 var PLAINLY=/^(lambs?|lamm|sheeps?|oveja|cordero|agneau|shetland|lana|wool|wolle?|laine|cotton|katoen|coton|algod[oó]n|baumwolle|cotone|silk|seda|zijde|soie|seide|seta|extrafine|fine|percent|pct|only|solo|con|with|mit|avec|com|met|per|for|from|the|der|die|das|del|los|las)$/;
-/* The word next to a plain fibre name: -1 when it names another animal or plant, 0 when Hilo does not know it, 1 when it is fine. */
+/* The word next to a plain fibre name: -1 when it names another animal or plant, 0 when Cotla does not know it, 1 when it is fine. */
 function beside(w,i,n){
   var a=w[i-1]||"",b=w[i+n]||"",c=w[i+n+1]||"",o=1;
   function animal(x){return ANIMAL.test(x)||x.length>4&&["camel","vicuna","vicugna","guanaco","angora","rabbit","camello","conejo","chameau"].some(function(y){return diff(x,y)<2})}
@@ -313,7 +313,7 @@ function find(seg){
   w.forEach(function(x){if(x.length<5)return;Object.keys(NAMES).forEach(function(nm){if(nm.length<5||nm.indexOf(" ")>-1||EXACT[nm])return;var d=diff(x,nm),max=nm.length>=8?2:1;if(d<=max&&d<score){best=NAMES[nm];score=d}})});
   return best;
 }
-/* "100% XYZ WOOL": Hilo does not know the word before wool, so this is never certain. */
+/* "100% XYZ WOOL": Cotla does not know the word before wool, so this is never certain. */
 function odd(seg){
   var w=norm(seg).replace(/0/g,"o").replace(/[^a-zà-ÿł\- ]/g," ").split(/\s+/).filter(Boolean),i=w.findIndex(function(x){return NAMES[x]});
   return i>0&&/^(wool|silk|cotton)$/.test(NAMES[w[i]].id)&&beside(w,i,1)<1;
@@ -395,7 +395,7 @@ function clean(text){
   var found=0,sure=!guess&&blocks.length>0&&tokens.every(function(x){return x.f&&!x.o});
   var lines=blocks.map(function(b,i){if(b.sum!==100||b.open)sure=false;var h=b.h||(i?"Other part":"");return(h?h+": ":"")+b.l.map(function(x){if(x.f)found++;else sure=false;return(x.p===null?"?":num(x.p))+"% "+(x.f?word(x):"?")}).join(", ")});
   if(!sure&&!blocks.some(function(b){return b.open||b.sum>=50&&b.sum<=110}))return{text:"",found:0,sure:false,other:other,words:words,not:not,leaves:gone};
-  /* Two nameless parts with different fabrics: Hilo does not know which one is the outside. */
+  /* Two nameless parts with different fabrics: Cotla does not know which one is the outside. */
   if(blocks.length>1&&blocks.filter(function(b){return!b.h}).length>1)sure=false;
   return{words:words,not:not,leaves:gone,heads:heads(t),blocks:blocks.length,seen:tokens.filter(function(x){return x.f&&x.near}).map(function(x){return{id:family(x.f),p:x.p}}),text:lines.join("\n"),found:found,sure:sure,guess:guess&&found>0,other:other};
 }
@@ -434,7 +434,7 @@ function tally(l){
     if(full.length&&within(e.c,best.c))return;
     if(e.n>best.n||e.n===best.n&&e.c.found>best.c.found)best=e;
   });
-  /* Mostly names that Hilo does not know: that is noise, not a label. */
+  /* Mostly names that Cotla does not know: that is noise, not a label. */
   if(best&&!best.c.sure&&(best.c.text.match(/% \?/g)||[]).length>best.c.found)best=null;
   if(best){
     if(!best.c.sure&&!(best.c.blocks>1&&/: /.test(best.c.text))){var j=join(l,W);if(j){if(other)j.guess=j.other=true;return j}}

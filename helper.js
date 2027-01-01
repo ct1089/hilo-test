@@ -1,5 +1,5 @@
-/* The sheep helper (hilo-34), above the tab bar: "Ask the sheep". Fixed answers (sheep-faq.js), no AI, no internet.
-   "Hide the sheep" hides her; Learn brings her back. Reduce motion: still. Not in a frame unless ?sheep=1. */
+/* The sheep helper (hilo-34) above the tabs: "Ask the sheep". Fixed answers (sheep-faq.js), no AI, no internet.
+   "Hide the sheep" hides her; Learn brings her back. Reduce motion: still. Framed only with ?sheep=1. */
 (function () {
   "use strict";
   if (typeof document === "undefined" || !document.body || !window.HiloSheep || !window.HILO_GUIDE_STORE || !window.HILO_FAQ) return;
@@ -9,7 +9,7 @@
   if (framed && !ask) return;
   var S = window.HILO_GUIDE_STORE, FAQ = window.HILO_FAQ, FALL = FAQ[FAQ.length - 1];
   var CHIPS = ["use-scan", "use-privacy", "label-percent", "fibre-types", "fibre-polyester-plastic"];
-  var SCREEN = { home: "Home", scan: "Scan a label", type: "Type it in", compare: "Compare", fabrics: "Fabrics", shops: "Shops", learn: "Learn", pro: "Hilo Pro", saved: "Liked", history: "History", howshare: "How we work this out" };
+  var SCREEN = { home: "Home", scan: "Scan a label", type: "Type it in", compare: "Compare", fabrics: "Fabrics", shops: "Shops", learn: "Learn", pro: "Cotla Pro", saved: "Liked", history: "History", howshare: "How we work this out" };
   function es() { return D.documentElement.lang; }
   function T(s) { var u = { es: window.HILO_ES, fr: window.HILO_FR }[es()]; return u && u.ui[s] || s; }
   function L(o) { return o[es()] || o.en; }
@@ -95,7 +95,7 @@
     last = e;
     var go = "", l = e.link || "";
     if (/^fibre:/.test(l)) go = '<button type="button" class="textlink" data-fabric="' + esc(l.slice(6)) + '">' + T("Read about this fibre") + "</button>";
-    else if (SCREEN[l]) go = '<button type="button" class="textlink" data-go="' + l + '">' + T("Go to: {0}").replace("{0}", T(SCREEN[l])) + "</button>";
+    else if (SCREEN[l]) go = '<button type="button" class="textlink" data-go="' + l + '">' + T("Go to: {0}").replace("{0}", l == "home" ? L({ en: "Home", es: "Inicio", fr: "Accueil" }) : T(SCREEN[l])) + "</button>";
     var box = panel.querySelector(".saa");
     box.innerHTML = '<p class="saq">' + esc(e === FALL ? "" : L(e.q)) + "</p><p>" + esc(L(e.a)) + "</p>" + (go ? "<p>" + go + "</p>" : "");
     if (!quiet) { panel.scrollTop = Math.max(0, box.offsetTop - 8); pose(e.pose); }
@@ -131,8 +131,7 @@
     if ((off || busy) && open) toggle(false);
     if (busy && !off) setTimeout(show, 600);
   }
-  /* She never covers a button or words. hilo-77 (MED 2): every line of words counts; on a new screen hidden
-     until a spot is free (up the edge, peek, edge). */
+  /* Never over a button or words (hilo-77: each line counts); on a new screen hidden till a spot is free. */
   var tuckWait = 0, at = { x: 0, y: 0 }, view = "", EDGE = 12, HOT = "button,a,input,select,textarea,summary,label,[data-go],[data-fabric],[data-act],[tabindex]:not([tabindex='-1']),nav.tabs,.finder>b,.tag";
   var CT = window.clearTimeout ? clearTimeout : Date;
   function place(x, y) { at.x = x; at.y = y; btn.style.setProperty("--tx", x + "px"); btn.style.setProperty("--sy", y + "px"); btn.classList.toggle("tuck", x > 0); btn.classList.toggle("moved", y !== 0); }

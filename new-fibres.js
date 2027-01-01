@@ -1,4 +1,4 @@
-/* Hilo: nine more fibres, in English and Spanish. Facts checked 14 December 2026.
+/* Cotla: nine more fibres, in English and Spanish. Facts checked 14 December 2026.
    Same fields as content.js. This file is loaded right after content.js and adds these fibres to the same list.
    There are no Dutch texts here, so do not use names.nl.
    Two fibres have the type "unknown" on purpose ("eucalyptus", "rubber"): the word on the label does not tell enough. */

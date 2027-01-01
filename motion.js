@@ -1,4 +1,4 @@
-/* Hilo motion (hilo-13b). Small effects that make the app feel like cloth in your hand.
+/* Cotla motion (hilo-13b). Small effects that make the app feel like cloth in your hand.
    Rules for every effect here:
    - It stops at once when the phone or computer asks for less motion ("reduce motion").
    - It never covers text and never moves text while you read it. Without this file every screen looks the same, only still.
@@ -113,7 +113,7 @@
   }
   if (window.MutationObserver) new MutationObserver(function () { requestAnimationFrame(setup); }).observe(main, { childList: true });
   setup();
-  /* The person turns "reduce motion" on while Hilo is open: everything stands still and shows at once. */
+  /* The person turns "reduce motion" on while Cotla is open: everything stands still and shows at once. */
   function change() { if (calm()) main.querySelectorAll(".rise").forEach(function (s) { s.classList.add("in"); }); setup(); }
   if (ask.addEventListener) ask.addEventListener("change", change); else if (ask.addListener) ask.addListener(change);
 })();

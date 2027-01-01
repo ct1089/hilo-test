@@ -1,8 +1,8 @@
-/* Hilo opening (hilo-20). The navy sheep intro by Video (hilo-sheep.js), shown when the app opens.
+/* Cotla opening (hilo-20). The navy sheep intro by Video (hilo-sheep.js), shown when the app opens.
    Rules (from the founder and Manager):
    - hilo-33 (founder, via Manager): the intro (sheep D: 5.6 s plus a 0.4 s fade) plays on every full page load,
      also after a reload or the browser's refresh button. Then Home starts fresh (hilo.js).
-   - hilo-75 (Manager, founder: "it goes slow"): on a phone that opened Hilo before (it has the offline copy),
+   - hilo-75 (Manager, founder: "it goes slow"): on a phone that opened Cotla before (it has the offline copy),
      the intro is a 0.8 s still instead of the full walk. A tap anywhere on it also skips it.
    - A "Skip" button is always there, and the Escape key also skips.
    - With "reduce motion" the library shows one still frame for 1 second, then the app opens.
@@ -22,11 +22,11 @@
   try { lang = localStorage.getItem("hilo-lang") || "en"; } catch (e) {}
   /* hilo-75 (speed): the intro now runs before es.js and fr.js have loaded, so its two words are also kept here
      (the same words as in es.js and fr.js). */
-  var own = { es: { "Skip": "Omitir", "Welcome to Hilo": "Te damos la bienvenida a Hilo", "Loading…": "Cargando…" }, fr: { "Skip": "Passer", "Welcome to Hilo": "Bienvenue sur Hilo", "Loading…": "Chargement…" } }[lang] || {};
+  var own = { es: { "Skip": "Omitir", "Welcome to Cotla": "Te damos la bienvenida a Cotla", "Loading…": "Cargando…" }, fr: { "Skip": "Passer", "Welcome to Cotla": "Bienvenue sur Cotla", "Loading…": "Chargement…" } }[lang] || {};
   var es = ({ es: window.HILO_ES, fr: window.HILO_FR }[lang] || {}).ui || {};
   function T(s) { return es[s] || own[s] || s; }
-  /* hilo-75 (Manager: "it goes slow"): a phone that opened Hilo before already has the offline copy (a service worker).
-     Then the intro is a short still of the sheep and HILO (0.8 s) instead of the full 6 s walk. */
+  /* hilo-75 (Manager: "it goes slow"): a phone that opened Cotla before already has the offline copy (a service worker).
+     Then the intro is a short still of the sheep and COTLA (0.8 s) instead of the full 6 s walk. */
   /* hilo-75: a repeat visit shows the finished picture for 0.8 s only. Kept as a name so the 6.5 s safety stays the only "setTimeout(end, N)". */
   var QUICK = 800;
   var again = false;
@@ -37,7 +37,7 @@
   box.id = "intro";
   box.setAttribute("role", "dialog");
   box.setAttribute("aria-modal", "true");
-  box.setAttribute("aria-label", T("Welcome to Hilo"));
+  box.setAttribute("aria-label", T("Welcome to Cotla"));
   box.innerHTML = '<div class="intro-art"></div><button type="button" class="intro-skip">' + T("Skip") + "</button>";
   document.body.appendChild(box);
   if (app) { app.setAttribute("inert", ""); app.setAttribute("aria-hidden", "true"); }
@@ -82,7 +82,7 @@
     var art = box.querySelector(".intro-art");
     player = window.HiloSheep.intro(art, { onDone: end, autoplay: false });
     /* The design is a tall phone screen. On a wide screen (tablet sideways, computer) show all of it,
-       so the HILO word is not cut off. */
+       so the COTLA word is not cut off. */
     var svg = art.querySelector && art.querySelector("svg");
     if (svg && window.innerWidth > window.innerHeight * 0.75) svg.setAttribute("preserveAspectRatio", "xMidYMid meet");
     if (again) { player.render(player.length || 5.6); setTimeout(end, QUICK); }

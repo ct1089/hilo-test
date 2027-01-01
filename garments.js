@@ -2,8 +2,8 @@
    Real photos of real garments, saved in the app, so they work without internet. All from Wikimedia Commons,
    under a free licence (CC0, CC BY, CC BY-SA or public domain), only made smaller (g-hemp-shirt also cropped). Credits: photos/CREDITS.md and Learn.
    No faces, no logos, no prices, no brand texts.
-   fibre: the fibre that the museum or the photographer names. null: the source does not say, so Hilo never says what it is made of.
-   kind: what the garment is. Hilo shows one of these as "Example picture", never as a photo of the person's own garment.
+   fibre: the fibre that the museum or the photographer names. null: the source does not say, so Cotla never says what it is made of.
+   kind: what the garment is. Cotla shows one of these as "Example picture", never as a photo of the person's own garment.
    fit "contain": a wide photo that is shown whole; bg is the colour of its own backdrop, shown around it. */
 window.HILO_GARMENTS=[
 {id:"g-wool-sweater",file:"photos/garments/g-wool-sweater.webp",w:1000,h:477,kind:"sweater",fibre:"wool",fit:"contain",bg:"#eef4fd",
