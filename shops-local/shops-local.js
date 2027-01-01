@@ -1,4 +1,4 @@
-/* Hilo: shops copied from their own public website. ON THIS COMPUTER ONLY.
+/* Cotla: shops copied from their own public website. ON THIS COMPUTER ONLY.
    The shops have not given written permission yet. So this whole folder (shops-local) must never go to GitHub or any website.
    The app works without this folder: then the shops part shows only the example shops.
 
@@ -28,7 +28,7 @@
    - Photos: the shop's main product photo, cropped so that no face shows, saved as WebP (at most 80 KB). The OCC beanie photo
      shows faces everywhere, so the app draws that one. */
 window.HILO_LOCAL_SHOPS=[
- {name:"PIYEI",link:"https://pi-yei.com/",logo:"shops-local/logos/logo-piyei.webp",copied:"2026-12-15",credit:"Logo and product photos: PIYEI, from pi-yei.com, read on 15 December 2026. Hilo cropped the photos so that no faces show.",garments:[
+ {name:"PIYEI",link:"https://pi-yei.com/",logo:"shops-local/logos/logo-piyei.webp",copied:"2026-12-15",credit:"Logo and product photos: PIYEI, from pi-yei.com, read on 15 December 2026. Cotla cropped the photos so that no faces show.",garments:[
   {name:"Be Present Oversized T-Shirt",category:"t-shirts",composition:"100% cotton",price:"€ 32,00",link:"https://pi-yei.com/products/be-present-oversized-t-shirt",photo:"shops-local/photos/py-be-present-oversized-t-shirt.webp",best:true,section:"natural"},
   {name:"Mental Breakdown Long Sleeve T-Shirt",category:"t-shirts",composition:"100% cotton",price:"€ 29,00",link:"https://pi-yei.com/products/mental-breakdown-long-sleeve-tshirt-cotton",photo:"shops-local/photos/py-mental-breakdown-long-sleeve-t-shirt.webp",best:false,section:"natural",note:{en:"The shop's texts do not agree on the kind of cotton. It is cotton either way.",es:"Los textos de la tienda no coinciden sobre el tipo de algodón. Es algodón en todo caso."}},
   {name:"CEO Long Sleeve T-Shirt",category:"t-shirts",composition:"100% cotton",price:"€ 29,00",link:"https://pi-yei.com/products/earth-ceo-long-sleeve-tshirt-cotton",photo:"shops-local/photos/py-ceo-long-sleeve-t-shirt.webp",best:false,section:"natural",note:{en:"The shop's texts do not agree on the kind of cotton. It is cotton either way.",es:"Los textos de la tienda no coinciden sobre el tipo de algodón. Es algodón en todo caso."}},
@@ -53,7 +53,7 @@ window.HILO_LOCAL_SHOPS=[
   {name:"Blue Orange Waves Short Sleeve Shirt",category:"shirts",composition:"100% cotton",price:"€ 52,00",link:"https://pi-yei.com/products/blue-orange-waves-long-sleeve-shirt-cotton",photo:"shops-local/photos/py-blue-orange-waves-short-sleeve-shirt.webp",best:false,section:"natural"},
   {name:"Playground Blue Long Sleeve Shirt",category:"shirts",composition:"100% cotton",price:"€ 58,00",link:"https://pi-yei.com/products/playground-blue-long-sleeve-shirt-recycled-cotton",photo:"shops-local/photos/py-playground-blue-long-sleeve-shirt.webp",best:false,section:"natural"},
   {name:"Garden Green Long Sleeve Shirt",category:"shirts",composition:"100% cotton",price:"€ 52,00",link:"https://pi-yei.com/products/garden-green-long-sleeve-shirt-recycled-cottongarden-green-long-sleeve-shirt-cotton",photo:"shops-local/photos/py-garden-green-long-sleeve-shirt.webp",best:false,section:"natural"}]},
- {name:"Organic Cotton Colours",link:"https://shop.organiccottoncolours.eco/en/shop",logo:"shops-local/logos/logo-occ.webp",copied:"2026-12-15",credit:"Logo and product photos: Organic Cotton Colours, from shop.organiccottoncolours.eco, read on 15 December 2026. Hilo cropped the photos so that no faces show.",garments:[
+ {name:"Organic Cotton Colours",link:"https://shop.organiccottoncolours.eco/en/shop",logo:"shops-local/logos/logo-occ.webp",copied:"2026-12-15",credit:"Logo and product photos: Organic Cotton Colours, from shop.organiccottoncolours.eco, read on 15 December 2026. Cotla cropped the photos so that no faces show.",garments:[
   {name:"Bathrobe",category:"other",composition:"100% cotton",price:"€ 169,90",link:"https://shop.organiccottoncolours.eco/en/shop/bathrobe-1060",photo:"shops-local/photos/occ-bathrobe.webp",best:false,section:"natural"},
   {name:"Beanie",category:"accessories",composition:"100% cotton",price:"€ 58,50",link:"https://shop.organiccottoncolours.eco/en/shop/beanie-1103",photo:"",best:false,section:"natural"},
   {name:"Bikini",elastic:true,category:"underwear",composition:"100% cotton",price:"€ 23,85",link:"https://shop.organiccottoncolours.eco/en/shop/bikini-1078",photo:"shops-local/photos/occ-bikini.webp",best:false,section:"natural"},
